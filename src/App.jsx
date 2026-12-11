@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Search,
   X,
@@ -91,6 +91,23 @@ export default function App() {
   const [apiSettingsOpen, setApiSettingsOpen] = useState(false);
   const [tmdbApiKey, setTmdbApiKey] = useState("");
   const [toast, setToast] = useState(null);
+  const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setAuthModalOpen(false);
+        setLogModalMovie(null);
+        setAiOpen(false);
+        setApiSettingsOpen(false);
+      } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const showToast = (message, type = "success") => {
     setToast({ message, type });
@@ -114,14 +131,19 @@ export default function App() {
     }
   };
 
+  const hydratingRef = useRef(null);
+
   const hydrateSignedInUser = async (authUser) => {
     if (!authUser) {
+      hydratingRef.current = null;
       setCurrentUser(null);
       setUserLogs({});
       setWatchlist([]);
       setCustomLists([]);
       return;
     }
+    if (hydratingRef.current === authUser.id) return;
+    hydratingRef.current = authUser.id;
     try {
       const [profile, privateState] = await Promise.all([
         ensureUserProfile(authUser),
@@ -145,6 +167,7 @@ export default function App() {
         }
       }
     } catch (err) {
+      hydratingRef.current = null;
       console.warn("Supabase user hydration notice:", err.message);
     }
   };
@@ -281,6 +304,8 @@ export default function App() {
       const existing = userLogs[movieId] || {};
       const nextWatched = !existing.watched;
       const nextDate = nextWatched ? new Date().toISOString().slice(0, 10) : existing.watchedDate;
+      const prevLogs = userLogs;
+      const prevWatchlist = watchlist;
       const nextLogs = {
         ...userLogs,
         [movieId]: {
@@ -297,7 +322,6 @@ export default function App() {
         nextWatchlist = watchlist.filter(id => id !== movieId);
         setWatchlist(nextWatchlist);
       }
-      showToast(nextWatched ? "Marked as watched" : "Removed from watched");
 
       if (supabase && movie) {
         try {
@@ -309,9 +333,13 @@ export default function App() {
             inWatchlist: nextWatchlist.includes(movieId)
           });
         } catch (err) {
-          console.warn("Save watched error:", err.message);
+          setUserLogs(prevLogs);
+          setWatchlist(prevWatchlist);
+          showToast(`Could not save watch log: ${err.message}`, "error");
+          return;
         }
       }
+      showToast(nextWatched ? "Marked as watched" : "Removed from watched");
     });
   };
 
@@ -320,12 +348,12 @@ export default function App() {
       const movie = movies.find(m => m.id === movieId);
       const existing = userLogs[movieId] || {};
       const nextLiked = !existing.liked;
+      const prevLogs = userLogs;
       const nextLogs = {
         ...userLogs,
         [movieId]: { ...existing, liked: nextLiked }
       };
       setUserLogs(nextLogs);
-      showToast(nextLiked ? "Added to liked films" : "Removed like");
 
       if (supabase && movie) {
         try {
@@ -337,9 +365,12 @@ export default function App() {
             inWatchlist: watchlist.includes(movieId)
           });
         } catch (err) {
-          console.warn("Save like error:", err.message);
+          setUserLogs(prevLogs);
+          showToast(`Could not save like: ${err.message}`, "error");
+          return;
         }
       }
+      showToast(nextLiked ? "Added to liked films" : "Removed like");
     });
   };
 
@@ -348,6 +379,7 @@ export default function App() {
       const movie = movies.find(m => m.id === movieId);
       const existing = userLogs[movieId] || {};
       const watchedDate = existing.watchedDate || new Date().toISOString().slice(0, 10);
+      const prevLogs = userLogs;
       const nextLogs = {
         ...userLogs,
         [movieId]: {
@@ -358,7 +390,6 @@ export default function App() {
         }
       };
       setUserLogs(nextLogs);
-      showToast(newRating > 0 ? `Rated ${newRating.toFixed(1)} stars` : "Rating cleared");
 
       if (supabase && movie) {
         try {
@@ -370,9 +401,12 @@ export default function App() {
             inWatchlist: watchlist.includes(movieId)
           });
         } catch (err) {
-          console.warn("Save rating error:", err.message);
+          setUserLogs(prevLogs);
+          showToast(`Could not save rating: ${err.message}`, "error");
+          return;
         }
       }
+      showToast(newRating > 0 ? `Rated ${newRating.toFixed(1)} stars` : "Rating cleared");
     });
   };
 
@@ -380,11 +414,11 @@ export default function App() {
     requireAuth(async () => {
       const movie = movies.find(m => m.id === movieId);
       const exists = watchlist.includes(movieId);
+      const prevWatchlist = watchlist;
       const nextWatchlist = exists
         ? watchlist.filter(id => id !== movieId)
         : [movieId, ...watchlist];
       setWatchlist(nextWatchlist);
-      showToast(exists ? "Removed from Watchlist" : "Added to Watchlist");
 
       if (supabase && movie) {
         try {
@@ -397,9 +431,12 @@ export default function App() {
             inWatchlist: !exists
           });
         } catch (err) {
-          console.warn("Save watchlist error:", err.message);
+          setWatchlist(prevWatchlist);
+          showToast(`Could not update watchlist: ${err.message}`, "error");
+          return;
         }
       }
+      showToast(exists ? "Removed from Watchlist" : "Added to Watchlist");
     });
   };
 
@@ -426,6 +463,8 @@ export default function App() {
       createdAt: Date.now()
     };
 
+    const prevLogs = userLogs;
+    const prevWatchlist = watchlist;
     const existing = userLogs[movieId] || {};
     const nextLogs = {
       ...userLogs,
@@ -467,7 +506,11 @@ export default function App() {
           );
         }
       } catch (e) {
-        console.warn("Supabase review save notice:", e.message);
+        setReviews(prev => prev.filter(r => r.id !== optimisticRev.id));
+        setUserLogs(prevLogs);
+        setWatchlist(prevWatchlist);
+        showToast(`Failed to save review: ${e.message}`, "error");
+        return;
       }
     }
     showToast("Review published to CineLog!");
@@ -478,6 +521,7 @@ export default function App() {
       const uid = currentUser.uid;
       const target = reviews.find(r => r.id === reviewId);
       const currentlyLiked = Boolean(target?.likes?.includes(uid));
+      const prevReviews = reviews;
 
       setReviews(prev =>
         prev.map(r => {
@@ -493,7 +537,8 @@ export default function App() {
         try {
           await setReviewLike(reviewId, uid, !currentlyLiked);
         } catch (err) {
-          console.warn("Review like error:", err.message);
+          setReviews(prevReviews);
+          showToast(`Could not update like: ${err.message}`, "error");
         }
       }
     });
@@ -502,6 +547,7 @@ export default function App() {
   const addCommentToReview = async (reviewId, commentText) => {
     requireAuth(async () => {
       if (!commentText.trim()) return;
+      const prevReviews = reviews;
       const newComment = {
         id: `c_${Date.now()}`,
         userName: currentUser.name,
@@ -515,29 +561,34 @@ export default function App() {
           return { ...r, comments: [...(r.comments || []), newComment] };
         })
       );
-      showToast("Comment added");
 
       if (supabase) {
         try {
           await insertReviewComment(reviewId, currentUser.uid, commentText);
         } catch (err) {
-          console.warn("Review comment error:", err.message);
+          setReviews(prevReviews);
+          showToast(`Could not post comment: ${err.message}`, "error");
+          return;
         }
       }
+      showToast("Comment added");
     });
   };
 
   const reportReview = (reviewId) => {
     requireAuth(async () => {
+      const prevReviews = reviews;
       setReviews(prev => prev.map(r => (r.id === reviewId ? { ...r, reported: true } : r)));
-      showToast("Review flagged for moderator review", "info");
       if (supabase) {
         try {
           await insertReviewReport(reviewId, currentUser.uid);
         } catch (err) {
-          console.warn("Report review error:", err.message);
+          setReviews(prevReviews);
+          showToast(`Could not flag review: ${err.message}`, "error");
+          return;
         }
       }
+      showToast("Review flagged for moderator review", "info");
     });
   };
 
@@ -549,6 +600,8 @@ export default function App() {
         ? currentUser.following.filter(id => id !== targetUid)
         : [...(currentUser.following || []), targetUid];
 
+      const prevUser = currentUser;
+      const prevCommunity = communityUsers;
       const updatedUser = { ...currentUser, following: nextFollowing };
       setCurrentUser(updatedUser);
       setCommunityUsers(prev =>
@@ -560,15 +613,18 @@ export default function App() {
           return { ...u, followers: nextFollowers };
         })
       );
-      showToast(isFollowing ? "Unfollowed user" : "Following user");
 
       if (supabase) {
         try {
           await setFollowUser(currentUser.uid, targetUid, !isFollowing);
         } catch (err) {
-          console.warn("Follow toggle error:", err.message);
+          setCurrentUser(prevUser);
+          setCommunityUsers(prevCommunity);
+          showToast(`Could not update follow: ${err.message}`, "error");
+          return;
         }
       }
+      showToast(isFollowing ? "Unfollowed user" : "Following user");
     });
   };
 
@@ -636,9 +692,12 @@ export default function App() {
   // RENDER UI
   // ==========================================================================
   return (
-    <div className="min-h-screen bg-[#14181C] text-[#E1E7EF] font-sans selection:bg-[#00E054] selection:text-[#14181C]">
+    <div className="min-h-screen flex flex-col bg-[#14181C] text-[#E1E7EF] font-sans selection:bg-[#00E054] selection:text-[#14181C]">
+      {/* Subtle Top Ambient Glow */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(0,224,84,0.06),transparent_65%)] z-0" />
+
       {/* TOP NAVIGATION BAR */}
-      <header className="sticky top-0 z-40 bg-[#14181C]/95 backdrop-blur-md border-b border-[#2C3440]">
+      <header className="sticky top-0 z-40 bg-[#14181C]/85 backdrop-blur-xl border-b border-[#2C3440]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <div className="flex items-center gap-6">
@@ -648,14 +707,14 @@ export default function App() {
                 setViewedProfileUid(null);
                 setActiveTab('home');
               }}
-              className="focus:outline-none"
+              className="focus:outline-none cursor-pointer"
               aria-label="CineLog Home"
             >
               <CineLogLogo size="md" />
             </button>
 
             {/* Primary Nav Links */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-1 bg-[#1C2228]/70 p-1 rounded-xl border border-[#2C3440]/70">
               {[
                 { id: 'home', label: 'Home', icon: Home },
                 { id: 'discover', label: 'Films', icon: Compass },
@@ -672,10 +731,10 @@ export default function App() {
                       setViewedProfileUid(null);
                       setActiveTab(item.id);
                     }}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors ${
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#242C34] text-[#00E054]'
-                        : 'text-[#9AB] hover:text-white hover:bg-[#1C2228]'
+                        ? 'bg-[#242C34] text-[#00E054] shadow-sm'
+                        : 'text-[#9AB] hover:text-white hover:bg-[#242C34]/50'
                     }`}
                   >
                     <Icon size={14} />
@@ -687,9 +746,10 @@ export default function App() {
           </div>
 
           {/* Quick Search Bar */}
-          <div className="hidden sm:flex items-center flex-1 max-w-xs relative">
-            <Search size={15} className="absolute left-3 text-[#678]" />
+          <div className="hidden sm:flex items-center flex-1 max-w-xs relative group">
+            <Search size={15} className="absolute left-3.5 text-[#678] group-focus-within:text-[#00E054] transition-colors" />
             <input
+              ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => {
@@ -700,15 +760,20 @@ export default function App() {
                 }
               }}
               placeholder="Search films, directors, cast..."
-              className="w-full bg-[#242C34] text-sm text-white placeholder-[#678] pl-9 pr-8 py-1.5 rounded-full border border-[#2C3440] focus:border-[#00E054] focus:outline-none transition-colors"
+              className="w-full bg-[#1C2228] text-sm text-white placeholder-[#678] pl-9 pr-10 py-1.5 rounded-full border border-[#2C3440] focus:border-[#00E054] focus:ring-2 focus:ring-[#00E054]/20 focus:outline-none transition-all"
             />
-            {searchQuery && (
+            {searchQuery ? (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 text-[#678] hover:text-white"
+                className="absolute right-3 text-[#678] hover:text-white cursor-pointer"
+                aria-label="Clear search"
               >
                 <X size={14} />
               </button>
+            ) : (
+              <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold text-[#678] bg-[#14181C] border border-[#2C3440] rounded absolute right-2.5 pointer-events-none">
+                /
+              </kbd>
             )}
           </div>
 
@@ -820,7 +885,7 @@ export default function App() {
       </header>
 
       {/* MAIN CONTENT ROUTER */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+      <main className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pb-20">
         {selectedMovie ? (
           <MovieDetailPage
             movie={selectedMovie}
@@ -1047,18 +1112,18 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#2C3440] bg-[#101417] py-10 px-4 sm:px-6 text-xs text-[#678]">
+      <footer className="relative z-10 border-t border-[#2C3440]/80 bg-[#0F1317] py-10 px-4 sm:px-6 text-xs text-[#678]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <CineLogLogo size="sm" />
-            <span>•</span>
+            <span className="text-[#2C3440]">•</span>
             <span className="text-[#9AB]">Discover. Watch. Rate. Review.</span>
           </div>
           <div className="flex flex-wrap items-center gap-5">
-            <button onClick={() => setActiveTab('discover')} className="hover:text-white">Films</button>
-            <button onClick={() => setActiveTab('social')} className="hover:text-white">Members</button>
-            <button onClick={() => setAiOpen(true)} className="hover:text-white">CineBot AI</button>
-            <button onClick={() => setApiSettingsOpen(true)} className="hover:text-white">TMDB & API Settings</button>
+            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('discover'); }} className="hover:text-white transition-colors cursor-pointer">Films</button>
+            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('social'); }} className="hover:text-white transition-colors cursor-pointer">Members</button>
+            <button onClick={() => setAiOpen(true)} className="hover:text-white transition-colors cursor-pointer">CineBot AI</button>
+            <button onClick={() => setApiSettingsOpen(true)} className="hover:text-white transition-colors cursor-pointer">TMDB & API Settings</button>
           </div>
         </div>
       </footer>
@@ -1158,10 +1223,10 @@ export default function App() {
       {/* TOAST NOTIFICATION */}
       {toast && (
         <div
-          className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#242C34] text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold border ${
+          className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#1C2228]/95 backdrop-blur-md text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold border animate-fade-up ${
             toast.type === 'error'
-              ? 'border-rose-500 text-rose-200'
-              : 'border-[#00E054] animate-bounce'
+              ? 'border-rose-500/80 text-rose-200'
+              : 'border-[#00E054]/70'
           }`}
         >
           {toast.type === 'error' ? (
@@ -1169,7 +1234,7 @@ export default function App() {
           ) : (
             <CheckCircle2 size={16} className="text-[#00E054] shrink-0" />
           )}
-          {toast.message}
+          <span>{toast.message}</span>
         </div>
       )}
     </div>

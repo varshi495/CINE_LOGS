@@ -120,8 +120,14 @@ User already watched: ${watchedTitles.join(", ") || "None yet"}`;
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end">
-      <div className="bg-[#1C2228] border-l border-[#2C3440] w-full max-w-md h-full flex flex-col shadow-2xl">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex justify-end"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#1C2228] border-l border-[#2C3440] w-full max-w-md h-full flex flex-col shadow-2xl"
+      >
         {/* Header */}
         <div className="p-4 border-b border-[#2C3440] flex items-center justify-between bg-[#14181C]">
           <div className="flex items-center gap-2.5">

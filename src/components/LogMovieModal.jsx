@@ -23,8 +23,14 @@ export function LogMovieModal({ initialMovie, movies, existingLog, onClose, onSu
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#1C2228] border border-[#2C3440] rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#1C2228] border border-[#2C3440] rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-fade-up"
+      >
         <div className="flex items-center justify-between border-b border-[#2C3440] pb-3">
           <h3 className="text-base font-black text-white uppercase tracking-wider">
             I Watched...

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, Edit3, Trash2 } from 'lucide-react';
+import { ChevronLeft, Edit3, Trash2, Heart } from 'lucide-react';
 import { MoviePosterCard } from '../components/MoviePosterCard.jsx';
 import { ReviewCard } from '../components/ReviewCard.jsx';
 
@@ -38,34 +38,34 @@ export function UserProfilePage({
   const isFollowing = currentUser?.following?.includes(profileUser.uid);
 
   return (
-    <div className="pt-6 space-y-8">
+    <div className="pt-6 space-y-8 animate-fade-up">
       {onBack && (
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9AB] hover:text-white"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1C2228] border border-[#2C3440] text-xs font-bold text-[#B8C4D0] hover:text-white transition-colors cursor-pointer"
         >
-          <ChevronLeft size={16} /> Back
+          <ChevronLeft size={15} /> Back
         </button>
       )}
 
       {/* Profile Header Card */}
-      <div className="bg-[#1C2228] border border-[#2C3440] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#1C2228] via-[#1C2228] to-[#14181C] border border-[#2C3440] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl shadow-black/30">
         <div className="flex items-center gap-5">
           <img
             src={profileUser.avatar}
             alt={profileUser.name}
-            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-[#00E054]"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-2 ring-[#00E054] ring-offset-4 ring-offset-[#1C2228] shrink-0"
           />
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-2xl font-black text-white">{profileUser.name}</h1>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl font-black text-white tracking-tight">{profileUser.name}</h1>
               {profileUser.isVerified && (
-                <span className="px-2 py-0.5 rounded-full bg-[#00E054]/15 text-[#00E054] text-[10px] font-bold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#00E054]/15 border border-[#00E054]/30 text-[#00E054] text-[10px] font-bold uppercase tracking-wider">
                   Verified Patron
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#678]">@{profileUser.username}</p>
+            <p className="text-xs text-[#7D8C9D]">@{profileUser.username}</p>
 
             {editingBio ? (
               <div className="flex items-center gap-2 pt-1">
@@ -73,20 +73,20 @@ export function UserProfilePage({
                   type="text"
                   value={bioDraft}
                   onChange={(e) => setBioDraft(e.target.value)}
-                  className="bg-[#14181C] border border-[#2C3440] rounded-lg px-3 py-1 text-xs text-white w-64"
+                  className="bg-[#14181C] border border-[#2C3440] rounded-xl px-3 py-1.5 text-xs text-white w-64 focus:border-[#00E054] focus:outline-none"
                 />
                 <button
                   onClick={() => {
                     onUpdateProfile({ bio: bioDraft });
                     setEditingBio(false);
                   }}
-                  className="px-3 py-1 rounded-lg bg-[#00E054] text-[#14181C] text-xs font-bold"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#00E054] text-[#14181C] text-xs font-extrabold cursor-pointer"
                 >
                   Save
                 </button>
               </div>
             ) : (
-              <p className="text-xs sm:text-sm text-[#9AB] max-w-lg flex items-center gap-2">
+              <p className="text-xs sm:text-sm text-[#B8C4D0] max-w-lg flex items-center gap-2">
                 {profileUser.bio}
                 {isOwnProfile && (
                   <button
@@ -94,7 +94,8 @@ export function UserProfilePage({
                       setBioDraft(profileUser.bio || "");
                       setEditingBio(true);
                     }}
-                    className="text-[#678] hover:text-white"
+                    title="Edit bio"
+                    className="text-[#7D8C9D] hover:text-[#00E054] transition-colors cursor-pointer"
                   >
                     <Edit3 size={13} />
                   </button>
@@ -106,35 +107,35 @@ export function UserProfilePage({
 
         {/* Stats Counters + Follow Button */}
         <div className="flex flex-wrap items-center gap-6">
-          <div className="flex items-center gap-5 text-center">
+          <div className="flex items-center gap-5 text-center bg-[#14181C]/70 border border-[#2C3440] rounded-2xl px-5 py-3">
             <div>
-              <p className="text-xl font-black text-white">{watchedMovies.length}</p>
-              <p className="text-[10px] uppercase tracking-wider text-[#678] font-bold">Films</p>
+              <p className="text-xl font-black text-white tabular-nums">{watchedMovies.length}</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#7D8C9D] font-bold">Films</p>
             </div>
             <div className="h-8 w-px bg-[#2C3440]" />
             <div>
-              <p className="text-xl font-black text-white">{userReviews.length}</p>
-              <p className="text-[10px] uppercase tracking-wider text-[#678] font-bold">Reviews</p>
+              <p className="text-xl font-black text-white tabular-nums">{userReviews.length}</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#7D8C9D] font-bold">Reviews</p>
             </div>
             <div className="h-8 w-px bg-[#2C3440]" />
             <div>
-              <p className="text-xl font-black text-white">{profileUser.followers?.length || 0}</p>
-              <p className="text-[10px] uppercase tracking-wider text-[#678] font-bold">Followers</p>
+              <p className="text-xl font-black text-white tabular-nums">{profileUser.followers?.length || 0}</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#7D8C9D] font-bold">Followers</p>
             </div>
             <div className="h-8 w-px bg-[#2C3440]" />
             <div>
-              <p className="text-xl font-black text-white">{profileUser.following?.length || 0}</p>
-              <p className="text-[10px] uppercase tracking-wider text-[#678] font-bold">Following</p>
+              <p className="text-xl font-black text-white tabular-nums">{profileUser.following?.length || 0}</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#7D8C9D] font-bold">Following</p>
             </div>
           </div>
 
           {!isOwnProfile && (
             <button
               onClick={onToggleFollow}
-              className={`px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors ${
+              className={`px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer ${
                 isFollowing
-                  ? 'bg-[#242C34] text-white border border-[#2C3440]'
-                  : 'bg-[#00E054] text-[#14181C]'
+                  ? 'bg-[#242C34] text-white border border-[#2C3440] hover:border-rose-400/50'
+                  : 'bg-[#00E054] hover:bg-[#00c449] text-[#14181C]'
               }`}
             >
               {isFollowing ? 'Following' : '+ Follow'}
@@ -145,19 +146,29 @@ export function UserProfilePage({
 
       {/* Four Favorite Films Showcase */}
       <section>
-        <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#9AB] mb-3">
-          Favorite Films
+        <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#B8C4D0] mb-3.5 flex items-center gap-2">
+          <Heart size={13} className="fill-[#FF8000] text-[#FF8000]" /> Favorite Films
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
-          {favoriteMovies.map(m => (
+          {favoriteMovies.map((m, idx) => (
             <div
               key={m.id}
               onClick={() => onSelectMovie(m.id)}
-              className="group relative aspect-[2/3] rounded-xl overflow-hidden border border-[#2C3440] hover:border-[#00E054] cursor-pointer"
+              className="group relative aspect-[2/3] rounded-xl overflow-hidden border border-[#2C3440] hover:border-[#00E054] transition-all duration-300 cursor-pointer shadow-lg hover:-translate-y-1"
             >
-              <img src={m.poster} alt={m.title} className="w-full h-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent">
-                <p className="text-xs font-bold text-white truncate">{m.title}</p>
+              <img
+                src={m.poster}
+                alt={m.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-black text-[#FACC15]">
+                #{idx + 1}
+              </span>
+              <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/95 via-black/60 to-transparent">
+                <p className="text-xs font-bold text-white truncate group-hover:text-[#00E054] transition-colors">
+                  {m.title}
+                </p>
+                <p className="text-[10px] text-[#9AB]">{m.year}</p>
               </div>
             </div>
           ))}
@@ -165,7 +176,7 @@ export function UserProfilePage({
       </section>
 
       {/* Profile Sub-Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#2C3440] pb-3 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-[#2C3440] pb-3 overflow-x-auto no-scrollbar">
         {[
           { id: 'watched', label: `Watched (${watchedMovies.length})` },
           { id: 'reviews', label: `Reviews (${userReviews.length})` },
@@ -175,10 +186,10 @@ export function UserProfilePage({
           <button
             key={t.id}
             onClick={() => setSubTab(t.id)}
-            className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
               subTab === t.id
                 ? 'bg-[#00E054] text-[#14181C]'
-                : 'bg-[#1C2228] text-[#9AB] hover:text-white'
+                : 'bg-[#1C2228] text-[#9AB] hover:text-white border border-[#2C3440]'
             }`}
           >
             {t.label}
@@ -190,7 +201,9 @@ export function UserProfilePage({
       {subTab === 'watched' && (
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
           {watchedMovies.length === 0 ? (
-            <p className="col-span-full text-sm text-[#678] py-8 text-center">No watched films logged yet.</p>
+            <div className="col-span-full bg-[#1C2228] border border-[#2C3440] rounded-2xl p-10 text-center">
+              <p className="text-sm font-semibold text-[#9AB]">No watched films logged yet.</p>
+            </div>
           ) : (
             watchedMovies.map(m => (
               <MoviePosterCard
@@ -210,7 +223,9 @@ export function UserProfilePage({
       {subTab === 'reviews' && (
         <div className="space-y-4">
           {userReviews.length === 0 ? (
-            <p className="text-sm text-[#678] py-8 text-center">No written reviews published yet.</p>
+            <div className="bg-[#1C2228] border border-[#2C3440] rounded-2xl p-10 text-center">
+              <p className="text-sm font-semibold text-[#9AB]">No written reviews published yet.</p>
+            </div>
           ) : (
             userReviews.map(rev => (
               <ReviewCard
@@ -230,7 +245,9 @@ export function UserProfilePage({
       {subTab === 'watchlist' && (
         <div className="space-y-4">
           {watchlistMovies.length === 0 ? (
-            <p className="text-sm text-[#678] py-8 text-center">Your watchlist is currently empty.</p>
+            <div className="bg-[#1C2228] border border-[#2C3440] rounded-2xl p-10 text-center">
+              <p className="text-sm font-semibold text-[#9AB]">Your watchlist is currently empty.</p>
+            </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
               {watchlistMovies.map(m => (
@@ -278,7 +295,7 @@ export function UserProfilePage({
               />
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#00E054] text-[#14181C] font-extrabold text-xs uppercase"
+                className="px-5 py-2 rounded-xl bg-[#00E054] hover:bg-[#00c449] text-[#14181C] font-extrabold text-xs uppercase cursor-pointer"
               >
                 + Create List
               </button>
@@ -298,7 +315,8 @@ export function UserProfilePage({
                     {isOwnProfile && (
                       <button
                         onClick={() => onDeleteList(lst.id)}
-                        className="text-[#678] hover:text-rose-400"
+                        className="text-[#678] hover:text-rose-400 cursor-pointer"
+                        title="Delete list"
                       >
                         <Trash2 size={15} />
                       </button>
@@ -306,7 +324,7 @@ export function UserProfilePage({
                   </div>
                   <div className="flex gap-2 overflow-x-auto pb-1">
                     {listMovies.length === 0 ? (
-                      <span className="text-xs text-[#678]">Open any movie page and click "Add to Custom List".</span>
+                      <span className="text-xs text-[#7D8C9D]">Open any movie page and click "Add to Custom List".</span>
                     ) : (
                       listMovies.map(m => (
                         <img
@@ -314,7 +332,7 @@ export function UserProfilePage({
                           src={m.poster}
                           alt={m.title}
                           onClick={() => onSelectMovie(m.id)}
-                          className="w-14 h-20 rounded-lg object-cover border border-[#2C3440] cursor-pointer hover:border-[#00E054]"
+                          className="w-14 h-20 rounded-lg object-cover border border-[#2C3440] cursor-pointer hover:border-[#00E054] transition-colors"
                         />
                       ))
                     )}

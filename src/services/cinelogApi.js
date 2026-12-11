@@ -212,11 +212,15 @@ export async function ensureUserProfile(authUser, overrides = {}) {
 
     const { error: insertErr } = await supabase.from('profiles').insert(newRow);
     if (insertErr) {
-      // Handle username collision cleanly with a short uid suffix
       if (insertErr.code === '23505') {
-        newRow.username = `${cleanHandle}_${authUser.id.slice(0, 4)}`;
-        const retry = await supabase.from('profiles').insert(newRow);
-        if (retry.error) throw retry.error;
+        const isUsernameConflict =
+          insertErr.message?.includes('profiles_username_key') ||
+          insertErr.details?.includes('(username)');
+        if (isUsernameConflict) {
+          newRow.username = `${cleanHandle}_${authUser.id.slice(0, 4)}`;
+          const retry = await supabase.from('profiles').insert(newRow);
+          if (retry.error && retry.error.code !== '23505') throw retry.error;
+        }
       } else {
         throw insertErr;
       }
@@ -267,28 +271,36 @@ export async function updateProfileRow(uid, updates) {
 
 export async function ensureMovieInDb(movie) {
   if (!supabase || !movie) return;
-  const { error } = await supabase.from('movies').upsert(
-    {
-      id: movie.id,
-      title: movie.title,
-      year: movie.year,
-      director: movie.director,
-      cast_members: movie.cast || [],
-      genres: movie.genres || [],
-      runtime: movie.runtime || 120,
-      rating: movie.rating || 4.0,
-      rating_count: movie.ratingCount || 0,
-      tagline: movie.tagline || '',
-      synopsis: movie.synopsis || '',
-      poster: movie.poster,
-      backdrop: movie.backdrop,
-      trailer_id: movie.trailerId || '',
-      trending: Boolean(movie.trending),
-      popular_week: Boolean(movie.popularWeek)
-    },
-    { onConflict: 'id', ignoreDuplicates: true }
-  );
-  if (error) throw error;
+  if (!String(movie.id).startsWith('tmdb_')) return;
+
+  const { data: existing, error: checkErr } = await supabase
+    .from('movies')
+    .select('id')
+    .eq('id', movie.id)
+    .maybeSingle();
+
+  if (checkErr) throw checkErr;
+  if (existing) return;
+
+  const { error } = await supabase.from('movies').insert({
+    id: movie.id,
+    title: movie.title,
+    year: movie.year,
+    director: movie.director,
+    cast_members: movie.cast || [],
+    genres: movie.genres || [],
+    runtime: movie.runtime || 120,
+    rating: movie.rating || 4.0,
+    rating_count: movie.ratingCount || 0,
+    tagline: movie.tagline || '',
+    synopsis: movie.synopsis || '',
+    poster: movie.poster,
+    backdrop: movie.backdrop,
+    trailer_id: movie.trailerId || '',
+    trending: Boolean(movie.trending),
+    popular_week: Boolean(movie.popularWeek)
+  });
+  if (error && error.code !== '23505') throw error;
 }
 
 export async function upsertMovieLog(uid, movie, patch) {

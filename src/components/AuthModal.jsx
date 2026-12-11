@@ -212,8 +212,14 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-[#1C2228] border border-[#2C3440] rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-auto">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#1C2228] border border-[#2C3440] rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-auto animate-fade-up"
+      >
         <button
           onClick={onClose}
           className="absolute top-5 right-5 text-[#678] hover:text-white"
