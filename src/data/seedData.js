@@ -1092,6 +1092,1938 @@ export const INITIAL_MOVIES = [
     trailerId: "",
     trending: false,
     popularWeek: false
+  },
+  {
+    "id": "m61",
+    "title": "The Godfather Part II",
+    "year": 1974,
+    "director": "Francis Ford Coppola",
+    "cast": [
+      "Al Pacino",
+      "Robert De Niro",
+      "Robert Duvall",
+      "Diane Keaton"
+    ],
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "runtime": 202,
+    "rating": 4.7,
+    "ratingCount": 84200,
+    "tagline": "All the power on earth can't change destiny.",
+    "synopsis": "The early life and career of Vito Corleone in 1920s New York City is portrayed, while his son Michael expands and tightens his grip on the family crime syndicate.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDIxMzBlZDktZjMxNy00ZGI4LTgxNDEtYWRlNzRjMjJmOGQ1XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMDIxMzBlZDktZjMxNy00ZGI4LTgxNDEtYWRlNzRjMjJmOGQ1XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m62",
+    "title": "12 Angry Men",
+    "year": 1957,
+    "director": "Sidney Lumet",
+    "cast": [
+      "Henry Fonda",
+      "Lee J. Cobb",
+      "Martin Balsam",
+      "Jack Klugman"
+    ],
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "runtime": 96,
+    "rating": 4.8,
+    "ratingCount": 79100,
+    "tagline": "Life is in their hands. Death is on their minds.",
+    "synopsis": "The jury in a New York City murder trial is frustrated by a single member whose skeptical caution forces them to more carefully consider the evidence.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjE4NzdmOTYtYjc5Yi00YzBiLWEzNDEtNTgxZGQ2MWVkN2NiXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYjE4NzdmOTYtYjc5Yi00YzBiLWEzNDEtNTgxZGQ2MWVkN2NiXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m63",
+    "title": "Harakiri",
+    "year": 1962,
+    "director": "Masaki Kobayashi",
+    "cast": [
+      "Tatsuya Nakadai",
+      "Akira Ishihama",
+      "Shima Iwashita",
+      "Tetsurô Tanba"
+    ],
+    "genres": [
+      "Drama",
+      "Action"
+    ],
+    "runtime": 133,
+    "rating": 4.8,
+    "ratingCount": 44600,
+    "tagline": "The world has never understood the samurai code.",
+    "synopsis": "When a ronin requesting seppuku at a feudal lord's palace is told of the brutal suicide of another samurai who previously visited, he reveals how their pasts are intertwined.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZThiZjU5ZDQtZDI4Mi00ZGYyLTkzOTktYmIzZTFlZTkxYzg5XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZThiZjU5ZDQtZDI4Mi00ZGYyLTkzOTktYmIzZTFlZTkxYzg5XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m64",
+    "title": "Come and See",
+    "year": 1985,
+    "director": "Elem Klimov",
+    "cast": [
+      "Aleksey Kravchenko",
+      "Olga Mironova",
+      "Liubomiras Laucevicius"
+    ],
+    "genres": [
+      "Drama",
+      "Horror"
+    ],
+    "runtime": 142,
+    "rating": 4.8,
+    "ratingCount": 41200,
+    "tagline": "Look and witness.",
+    "synopsis": "After finding an old rifle, a young boy joins the Soviet resistance movement against ruthless German forces and experiences the horrors of World War II in Belarus.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDlkZmVkZDAtZGFmMS00OWIzLWJkY2YtNWE5NjNhNjhiZGE3XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNDlkZmVkZDAtZGFmMS00OWIzLWJkY2YtNWE5NjNhNjhiZGE3XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m65",
+    "title": "Seven Samurai",
+    "year": 1954,
+    "director": "Akira Kurosawa",
+    "cast": [
+      "Toshirô Mifune",
+      "Takashi Shimura",
+      "Keiko Tsushima"
+    ],
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "runtime": 207,
+    "rating": 4.7,
+    "ratingCount": 62500,
+    "tagline": "Seven men against an army.",
+    "synopsis": "Farmers from a village exploited by bandits hire a veteran samurai for protection, who gathers six other samurai to join him.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZjliMWExOTMtZDQ3ZS00NWU3LWIyN2EtMjllNzk3ZTNlYzg4XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZjliMWExOTMtZDQ3ZS00NWU3LWIyN2EtMjllNzk3ZTNlYzg4XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m66",
+    "title": "High and Low",
+    "year": 1963,
+    "director": "Akira Kurosawa",
+    "cast": [
+      "Toshirô Mifune",
+      "Tatsuya Nakadai",
+      "Kyôko Kagawa"
+    ],
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "runtime": 143,
+    "rating": 4.6,
+    "ratingCount": 38900,
+    "tagline": "A kidnapping turns a city upside down.",
+    "synopsis": "An executive of a Yokohama shoe company becomes a victim of extortion when his chauffeur's son is kidnapped by mistake and held for ransom.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMGJiNzllYjktODAzNS00OGUzLTlmY2MtMjA2ZTZhYTY1OTc4XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMGJiNzllYjktODAzNS00OGUzLTlmY2MtMjA2ZTZhYTY1OTc4XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m67",
+    "title": "Schindler's List",
+    "year": 1993,
+    "director": "Steven Spielberg",
+    "cast": [
+      "Liam Neeson",
+      "Ben Kingsley",
+      "Ralph Fiennes"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "runtime": 195,
+    "rating": 4.7,
+    "ratingCount": 81400,
+    "tagline": "Whoever saves one life, saves the world entire.",
+    "synopsis": "In German-occupied Poland during World War II, industrialist Oskar Schindler gradually becomes concerned for his Jewish workforce after witnessing their persecution.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNjM1ZDQxYWUtMzQyZS00MTE1LWJmZGYtNGUyNTdlYjM3ZmVmXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNjM1ZDQxYWUtMzQyZS00MTE1LWJmZGYtNGUyNTdlYjM3ZmVmXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m68",
+    "title": "Taxi Driver",
+    "year": 1976,
+    "director": "Martin Scorsese",
+    "cast": [
+      "Robert De Niro",
+      "Jodie Foster",
+      "Cybill Shepherd",
+      "Harvey Keitel"
+    ],
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "runtime": 114,
+    "rating": 4.5,
+    "ratingCount": 73400,
+    "tagline": "On every street in every city, there is a nobody who dreams of being a somebody.",
+    "synopsis": "A mentally unstable veteran works as a nighttime taxi driver in New York City, where the perceived decadence and sleaze fuels his urge for violent action.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZDNhMGYwM2UtMTdlZS00MGQ1LWI2YzAtODY5YWI1MjYyNzRmXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZDNhMGYwM2UtMTdlZS00MGQ1LWI2YzAtODY5YWI1MjYyNzRmXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m69",
+    "title": "Apocalypse Now",
+    "year": 1979,
+    "director": "Francis Ford Coppola",
+    "cast": [
+      "Martin Sheen",
+      "Marlon Brando",
+      "Robert Duvall",
+      "Laurence Fishburne"
+    ],
+    "genres": [
+      "Drama",
+      "Mystery"
+    ],
+    "runtime": 147,
+    "rating": 4.6,
+    "ratingCount": 64200,
+    "tagline": "The horror... the horror...",
+    "synopsis": "A U.S. Army officer serving in Vietnam is tasked with assassinating a renegade Special Forces Colonel who sees himself as a god.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZDhiMTljYjYtODc1Yy00MmEwLTg2OTYtYmE1YTRmNDE4MmEwXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZDhiMTljYjYtODc1Yy00MmEwLTg2OTYtYmE1YTRmNDE4MmEwXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m70",
+    "title": "Chinatown",
+    "year": 1974,
+    "director": "Roman Polanski",
+    "cast": [
+      "Jack Nicholson",
+      "Faye Dunaway",
+      "John Huston"
+    ],
+    "genres": [
+      "Mystery",
+      "Crime",
+      "Drama"
+    ],
+    "runtime": 130,
+    "rating": 4.5,
+    "ratingCount": 54800,
+    "tagline": "You get tough. You get dirt.",
+    "synopsis": "A private detective hired to expose an adulterer in 1937 Los Angeles finds himself caught up in a web of deceit, corruption, and murder.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNmRmZTE0NmUtZjhiZi00MzQ3LTk3ZjctN2Q3ODYzY2U3MDk3XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNmRmZTE0NmUtZjhiZi00MzQ3LTk3ZjctN2Q3ODYzY2U3MDk3XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m71",
+    "title": "Rear Window",
+    "year": 1954,
+    "director": "Alfred Hitchcock",
+    "cast": [
+      "James Stewart",
+      "Grace Kelly",
+      "Wendell Corey",
+      "Thelma Ritter"
+    ],
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "runtime": 112,
+    "rating": 4.5,
+    "ratingCount": 56200,
+    "tagline": "It only takes one witness to spoil the perfect crime.",
+    "synopsis": "A photographer in a wheelchair spies on his neighbors from his Greenwich Village courtyard apartment window and becomes convinced one of them has committed murder.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BODZhOWI1ODgtMzdiOS00YjNkLTgwOGUtYmIyZDg5ZmQwMzQ1XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BODZhOWI1ODgtMzdiOS00YjNkLTgwOGUtYmIyZDg5ZmQwMzQ1XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m72",
+    "title": "Vertigo",
+    "year": 1958,
+    "director": "Alfred Hitchcock",
+    "cast": [
+      "James Stewart",
+      "Kim Novak",
+      "Barbara Bel Geddes"
+    ],
+    "genres": [
+      "Mystery",
+      "Romance",
+      "Thriller"
+    ],
+    "runtime": 128,
+    "rating": 4.5,
+    "ratingCount": 52100,
+    "tagline": "A dizzying plunge into obsession.",
+    "synopsis": "A former San Francisco police detective juggles wrestling with his personal demons and becoming obsessed with the hauntingly familiar woman he has been hired to trail.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNzEyZTUxMWItMGVhYy00Y2NlLTljYTMtYzBmMzI1YmUyMDBkXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNzEyZTUxMWItMGVhYy00Y2NlLTljYTMtYzBmMzI1YmUyMDBkXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m73",
+    "title": "Psycho",
+    "year": 1960,
+    "director": "Alfred Hitchcock",
+    "cast": [
+      "Anthony Perkins",
+      "Janet Leigh",
+      "Vera Miles",
+      "John Gavin"
+    ],
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "runtime": 109,
+    "rating": 4.4,
+    "ratingCount": 65300,
+    "tagline": "Check in. Relax. Take a shower.",
+    "synopsis": "A Phoenix secretary embezzles forty thousand dollars from her employer's client, goes on the run and checks into a remote motel run by a young man under the domination of his mother.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjZhMzFiZjItODA3ZC00MmRhLWIzMGYtMmVjOWUwYTA3MTRjXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYjZhMzFiZjItODA3ZC00MmRhLWIzMGYtMmVjOWUwYTA3MTRjXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m74",
+    "title": "Sunset Blvd.",
+    "year": 1950,
+    "director": "Billy Wilder",
+    "cast": [
+      "William Holden",
+      "Gloria Swanson",
+      "Erich von Stroheim"
+    ],
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "runtime": 110,
+    "rating": 4.6,
+    "ratingCount": 41800,
+    "tagline": "A Hollywood story of fading stardom.",
+    "synopsis": "A screenwriter develops a dangerous relationship with a faded film star determined to make a triumphant return.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTU0NTkyNzYwMF5BMl5BanBnXkFtZTgwMDU0NDk5MTI@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMTU0NTkyNzYwMF5BMl5BanBnXkFtZTgwMDU0NDk5MTI@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m75",
+    "title": "Casablanca",
+    "year": 1942,
+    "director": "Michael Curtiz",
+    "cast": [
+      "Humphrey Bogart",
+      "Ingrid Bergman",
+      "Paul Henreid",
+      "Claude Rains"
+    ],
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "runtime": 102,
+    "rating": 4.5,
+    "ratingCount": 61200,
+    "tagline": "Here's looking at you, kid.",
+    "synopsis": "A cynical expatriate American cafe owner struggles to decide whether or not to help his former lover and her fugitive husband escape the Nazis in French Morocco.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNWEzN2U1YTYtYTQyMS00NTVkLWE2NGQtZWFlMmM0MDNjMmRiXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNWEzN2U1YTYtYTQyMS00NTVkLWE2NGQtZWFlMmM0MDNjMmRiXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m76",
+    "title": "Singin' in the Rain",
+    "year": 1952,
+    "director": "Stanley Donen & Gene Kelly",
+    "cast": [
+      "Gene Kelly",
+      "Donald O'Connor",
+      "Debbie Reynolds"
+    ],
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "runtime": 103,
+    "rating": 4.5,
+    "ratingCount": 45900,
+    "tagline": "What a glorious feeling.",
+    "synopsis": "A silent film star falls for a chorus girl just as he and his delusionally jealous screen partner are trying to make the difficult transition to talking pictures in 1920s Hollywood.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMGQzZDFjZWUtZDU4ZS00ZjM3LTgyYmItYjA3YmIwYzRkZWY3XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMGQzZDFjZWUtZDU4ZS00ZjM3LTgyYmItYjA3YmIwYzRkZWY3XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m77",
+    "title": "Dr. Strangelove",
+    "year": 1964,
+    "director": "Stanley Kubrick",
+    "cast": [
+      "Peter Sellers",
+      "George C. Scott",
+      "Sterling Hayden"
+    ],
+    "genres": [
+      "Comedy",
+      "Thriller"
+    ],
+    "runtime": 95,
+    "rating": 4.5,
+    "ratingCount": 49300,
+    "tagline": "The hot-line suspense comedy.",
+    "synopsis": "An unhinged American general orders a bombing attack on the Soviet Union, triggering a path to nuclear holocaust that a war room full of politicians and generals frantically tries to stop.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjFjYzBlOTktMTI2OS00ZWVhLTgxMDUtNzAwODY2NmI3YTAzXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMjFjYzBlOTktMTI2OS00ZWVhLTgxMDUtNzAwODY2NmI3YTAzXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m78",
+    "title": "A Clockwork Orange",
+    "year": 1971,
+    "director": "Stanley Kubrick",
+    "cast": [
+      "Malcolm McDowell",
+      "Patrick Magee",
+      "Michael Bates"
+    ],
+    "genres": [
+      "Sci-Fi",
+      "Crime",
+      "Drama"
+    ],
+    "runtime": 136,
+    "rating": 4.3,
+    "ratingCount": 62700,
+    "tagline": "Being the adventures of a young man whose principal interests are ultra-violence and Beethoven.",
+    "synopsis": "In a futuristic Britain, charismatic delinquent Alex DeLarge is jailed and volunteers for an experimental aversion therapy developed by the government in an effort to solve society's crime problem.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTY3MjM1Mzc4N15BMl5BanBnXkFtZTgwODM0NzAxMDE@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMTY3MjM1Mzc4N15BMl5BanBnXkFtZTgwODM0NzAxMDE@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m79",
+    "title": "One Flew Over the Cuckoo's Nest",
+    "year": 1975,
+    "director": "Milos Forman",
+    "cast": [
+      "Jack Nicholson",
+      "Louise Fletcher",
+      "Will Sampson",
+      "Brad Dourif"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "runtime": 133,
+    "rating": 4.6,
+    "ratingCount": 67800,
+    "tagline": "If he's crazy, what does that make you?",
+    "synopsis": "In the Fall of 1963, a Korean War veteran and criminal pleads insanity and is admitted to a mental institution, where he rallies up the scared patients against the tyrannical nurse.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjBkMjgzMzYtNzRiMS00NDc3LWE4YTUtZjYxYjZhNjNhYzhhXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYjBkMjgzMzYtNzRiMS00NDc3LWE4YTUtZjYxYjZhNjNhYzhhXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m80",
+    "title": "Raging Bull",
+    "year": 1980,
+    "director": "Martin Scorsese",
+    "cast": [
+      "Robert De Niro",
+      "Cathy Moriarty",
+      "Joe Pesci"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "runtime": 129,
+    "rating": 4.4,
+    "ratingCount": 44100,
+    "tagline": "He wasn't just a fighter. He was a force.",
+    "synopsis": "The life of boxer Jake LaMotta, whose violence and temper that led him to the top in the ring destroyed his life outside of it.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjlkYmYyZWQtNTZkOS00ZjA0LWEwNWUtNzE2ZGNiYjg0MjA2XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMjlkYmYyZWQtNTZkOS00ZjA0LWEwNWUtNzE2ZGNiYjg0MjA2XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m81",
+    "title": "Do the Right Thing",
+    "year": 1989,
+    "director": "Spike Lee",
+    "cast": [
+      "Danny Aiello",
+      "Ossie Davis",
+      "Ruby Dee",
+      "Spike Lee"
+    ],
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "runtime": 120,
+    "rating": 4.5,
+    "ratingCount": 46500,
+    "tagline": "It's the hottest day of the summer.",
+    "synopsis": "On the hottest day of the year on a street in the Bedford-Stuyvesant section of Brooklyn, everyone's hate and bigotry smolders and builds until it escalates to violence.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BODA2MjU1NTI1MV5BMl5BanBnXkFtZTgwOTU4ODIwMjE@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BODA2MjU1NTI1MV5BMl5BanBnXkFtZTgwOTU4ODIwMjE@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m82",
+    "title": "Fargo",
+    "year": 1996,
+    "director": "Joel Coen & Ethan Coen",
+    "cast": [
+      "Frances McDormand",
+      "William H. Macy",
+      "Steve Buscemi",
+      "Peter Stormare"
+    ],
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Comedy"
+    ],
+    "runtime": 98,
+    "rating": 4.4,
+    "ratingCount": 63400,
+    "tagline": "A homespun murder story.",
+    "synopsis": "Minnesota car salesman Jerry Lundegaard's inept crime falls apart due to his and his henchmen's bungling and the persistent police work of the quite pregnant Marge Gunderson.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNjg4MWE0MjEtODFhNy00MjA5LTg5ODktMzgwNWFmZTAwNjBlXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNjg4MWE0MjEtODFhNy00MjA5LTg5ODktMzgwNWFmZTAwNjBlXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m83",
+    "title": "The Big Lebowski",
+    "year": 1998,
+    "director": "Joel Coen & Ethan Coen",
+    "cast": [
+      "Jeff Bridges",
+      "John Goodman",
+      "Julianne Moore",
+      "Steve Buscemi"
+    ],
+    "genres": [
+      "Comedy",
+      "Crime"
+    ],
+    "runtime": 117,
+    "rating": 4.3,
+    "ratingCount": 69100,
+    "tagline": "Her life was in their hands.",
+    "synopsis": "Jeff 'The Dude' Lebowski, mistaken for a millionaire of the same name, seeks restitution for his ruined rug and enlists his bowling buddies to help get it.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BY2E3OWQ5OWYtYTRkMC00NjVjLWIzZDQtNmRmM2ZiYTIyYmYxXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BY2E3OWQ5OWYtYTRkMC00NjVjLWIzZDQtNmRmM2ZiYTIyYmYxXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m84",
+    "title": "Fight Club",
+    "year": 1999,
+    "director": "David Fincher",
+    "cast": [
+      "Brad Pitt",
+      "Edward Norton",
+      "Helena Bonham Carter"
+    ],
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "runtime": 139,
+    "rating": 4.5,
+    "ratingCount": 93800,
+    "tagline": "Mischief. Mayhem. Soap.",
+    "synopsis": "An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into much more.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m85",
+    "title": "Before Sunrise",
+    "year": 1995,
+    "director": "Richard Linklater",
+    "cast": [
+      "Ethan Hawke",
+      "Julie Delpy"
+    ],
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "runtime": 101,
+    "rating": 4.5,
+    "ratingCount": 54700,
+    "tagline": "Can the greatest romance of your life last only one night?",
+    "synopsis": "A young man and woman meet on a train in Europe, and wind up spending one evening together in Vienna.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZDZhZmI1ZTUtYWI3NC00NTMwLTk3NWMtNDc0OGNjM2I0ZjlmXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZDZhZmI1ZTUtYWI3NC00NTMwLTk3NWMtNDc0OGNjM2I0ZjlmXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m86",
+    "title": "Before Sunset",
+    "year": 2004,
+    "director": "Richard Linklater",
+    "cast": [
+      "Ethan Hawke",
+      "Julie Delpy",
+      "Vernon Dobtcheff"
+    ],
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "runtime": 80,
+    "rating": 4.5,
+    "ratingCount": 44300,
+    "tagline": "What if you had a second chance with the one that got away?",
+    "synopsis": "Nine years after Jesse and Celine first met, they encounter each other again on the French leg of Jesse's book tour.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTQ1MjAwNTM5Ml5BMl5BanBnXkFtZTYwNDM0MTc3._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMTQ1MjAwNTM5Ml5BMl5BanBnXkFtZTYwNDM0MTc3._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m87",
+    "title": "Amélie",
+    "year": 2001,
+    "director": "Jean-Pierre Jeunet",
+    "cast": [
+      "Audrey Tautou",
+      "Mathieu Kassovitz",
+      "Rufus"
+    ],
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "runtime": 122,
+    "rating": 4.3,
+    "ratingCount": 59200,
+    "tagline": "She'll change your life.",
+    "synopsis": "Despite being caught in her imaginative world, Amélie, a young waitress, decides to help people find happiness, leading her on a quest for true love.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTNmYzY0MWQtZGZmNy00Y2Y4LWFmMDQtMTZjYTdiYzEwZGQ2XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BOTNmYzY0MWQtZGZmNy00Y2Y4LWFmMDQtMTZjYTdiYzEwZGQ2XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m88",
+    "title": "Pan's Labyrinth",
+    "year": 2006,
+    "director": "Guillermo del Toro",
+    "cast": [
+      "Ivana Baquero",
+      "Sergi López",
+      "Maribel Verdú",
+      "Doug Jones"
+    ],
+    "genres": [
+      "Drama",
+      "Horror",
+      "Mystery"
+    ],
+    "runtime": 118,
+    "rating": 4.4,
+    "ratingCount": 56400,
+    "tagline": "Innocence has a power evil cannot imagine.",
+    "synopsis": "In the Falangist Spain of 1944, the bookish young stepdaughter of a sadistic army officer escapes into an eerie but captivating fantasy world.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTc1NTAxMWItMWFlNy00MmU2LTkwMTMtNzMwOTg5OTQ5YTFiXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BOTc1NTAxMWItMWFlNy00MmU2LTkwMTMtNzMwOTg5OTQ5YTFiXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m89",
+    "title": "Children of Men",
+    "year": 2006,
+    "director": "Alfonso Cuarón",
+    "cast": [
+      "Clive Owen",
+      "Julianne Moore",
+      "Chiwetel Ejiofor",
+      "Michael Caine"
+    ],
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Thriller"
+    ],
+    "runtime": 109,
+    "rating": 4.5,
+    "ratingCount": 55100,
+    "tagline": "No children. No future. No hope.",
+    "synopsis": "In 2027, in a chaotic world in which women have somehow become infertile, a former activist agrees to help transport a miraculously pregnant woman to a sanctuary at sea.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDNkNmNiYzYtYWY0YS00NWEwLTgwMWUtYjM0M2E4Nzk3MzhmXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMDNkNmNiYzYtYWY0YS00NWEwLTgwMWUtYjM0M2E4Nzk3MzhmXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m90",
+    "title": "The Lives of Others",
+    "year": 2006,
+    "director": "Florian Henckel von Donnersmarck",
+    "cast": [
+      "Ulrich Mühe",
+      "Martina Gedeck",
+      "Sebastian Koch"
+    ],
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "runtime": 137,
+    "rating": 4.6,
+    "ratingCount": 44800,
+    "tagline": "Before the fall of the Berlin Wall, East Germany's Secret Police listened to your every secret.",
+    "synopsis": "In 1984 East Berlin, an agent of the secret police conducting surveillance on a writer and his lover finds himself becoming increasingly absorbed by their lives.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjM1N2Q0YWEtN2E5MC00NDM3LTk2NTEtMTc1NTk5OTA5ZGIzXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYjM1N2Q0YWEtN2E5MC00NDM3LTk2NTEtMTc1NTk5OTA5ZGIzXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m91",
+    "title": "Incendies",
+    "year": 2010,
+    "director": "Denis Villeneuve",
+    "cast": [
+      "Lubna Azabal",
+      "Mélissa Désormeaux-Poulin",
+      "Maxim Gaudette"
+    ],
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "runtime": 131,
+    "rating": 4.6,
+    "ratingCount": 43200,
+    "tagline": "The search begins at the opening of their mother's will.",
+    "synopsis": "Twins journey to the Middle East to discover their family history and fulfill their mother's last wishes.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYWFmMjdmNjctNzhhOC00ZmMzLTkwOGItMmVmZDU4MjE2MTYwXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYWFmMjdmNjctNzhhOC00ZmMzLTkwOGItMmVmZDU4MjE2MTYwXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m92",
+    "title": "La Haine",
+    "year": 1995,
+    "director": "Mathieu Kassovitz",
+    "cast": [
+      "Vincent Cassel",
+      "Hubert Koundé",
+      "Saïd Taghmaoui"
+    ],
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "runtime": 98,
+    "rating": 4.6,
+    "ratingCount": 51900,
+    "tagline": "So far, so good.",
+    "synopsis": "24 hours in the lives of three young men in the French suburbs the day after a violent riot.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMThlMDA3NDYtZGM2Zi00NmJhLThlYWItZjViZTkzZWU1ZWRiXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMThlMDA3NDYtZGM2Zi00NmJhLThlYWItZjViZTkzZWU1ZWRiXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m93",
+    "title": "Chungking Express",
+    "year": 1994,
+    "director": "Wong Kar-wai",
+    "cast": [
+      "Brigitte Lin",
+      "Takeshi Kaneshiro",
+      "Tony Leung Chiu-wai",
+      "Faye Wong"
+    ],
+    "genres": [
+      "Romance",
+      "Drama",
+      "Comedy"
+    ],
+    "runtime": 102,
+    "rating": 4.5,
+    "ratingCount": 48600,
+    "tagline": "What a difference a day makes.",
+    "synopsis": "Two melancholic Hong Kong policemen fall in love: one with a mysterious underworld figure, the other with a quirky snack-bar worker.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDQ4ZmYxODctZDVlZC00OTcxLWJjOGItZjRlMzk4MDA1Yjg1XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNDQ4ZmYxODctZDVlZC00OTcxLWJjOGItZjRlMzk4MDA1Yjg1XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m94",
+    "title": "Fallen Angels",
+    "year": 1995,
+    "director": "Wong Kar-wai",
+    "cast": [
+      "Leon Lai",
+      "Michelle Reis",
+      "Takeshi Kaneshiro"
+    ],
+    "genres": [
+      "Crime",
+      "Drama",
+      "Romance"
+    ],
+    "runtime": 99,
+    "rating": 4.4,
+    "ratingCount": 39400,
+    "tagline": "Five strangers crossing paths in neon-lit Hong Kong.",
+    "synopsis": "A disillusioned hitman wants out of his violent life, while his agent struggles with unrequited love and an eccentric mute delinquent causes midnight chaos.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDI1MThjODYtZjQyZi00ZWU0LWI4OTItODlhN2ZjYzI3ODAwXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNDI1MThjODYtZjQyZi00ZWU0LWI4OTItODlhN2ZjYzI3ODAwXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m95",
+    "title": "Yi Yi",
+    "year": 2000,
+    "director": "Edward Yang",
+    "cast": [
+      "Wu Nien-jen",
+      "Elaine Jin",
+      "Issey Ogata",
+      "Jonathan Chang"
+    ],
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "runtime": 173,
+    "rating": 4.7,
+    "ratingCount": 33100,
+    "tagline": "A one and a two.",
+    "synopsis": "Each member of a middle-class family in Taipei seeks to reconcile past and present relationships within their daily lives.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMWQ3NmI4YTgtN2U0Yy00M2E1LWI0ZTMtMDNhMjMxMDk1Mjk2XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMWQ3NmI4YTgtN2U0Yy00M2E1LWI0ZTMtMDNhMjMxMDk1Mjk2XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m96",
+    "title": "Cinema Paradiso",
+    "year": 1988,
+    "director": "Giuseppe Tornatore",
+    "cast": [
+      "Philippe Noiret",
+      "Salvatore Cascio",
+      "Marco Leonardi"
+    ],
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "runtime": 155,
+    "rating": 4.6,
+    "ratingCount": 47200,
+    "tagline": "A celebration of youth, friendship, and the everlasting magic of the movies.",
+    "synopsis": "A filmmaker recalls his childhood when falling in love with the pictures at the cinema of his home village and forms a deep friendship with the theater's projectionist.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTljNzc4YWEtYTZlMS00ODMyLWIwMTAtNWQxY2VkMDEwYTk5XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMTljNzc4YWEtYTZlMS00ODMyLWIwMTAtNWQxY2VkMDEwYTk5XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m97",
+    "title": "Paris, Texas",
+    "year": 1984,
+    "director": "Wim Wenders",
+    "cast": [
+      "Harry Dean Stanton",
+      "Nastassja Kinski",
+      "Dean Stockwell"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "runtime": 145,
+    "rating": 4.6,
+    "ratingCount": 42500,
+    "tagline": "A place for dreams. A place for heartbreak.",
+    "synopsis": "Travis Henderson, an aimless drifter who has been missing for four years, wanders out of the desert and must reconnect with society, himself, his young son, and his estranged wife.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYWY5YzE4YmUtZWFhMS00YjYxLWI5ZGUtNDEyNmMzNDVjMGEwXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYWY5YzE4YmUtZWFhMS00YjYxLWI5ZGUtNDEyNmMzNDVjMGEwXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m98",
+    "title": "Stalker",
+    "year": 1979,
+    "director": "Andrei Tarkovsky",
+    "cast": [
+      "Aleksandr Kaydanovskiy",
+      "Alisa Freyndlikh",
+      "Anatoliy Solonitsyn"
+    ],
+    "genres": [
+      "Sci-Fi",
+      "Drama",
+      "Mystery"
+    ],
+    "runtime": 162,
+    "rating": 4.6,
+    "ratingCount": 37900,
+    "tagline": "The Zone wants to be respected.",
+    "synopsis": "A guide leads two men through an area known as the Zone to find a room that grants wishes.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDIzMDRiYjgtM2U1Yy00MjlhLTliODMtM2E5NDI5Njc3YmZkXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMDIzMDRiYjgtM2U1Yy00MjlhLTliODMtM2E5NDI5Njc3YmZkXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m99",
+    "title": "Gone Girl",
+    "year": 2014,
+    "director": "David Fincher",
+    "cast": [
+      "Ben Affleck",
+      "Rosamund Pike",
+      "Neil Patrick Harris",
+      "Carrie Coon"
+    ],
+    "genres": [
+      "Thriller",
+      "Mystery",
+      "Drama"
+    ],
+    "runtime": 149,
+    "rating": 4.3,
+    "ratingCount": 74200,
+    "tagline": "You don't know what you've got 'til it's gone.",
+    "synopsis": "With his wife's disappearance having become the focus of an intense media circus, a man sees the spotlight turned on him when it's suspected that he may not be innocent.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTk0MDQ3MzAzOV5BMl5BanBnXkFtZTgwNzU1NzE3MjE@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMTk0MDQ3MzAzOV5BMl5BanBnXkFtZTgwNzU1NzE3MjE@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m100",
+    "title": "Moonlight",
+    "year": 2016,
+    "director": "Barry Jenkins",
+    "cast": [
+      "Trevante Rhodes",
+      "André Holland",
+      "Mahershala Ali",
+      "Naomie Harris"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "runtime": 111,
+    "rating": 4.4,
+    "ratingCount": 62800,
+    "tagline": "This is the story of a lifetime.",
+    "synopsis": "A young African-American man grapples with his identity and sexuality while experiencing the everyday struggles of childhood, adolescence, and burgeoning adulthood.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNzQxNTIyODAxMV5BMl5BanBnXkFtZTgwNzQyMDA3OTE@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNzQxNTIyODAxMV5BMl5BanBnXkFtZTgwNzQyMDA3OTE@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m101",
+    "title": "The Handmaiden",
+    "year": 2016,
+    "director": "Park Chan-wook",
+    "cast": [
+      "Kim Min-hee",
+      "Kim Tae-ri",
+      "Ha Jung-woo",
+      "Cho Jin-woong"
+    ],
+    "genres": [
+      "Thriller",
+      "Romance",
+      "Drama"
+    ],
+    "runtime": 145,
+    "rating": 4.5,
+    "ratingCount": 51600,
+    "tagline": "Never did they expect to get into a twisted game of love and deceit.",
+    "synopsis": "A woman is hired as a handmaiden to a Japanese heiress, but secretly she is involved in a plot to defraud her.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTllZDI1OGItOGUxNS00OGZhLWIzMjAtYzllZTY1YTA0ZmYwXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BOTllZDI1OGItOGUxNS00OGZhLWIzMjAtYzllZTY1YTA0ZmYwXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m102",
+    "title": "Call Me by Your Name",
+    "year": 2017,
+    "director": "Luca Guadagnino",
+    "cast": [
+      "Timothée Chalamet",
+      "Armie Hammer",
+      "Michael Stuhlbarg"
+    ],
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "runtime": 132,
+    "rating": 4.2,
+    "ratingCount": 61500,
+    "tagline": "Is it better to speak or to die?",
+    "synopsis": "In 1980s Italy, romance blossoms between a seventeen-year-old student and the older man hired as his father's research assistant.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNDk3NTEwNjc0MV5BMl5BanBnXkFtZTgwNzYxNTMwMzI@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNDk3NTEwNjc0MV5BMl5BanBnXkFtZTgwNzYxNTMwMzI@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m103",
+    "title": "Lady Bird",
+    "year": 2017,
+    "director": "Greta Gerwig",
+    "cast": [
+      "Saoirse Ronan",
+      "Laurie Metcalf",
+      "Tracy Letts",
+      "Timothée Chalamet"
+    ],
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "runtime": 94,
+    "rating": 4.2,
+    "ratingCount": 68400,
+    "tagline": "Fly away home.",
+    "synopsis": "In 2002, an artistically inclined seventeen-year-old girl comes of age in Sacramento, California.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNjk5MzcyOWQtNzE1Mi00NzdmLTlkM2QtOTdjZThhMDc2Y2NjXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNjk5MzcyOWQtNzE1Mi00NzdmLTlkM2QtOTdjZThhMDc2Y2NjXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m104",
+    "title": "Lost in Translation",
+    "year": 2003,
+    "director": "Sofia Coppola",
+    "cast": [
+      "Bill Murray",
+      "Scarlett Johansson",
+      "Giovanni Ribisi"
+    ],
+    "genres": [
+      "Drama",
+      "Romance",
+      "Comedy"
+    ],
+    "runtime": 102,
+    "rating": 4.2,
+    "ratingCount": 59100,
+    "tagline": "Everyone wants to be found.",
+    "synopsis": "A faded movie star and a neglected young woman form an unlikely bond after crossing paths in Tokyo.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTUxMzk0NDg1MV5BMl5BanBnXkFtZTgwNDg0NjkxMDI@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMTUxMzk0NDg1MV5BMl5BanBnXkFtZTgwNDg0NjkxMDI@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m105",
+    "title": "Little Women",
+    "year": 2019,
+    "director": "Greta Gerwig",
+    "cast": [
+      "Saoirse Ronan",
+      "Emma Watson",
+      "Florence Pugh",
+      "Timothée Chalamet"
+    ],
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "runtime": 135,
+    "rating": 4.3,
+    "ratingCount": 63900,
+    "tagline": "Own your story.",
+    "synopsis": "Jo March reflects back and forth on her life, telling the beloved story of the March sisters - four young women, each determined to live life on her own terms.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMWMzYjNiZWMtMDg4NS00MDgyLTk5MWItOTFmNjg4NzRhZmExXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMWMzYjNiZWMtMDg4NS00MDgyLTk5MWItOTFmNjg4NzRhZmExXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m106",
+    "title": "Midsommar",
+    "year": 2019,
+    "director": "Ari Aster",
+    "cast": [
+      "Florence Pugh",
+      "Jack Reynor",
+      "William Jackson Harper",
+      "Will Poulter"
+    ],
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Drama"
+    ],
+    "runtime": 148,
+    "rating": 4.1,
+    "ratingCount": 69800,
+    "tagline": "Let the festivities begin.",
+    "synopsis": "A couple travels to Northern Europe to visit a rural hometown's fabled Swedish mid-summer festival, which quickly devolves into an increasingly violent pagan competition.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMzQxNzQzOTQwM15BMl5BanBnXkFtZTgwMDQ2NTcwODM@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMzQxNzQzOTQwM15BMl5BanBnXkFtZTgwMDQ2NTcwODM@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m107",
+    "title": "The Lighthouse",
+    "year": 2019,
+    "director": "Robert Eggers",
+    "cast": [
+      "Robert Pattinson",
+      "Willem Dafoe"
+    ],
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Drama"
+    ],
+    "runtime": 109,
+    "rating": 4.2,
+    "ratingCount": 58300,
+    "tagline": "There is enchantment in the light.",
+    "synopsis": "Two lighthouse keepers try to maintain their sanity while living on a remote and mysterious New England island in the 1890s.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTI4MjFhMjAtNmQxYi00N2IxLWJjMGEtYWY1YmU3OTQ0Zjk3XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMTI4MjFhMjAtNmQxYi00N2IxLWJjMGEtYWY1YmU3OTQ0Zjk3XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m108",
+    "title": "Uncut Gems",
+    "year": 2019,
+    "director": "Josh Safdie & Benny Safdie",
+    "cast": [
+      "Adam Sandler",
+      "Julia Fox",
+      "Kevin Garnett",
+      "LaKeith Stanfield"
+    ],
+    "genres": [
+      "Thriller",
+      "Crime",
+      "Drama"
+    ],
+    "runtime": 135,
+    "rating": 4.2,
+    "ratingCount": 61700,
+    "tagline": "This is how I win.",
+    "synopsis": "With his debts mounting and angry collectors closing in, a fast-talking New York City jeweler risks everything in hope of staying afloat and alive.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNmI0YjA5NjItYzExYi00NzkxLTkxNDctNGJjYTZhM2M0NDQ0XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNmI0YjA5NjItYzExYi00NzkxLTkxNDctNGJjYTZhM2M0NDQ0XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m109",
+    "title": "Aftersun",
+    "year": 2022,
+    "director": "Charlotte Wells",
+    "cast": [
+      "Paul Mescal",
+      "Frankie Corio",
+      "Celia Rowlson-Hall"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "runtime": 102,
+    "rating": 4.5,
+    "ratingCount": 55900,
+    "tagline": "Memory fades, warmth remains.",
+    "synopsis": "Sophie reflects on the shared joy and private melancholy of a holiday she took with her father twenty years earlier.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZWU5Y2MyZjQtNGVjYi00ZDRkLTk1MGYtYmNlMzI0MTFmNDU2XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZWU5Y2MyZjQtNGVjYi00ZDRkLTk1MGYtYmNlMzI0MTFmNDU2XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m110",
+    "title": "Tár",
+    "year": 2022,
+    "director": "Todd Field",
+    "cast": [
+      "Cate Blanchett",
+      "Noémie Merlant",
+      "Nina Hoss"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "runtime": 158,
+    "rating": 4.3,
+    "ratingCount": 41200,
+    "tagline": "Time is the thing.",
+    "synopsis": "Set in the international world of Western classical music, the film centers on Lydia Tár, widely considered one of the greatest living composer-conductors.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYWY5YThhOGUtNDU4OS00NTk3LWI0ODQtNmRiYTk0ZjVkZWU2XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYWY5YThhOGUtNDU4OS00NTk3LWI0ODQtNmRiYTk0ZjVkZWU2XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m111",
+    "title": "The Banshees of Inisherin",
+    "year": 2022,
+    "director": "Martin McDonagh",
+    "cast": [
+      "Colin Farrell",
+      "Brendan Gleeson",
+      "Kerry Condon",
+      "Barry Keoghan"
+    ],
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "runtime": 114,
+    "rating": 4.3,
+    "ratingCount": 53800,
+    "tagline": "Everything was fine yesterday.",
+    "synopsis": "Two lifelong friends find themselves at an impasse when one abruptly ends their relationship, with alarming consequences for both of them.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTkzMWI4OTEtMTk0MS00MTUxLWI4NTYtYmRiNWM4Zjc1MGRhXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BOTkzMWI4OTEtMTk0MS00MTUxLWI4NTYtYmRiNWM4Zjc1MGRhXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m112",
+    "title": "Decision to Leave",
+    "year": 2022,
+    "director": "Park Chan-wook",
+    "cast": [
+      "Tang Wei",
+      "Park Hae-il",
+      "Lee Jung-hyun"
+    ],
+    "genres": [
+      "Mystery",
+      "Romance",
+      "Thriller"
+    ],
+    "runtime": 139,
+    "rating": 4.3,
+    "ratingCount": 42100,
+    "tagline": "The closer you look, the deeper you fall.",
+    "synopsis": "A detective investigating a man's death in the mountains meets the dead man's mysterious wife in the course of his dogged sleuthing.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BN2NhZjcxYjItNDhlOC00Y2U2LWE4NDktMDJhNTQ1NzNjMmNmXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BN2NhZjcxYjItNDhlOC00Y2U2LWE4NDktMDJhNTQ1NzNjMmNmXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m113",
+    "title": "Drive My Car",
+    "year": 2021,
+    "director": "Ryûsuke Hamaguchi",
+    "cast": [
+      "Hidetoshi Nishijima",
+      "Tôko Miura",
+      "Masaki Okada"
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "runtime": 179,
+    "rating": 4.5,
+    "ratingCount": 40500,
+    "tagline": "Words left unspoken travel farthest.",
+    "synopsis": "A renowned stage actor and director learns to cope with a big personal loss when he receives an offer to direct a multilingual production of Uncle Vanya in Hiroshima.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOGE5ZWRhYjYtNzVkMS00ZGU3LTg2MTMtODYyMmJlMDMyZjU0XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BOGE5ZWRhYjYtNzVkMS00ZGU3LTg2MTMtODYyMmJlMDMyZjU0XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m114",
+    "title": "The Worst Person in the World",
+    "year": 2021,
+    "director": "Joachim Trier",
+    "cast": [
+      "Renate Reinsve",
+      "Anders Danielsen Lie",
+      "Herbert Nordrum"
+    ],
+    "genres": [
+      "Romance",
+      "Comedy",
+      "Drama"
+    ],
+    "runtime": 128,
+    "rating": 4.4,
+    "ratingCount": 48200,
+    "tagline": "Four years in the life of Julie.",
+    "synopsis": "The chronicles of four years in the life of Julie, a young woman who navigates the troubled waters of her love life and struggles to find her career path.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZGEyYzBiYmItZDM4OC00NTdmLWJlYzctODdiM2E2MjZmYTU2XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZGEyYzBiYmItZDM4OC00NTdmLWJlYzctODdiM2E2MjZmYTU2XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m115",
+    "title": "The Holdovers",
+    "year": 2023,
+    "director": "Alexander Payne",
+    "cast": [
+      "Paul Giamatti",
+      "Da'Vine Joy Randolph",
+      "Dominic Sessa"
+    ],
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "runtime": 133,
+    "rating": 4.4,
+    "ratingCount": 47600,
+    "tagline": "Discomfort loves company.",
+    "synopsis": "A curmudgeonly instructor at a New England prep school is forced to remain on campus during Christmas break to babysit the handful of students with nowhere to go.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOWY3MjUzZTctOTI5ZC00MDA5LTk4ZTMtZWJjNjRmMzE4ZmI2XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BOWY3MjUzZTctOTI5ZC00MDA5LTk4ZTMtZWJjNjRmMzE4ZmI2XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m116",
+    "title": "Anora",
+    "year": 2024,
+    "director": "Sean Baker",
+    "cast": [
+      "Mikey Madison",
+      "Mark Eydelshteyn",
+      "Yura Borisov"
+    ],
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "runtime": 139,
+    "rating": 4.3,
+    "ratingCount": 51400,
+    "tagline": "Love is a hustle.",
+    "synopsis": "Anora, a young sex worker from Brooklyn, gets her chance at a Cinderella story when she meets and impulsively marries the son of a Russian oligarch.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYThiN2M0NTItODRmNC00NDhlLWFiYTgtMWM2YTEyYzI3ZTY1XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYThiN2M0NTItODRmNC00NDhlLWFiYTgtMWM2YTEyYzI3ZTY1XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": true,
+    "popularWeek": true
+  },
+  {
+    "id": "m117",
+    "title": "Challengers",
+    "year": 2024,
+    "director": "Luca Guadagnino",
+    "cast": [
+      "Zendaya",
+      "Mike Faist",
+      "Josh O'Connor"
+    ],
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "runtime": 131,
+    "rating": 4.2,
+    "ratingCount": 54900,
+    "tagline": "Her game. Her rules.",
+    "synopsis": "Tashi, a former tennis prodigy turned coach, transformed her husband into a champion. To overcome a losing streak, he needs to face his former best friend and Tashi's ex-boyfriend.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZTcyZGIyODctZGJhOS00MWUyLWI5ZWEtMjg4YzhkMDczMDBhXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZTcyZGIyODctZGJhOS00MWUyLWI5ZWEtMjg4YzhkMDczMDBhXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": true,
+    "popularWeek": false
+  },
+  {
+    "id": "m118",
+    "title": "Grave of the Fireflies",
+    "year": 1988,
+    "director": "Isao Takahata",
+    "cast": [
+      "Tsutomu Tatsumi",
+      "Ayano Shiraishi",
+      "Yoshiko Shinohara"
+    ],
+    "genres": [
+      "Animation",
+      "Drama"
+    ],
+    "runtime": 89,
+    "rating": 4.7,
+    "ratingCount": 59300,
+    "tagline": "An unforgettable portrait of resilience.",
+    "synopsis": "A young boy and his little sister struggle to survive in Japan during World War II.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNTY5MmE2OGMtN2IxNC00MDY4LTkwMGEtZDUzOTYyNWE0ZTNjXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNTY5MmE2OGMtN2IxNC00MDY4LTkwMGEtZDUzOTYyNWE0ZTNjXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m119",
+    "title": "My Neighbor Totoro",
+    "year": 1988,
+    "director": "Hayao Miyazaki",
+    "cast": [
+      "Hitoshi Takagi",
+      "Noriko Hidaka",
+      "Chika Sakamoto"
+    ],
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Drama"
+    ],
+    "runtime": 86,
+    "rating": 4.5,
+    "ratingCount": 62100,
+    "tagline": "These two girls are about to discover a secret world.",
+    "synopsis": "When two girls move to the country to be near their ailing mother, they have adventures with the wondrous forest spirits who live nearby.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYWM3MDE3YjEtMzIzZC00ODE5LTgxNTItNmUyMTBkM2M2NmNiXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYWM3MDE3YjEtMzIzZC00ODE5LTgxNTItNmUyMTBkM2M2NmNiXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m120",
+    "title": "Howl's Moving Castle",
+    "year": 2004,
+    "director": "Hayao Miyazaki",
+    "cast": [
+      "Chieko Baishô",
+      "Takuya Kimura",
+      "Akihiro Miwa"
+    ],
+    "genres": [
+      "Animation",
+      "Romance",
+      "Drama"
+    ],
+    "runtime": 119,
+    "rating": 4.5,
+    "ratingCount": 67500,
+    "tagline": "A heart's a heavy burden.",
+    "synopsis": "When an unconfident young woman is cursed with an old body by a spiteful witch, her only chance of breaking the spell lies with a self-indulgent yet insecure young wizard and his companions.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTY1OTg0MjE3MV5BMl5BanBnXkFtZTcwNTUxMTkyMQ@@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMTY1OTg0MjE3MV5BMl5BanBnXkFtZTcwNTUxMTkyMQ@@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m121",
+    "title": "Akira",
+    "year": 1988,
+    "director": "Katsuhiro Ôtomo",
+    "cast": [
+      "Mitsuo Iwata",
+      "Nozomu Sasaki",
+      "Mami Koyama"
+    ],
+    "genres": [
+      "Animation",
+      "Sci-Fi",
+      "Action"
+    ],
+    "runtime": 124,
+    "rating": 4.4,
+    "ratingCount": 53700,
+    "tagline": "Neo-Tokyo is about to explode.",
+    "synopsis": "A secret military project endangers Neo-Tokyo when it turns a biker gang member into a rampaging psychic psychopath who can only be stopped by a teenager, his gang of biker friends and a group of psychics.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNzlhZGRmZGEtM2ZjNC00MWRmLTk0MDctYzU1NzAzODIxYzEyXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNzlhZGRmZGEtM2ZjNC00MWRmLTk0MDctYzU1NzAzODIxYzEyXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m122",
+    "title": "Perfect Blue",
+    "year": 1997,
+    "director": "Satoshi Kon",
+    "cast": [
+      "Junko Iwao",
+      "Rica Matsumoto",
+      "Shinpachi Tsuji"
+    ],
+    "genres": [
+      "Animation",
+      "Mystery",
+      "Thriller"
+    ],
+    "runtime": 81,
+    "rating": 4.5,
+    "ratingCount": 49200,
+    "tagline": "The color of illusion is Perfect Blue.",
+    "synopsis": "A pop singer gives up her career to become an actress, but she slowly goes insane when she starts being stalked by an obsessed fan and what seems to be a ghost of her past.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjkyZjY1OWItNjYyNC00ZjlhLTgwOTAtMGNiYTFmYTNmZDI3XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYjkyZjY1OWItNjYyNC00ZjlhLTgwOTAtMGNiYTFmYTNmZDI3XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m123",
+    "title": "WALL·E",
+    "year": 2008,
+    "director": "Andrew Stanton",
+    "cast": [
+      "Ben Burtt",
+      "Elissa Knight",
+      "Jeff Garlin"
+    ],
+    "genres": [
+      "Animation",
+      "Sci-Fi",
+      "Romance"
+    ],
+    "runtime": 98,
+    "rating": 4.5,
+    "ratingCount": 74300,
+    "tagline": "After 700 years of doing what he was built for, he'll discover what he was meant for.",
+    "synopsis": "In the distant future, a small waste-collecting robot inadvertently embarks on a space journey that will ultimately decide the fate of mankind.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjExMTg5OTU0NF5BMl5BanBnXkFtZTcwMjMxMzMzMw@@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMjExMTg5OTU0NF5BMl5BanBnXkFtZTcwMjMxMzMzMw@@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m124",
+    "title": "Fantastic Mr. Fox",
+    "year": 2009,
+    "director": "Wes Anderson",
+    "cast": [
+      "George Clooney",
+      "Meryl Streep",
+      "Jason Schwartzman",
+      "Bill Murray"
+    ],
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Drama"
+    ],
+    "runtime": 87,
+    "rating": 4.5,
+    "ratingCount": 63800,
+    "tagline": "Dig the life fantastic.",
+    "synopsis": "An urbane fox cannot resist returning to his farm-raiding ways and then must help his community survive the farmers' retaliation.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYTA1ZTIxZDUtNGFjYS00YTc5LTgzNDMtZWNjYjBlMzI2OTk3XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYTA1ZTIxZDUtNGFjYS00YTc5LTgzNDMtZWNjYjBlMzI2OTk3XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m125",
+    "title": "Coco",
+    "year": 2017,
+    "director": "Lee Unkrich",
+    "cast": [
+      "Anthony Gonzalez",
+      "Gael García Bernal",
+      "Benjamin Bratt"
+    ],
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Drama"
+    ],
+    "runtime": 105,
+    "rating": 4.4,
+    "ratingCount": 68400,
+    "tagline": "The celebration of a lifetime.",
+    "synopsis": "Aspiring musician Miguel, confronted with his family's ancestral ban on music, enters the Land of the Dead to find his great-great-grandfather, a legendary singer.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDIyM2E2NTAtMzlhNy00ZGUxLWI1NjgtZDY5MzhiMDc5NGU3XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMDIyM2E2NTAtMzlhNy00ZGUxLWI1NjgtZDY5MzhiMDc5NGU3XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m126",
+    "title": "3 Idiots",
+    "year": 2009,
+    "director": "Rajkumar Hirani",
+    "cast": [
+      "Aamir Khan",
+      "R. Madhavan",
+      "Sharman Joshi",
+      "Kareena Kapoor"
+    ],
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "runtime": 170,
+    "rating": 4.5,
+    "ratingCount": 59700,
+    "tagline": "All is well.",
+    "synopsis": "Two friends are searching for their long lost companion. They revisit their college days and recall the memories of their friend who inspired them to think differently.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNzc4ZWQ3NmYtODE0Ny00YTQ4LTlkZWItNTBkMGQ0MmUwMmJlXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNzc4ZWQ3NmYtODE0Ny00YTQ4LTlkZWItNTBkMGQ0MmUwMmJlXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m127",
+    "title": "Andhadhun",
+    "year": 2018,
+    "director": "Sriram Raghavan",
+    "cast": [
+      "Ayushmann Khurrana",
+      "Tabu",
+      "Radhika Apte"
+    ],
+    "genres": [
+      "Thriller",
+      "Crime",
+      "Mystery"
+    ],
+    "runtime": 139,
+    "rating": 4.4,
+    "ratingCount": 41600,
+    "tagline": "What is life? It depends on the liver.",
+    "synopsis": "A series of mysterious events change the life of a blind pianist, who must now report a crime that he should technically know nothing of.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZjc5OWIzOTgtMmM2ZS00ZjZhLTkyZWItMTFjYTc0NWQ4NzhkXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZjc5OWIzOTgtMmM2ZS00ZjZhLTkyZWItMTFjYTc0NWQ4NzhkXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m128",
+    "title": "Tumbbad",
+    "year": 2018,
+    "director": "Rahi Anil Barve",
+    "cast": [
+      "Sohum Shah",
+      "Jyoti Malshe",
+      "Anita Date"
+    ],
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "runtime": 104,
+    "rating": 4.4,
+    "ratingCount": 36800,
+    "tagline": "Greed waits in the womb of the earth.",
+    "synopsis": "A mythological story about a goddess who created the entire universe. The plot revolves around the consequences when humans build a temple for her first-born.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BOTY0YzY3MTMtOWQ5Yi00ODY2LThhOGMtMzFlMjhlODcxOGU1XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BOTY0YzY3MTMtOWQ5Yi00ODY2LThhOGMtMzFlMjhlODcxOGU1XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m129",
+    "title": "Kumbalangi Nights",
+    "year": 2019,
+    "director": "Madhu C. Narayanan",
+    "cast": [
+      "Shane Nigam",
+      "Soubin Shahir",
+      "Fahadh Faasil",
+      "Sreenath Bhasi"
+    ],
+    "genres": [
+      "Drama",
+      "Comedy",
+      "Romance"
+    ],
+    "runtime": 135,
+    "rating": 4.5,
+    "ratingCount": 32900,
+    "tagline": "A dysfunctional family of brothers in a lakeside village.",
+    "synopsis": "Four brothers who share a love-hate relationship navigate personal flaws and societal expectations in a coastal Kerala village.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYzgyNDM2ZjUtYTY4NS00NTY3LTgxODktZDNhYWI1Zjk0NmQ1XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYzgyNDM2ZjUtYTY4NS00NTY3LTgxODktZDNhYWI1Zjk0NmQ1XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m130",
+    "title": "Super Deluxe",
+    "year": 2019,
+    "director": "Thiagarajan Kumararaja",
+    "cast": [
+      "Vijay Sethupathi",
+      "Fahadh Faasil",
+      "Samantha Ruth Prabhu",
+      "Ramya Krishnan"
+    ],
+    "genres": [
+      "Thriller",
+      "Drama",
+      "Comedy"
+    ],
+    "runtime": 176,
+    "rating": 4.5,
+    "ratingCount": 31400,
+    "tagline": "Four lives intersect on one chaotic day in Chennai.",
+    "synopsis": "An unfaithful newlywed wife, an estranged father, a priest, and an angry son suddenly find themselves in the most unexpected predicaments.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYWFjYmVhZWYtYTQzOS00ZjczLWE4ZGUtYjBkNzVlMmEzMDg3XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BYWFjYmVhZWYtYTQzOS00ZjczLWE4ZGUtYjBkNzVlMmEzMDg3XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m131",
+    "title": "The Lunchbox",
+    "year": 2013,
+    "director": "Ritesh Batra",
+    "cast": [
+      "Irrfan Khan",
+      "Nimrat Kaur",
+      "Nawazuddin Siddiqui"
+    ],
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "runtime": 104,
+    "rating": 4.4,
+    "ratingCount": 39200,
+    "tagline": "Can you fall in love with someone you've never met?",
+    "synopsis": "A mistaken delivery in Mumbai's famously efficient lunchbox delivery system connects a young housewife to an older man in the dusk of his life.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTUwMzc1NjIzMV5BMl5BanBnXkFtZTgwODUyMTIxMTE@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMTUwMzc1NjIzMV5BMl5BanBnXkFtZTgwODUyMTIxMTE@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m132",
+    "title": "Gangs of Wasseypur",
+    "year": 2012,
+    "director": "Anurag Kashyap",
+    "cast": [
+      "Manoj Bajpayee",
+      "Nawazuddin Siddiqui",
+      "Richa Chadha",
+      "Tigmanshu Dhulia"
+    ],
+    "genres": [
+      "Crime",
+      "Action",
+      "Drama"
+    ],
+    "runtime": 321,
+    "rating": 4.6,
+    "ratingCount": 44100,
+    "tagline": "A multi-generational saga of power and vengeance.",
+    "synopsis": "A clash between Sultan and Shahid Khan leads to the expulsion of Khan from Wasseypur, igniting a deadly blood feud spanning three generations.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNWQyMmJkYTItNDUyYS00MjgwLWFmYjUtOWQ1NmRjOGZlOTZhXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNWQyMmJkYTItNDUyYS00MjgwLWFmYjUtOWQ1NmRjOGZlOTZhXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m133",
+    "title": "American Psycho",
+    "year": 2000,
+    "director": "Mary Harron",
+    "cast": [
+      "Christian Bale",
+      "Justin Theroux",
+      "Josh Lucas",
+      "Willem Dafoe"
+    ],
+    "genres": [
+      "Crime",
+      "Horror",
+      "Comedy"
+    ],
+    "runtime": 102,
+    "rating": 4.1,
+    "ratingCount": 74900,
+    "tagline": "Killer looks.",
+    "synopsis": "A wealthy New York City investment banking executive hides his alternate psychopathic ego from his co-workers and friends as he delves deeper into violent fantasies.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNzBjM2I5ZjUtNmIzNy00OGNkLWIwZDMtOTAwYWUwMzA2YjdlXkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BNzBjM2I5ZjUtNmIzNy00OGNkLWIwZDMtOTAwYWUwMzA2YjdlXkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m134",
+    "title": "Donnie Darko",
+    "year": 2001,
+    "director": "Richard Kelly",
+    "cast": [
+      "Jake Gyllenhaal",
+      "Jena Malone",
+      "Drew Barrymore",
+      "Maggie Gyllenhaal"
+    ],
+    "genres": [
+      "Sci-Fi",
+      "Mystery",
+      "Drama"
+    ],
+    "runtime": 113,
+    "rating": 4.2,
+    "ratingCount": 68100,
+    "tagline": "28 days, 6 hours, 42 minutes, 12 seconds.",
+    "synopsis": "After narrowly escaping a bizarre accident, a troubled teenager is plagued by visions of a man in a large rabbit suit who manipulates him to commit a series of crimes.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMWE3NTYzZmEtM2U5MS00MDZhLTk2ZTQtZTgzNjg0ZGQ5ZjM0XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BMWE3NTYzZmEtM2U5MS00MDZhLTk2ZTQtZTgzNjg0ZGQ5ZjM0XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
+  },
+  {
+    "id": "m135",
+    "title": "Saving Private Ryan",
+    "year": 1998,
+    "director": "Steven Spielberg",
+    "cast": [
+      "Tom Hanks",
+      "Matt Damon",
+      "Tom Sizemore",
+      "Edward Burns"
+    ],
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "runtime": 169,
+    "rating": 4.5,
+    "ratingCount": 76300,
+    "tagline": "The mission is a man.",
+    "synopsis": "Following the Normandy Landings, a group of U.S. soldiers go behind enemy lines to retrieve a paratrooper whose brothers have been killed in action.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZGZhZGQ1ZWUtZTZjYS00MDJhLWFkYjctN2ZlYjE5NWYwZDM2XkEyXkFqcGc@._V1_UX500_.jpg",
+    "backdrop": "https://m.media-amazon.com/images/M/MV5BZGZhZGQ1ZWUtZTZjYS00MDJhLWFkYjctN2ZlYjE5NWYwZDM2XkEyXkFqcGc@._V1_UX1280_.jpg",
+    "trailerId": "",
+    "trending": false,
+    "popularWeek": false
   }
 ];
 
@@ -1149,6 +3081,156 @@ export const INITIAL_COLLECTIONS = [
     movieIds: ["m30", "m31", "m40", "m41", "m48", "m49"],
     featured: true,
     accent: "from-[#EF4444]/20 to-[#1C2228]"
+  }
+,
+  {
+    "id": "col_7",
+    "title": "Letterboxd Official Top 250 Narrative Features",
+    "description": "The highest-rated community narrative classics spanning Harakiri, Come and See, Parasite, 12 Angry Men, and The Godfather.",
+    "curator": "Letterboxd Official (Dave Vis)",
+    "movieIds": [
+      "m63",
+      "m64",
+      "m62",
+      "m4",
+      "m61",
+      "m26",
+      "m65",
+      "m19",
+      "m66",
+      "m12",
+      "m53",
+      "m23",
+      "m27",
+      "m95",
+      "m52",
+      "m54",
+      "m55",
+      "m67",
+      "m118",
+      "m91"
+    ],
+    "featured": true,
+    "accent": "from-[#00E054]/25 to-[#1C2228]"
+  },
+  {
+    "id": "col_8",
+    "title": "Letterboxd Most-Watched Million-Club",
+    "description": "The all-time community juggernauts logged millions of times across CineLog & Letterboxd.",
+    "curator": "Letterboxd Community Charts",
+    "movieIds": [
+      "m4",
+      "m3",
+      "m13",
+      "m6",
+      "m22",
+      "m58",
+      "m7",
+      "m18",
+      "m84",
+      "m8",
+      "m1",
+      "m2",
+      "m30",
+      "m25",
+      "m39",
+      "m106"
+    ],
+    "featured": true,
+    "accent": "from-[#FF8000]/25 to-[#1C2228]"
+  },
+  {
+    "id": "col_9",
+    "title": "Letterboxd Top 100 Animated Masterpieces",
+    "description": "Studio Ghibli, Satoshi Kon, Makoto Shinkai, Pixar, and Spider-Verse animation landmarks.",
+    "curator": "Letterboxd Animation List",
+    "movieIds": [
+      "m19",
+      "m57",
+      "m118",
+      "m119",
+      "m120",
+      "m56",
+      "m121",
+      "m122",
+      "m58",
+      "m7",
+      "m123",
+      "m124",
+      "m125"
+    ],
+    "featured": true,
+    "accent": "from-[#40BCF4]/25 to-[#1C2228]"
+  },
+  {
+    "id": "col_10",
+    "title": "A24 & Contemporary Festival Darlings",
+    "description": "Cannes, Sundance, and modern indie breakouts loved by cinephiles worldwide.",
+    "curator": "Letterboxd Indie Digest",
+    "movieIds": [
+      "m11",
+      "m13",
+      "m15",
+      "m16",
+      "m31",
+      "m33",
+      "m100",
+      "m103",
+      "m106",
+      "m107",
+      "m108",
+      "m109",
+      "m114",
+      "m116"
+    ],
+    "featured": true,
+    "accent": "from-[#A855F7]/25 to-[#1C2228]"
+  },
+  {
+    "id": "col_11",
+    "title": "Sight & Sound × Letterboxd Golden Classics",
+    "description": "Timeless pre-1990 essential cinema from Hitchcock, Kubrick, Kurosawa, Coppola, and Tarkovsky.",
+    "curator": "CineLog Archive",
+    "movieIds": [
+      "m75",
+      "m74",
+      "m76",
+      "m71",
+      "m62",
+      "m72",
+      "m73",
+      "m65",
+      "m63",
+      "m77",
+      "m50",
+      "m26",
+      "m70",
+      "m68",
+      "m69",
+      "m98",
+      "m97",
+      "m96"
+    ],
+    "featured": true,
+    "accent": "from-[#FACC15]/25 to-[#1C2228]"
+  },
+  {
+    "id": "col_12",
+    "title": "Letterboxd Top Rated Indian Cinema",
+    "description": "Must-watch Bollywood, Malayalam, Tamil, and Telugu masterpieces celebrated on Letterboxd.",
+    "curator": "Letterboxd South Asia",
+    "movieIds": [
+      "m59",
+      "m126",
+      "m127",
+      "m128",
+      "m129",
+      "m130",
+      "m131",
+      "m132"
+    ],
+    "featured": true,
+    "accent": "from-[#FF8000]/20 to-[#1C2228]"
   }
 ];
 

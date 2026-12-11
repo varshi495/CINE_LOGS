@@ -10,7 +10,8 @@ import {
   Calendar,
   Sparkles,
   CheckCircle2,
-  Play
+  Play,
+  X
 } from 'lucide-react';
 import { MoviePosterCard } from '../components/MoviePosterCard.jsx';
 import { ReviewCard } from '../components/ReviewCard.jsx';
@@ -37,6 +38,11 @@ export function HomePage({
   const popularWeekMovies = movies.filter(m => m.popularWeek).slice(0, 6);
   const heroCandidates = trendingMovies.length > 0 ? trendingMovies.slice(0, 4) : movies.slice(0, 4);
   const [heroIndex, setHeroIndex] = useState(0);
+  const [activeCollection, setActiveCollection] = useState(null);
+  const [showAllLists, setShowAllLists] = useState(false);
+  const orderedCollections = [...collections].sort(
+    (a, b) => (String(b.curator || '').includes('Letterboxd') ? 1 : 0) - (String(a.curator || '').includes('Letterboxd') ? 1 : 0)
+  );
 
   useEffect(() => {
     if (heroCandidates.length <= 1) return;
@@ -328,15 +334,23 @@ export function HomePage({
 
           {/* Right 1/3: Popular Lists + Popular Reviewers */}
           <div className="space-y-8">
-            {/* Curated Lists */}
+            {/* Curated & Letterboxd Lists */}
             <div>
-              <div className="mb-3 pb-1.5 border-b border-[#445566]">
+              <div className="mb-3 pb-1.5 border-b border-[#445566] flex items-center justify-between">
                 <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB]">
-                  Popular Lists
+                  Popular Lists ({collections.length})
                 </h2>
+                {collections.length > 6 && (
+                  <button
+                    onClick={() => setShowAllLists(v => !v)}
+                    className="text-[10px] font-bold uppercase tracking-wider text-[#00E054] hover:underline cursor-pointer"
+                  >
+                    {showAllLists ? 'Show Fewer' : `View All ${collections.length}`}
+                  </button>
+                )}
               </div>
               <div className="space-y-4">
-                {collections.map(col => {
+                {(showAllLists ? orderedCollections : orderedCollections.slice(0, 6)).map(col => {
                   const colMovies = col.movieIds.map(id => movies.find(m => m.id === id)).filter(Boolean);
                   return (
                     <div key={col.id} className="group space-y-2">
@@ -353,9 +367,13 @@ export function HomePage({
                           />
                         ))}
                       </div>
-                      <div>
-                        <h3 className="text-sm font-bold text-white group-hover:text-[#40BCF4] transition-colors">
-                          {col.title}
+                      <div
+                        onClick={() => setActiveCollection(col)}
+                        className="cursor-pointer"
+                      >
+                        <h3 className="text-sm font-bold text-white group-hover:text-[#40BCF4] transition-colors flex items-center justify-between gap-2">
+                          <span className="truncate">{col.title}</span>
+                          <ChevronRight size={13} className="text-[#678] group-hover:text-[#40BCF4] shrink-0" />
                         </h3>
                         <p className="text-[11px] text-[#678]">
                           Curated by <strong className="text-[#9AB]">{col.curator}</strong> • {colMovies.length} films
@@ -409,6 +427,64 @@ export function HomePage({
           </div>
         </section>
       </div>
+
+      {/* Letterboxd List Explorer Modal */}
+      {activeCollection && (
+        <div
+          onClick={() => setActiveCollection(null)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#1C2228] border border-[#2C3440] rounded-[6px] w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up"
+          >
+            <div className={`p-5 border-b border-[#2C3440] bg-gradient-to-r ${activeCollection.accent || 'from-[#00E054]/20 to-[#1C2228]'} flex items-start justify-between gap-4`}>
+              <div>
+                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#00E054] mb-1">
+                  <List size={12} /> Curated List • {activeCollection.curator}
+                </div>
+                <h2 className="font-editorial text-xl sm:text-2xl font-bold text-white">
+                  {activeCollection.title}
+                </h2>
+                <p className="text-xs text-[#9AB] mt-1 max-w-2xl">
+                  {activeCollection.description}
+                </p>
+              </div>
+              <button
+                onClick={() => setActiveCollection(null)}
+                className="p-1.5 rounded-[4px] bg-[#14181C]/70 text-[#9AB] hover:text-white cursor-pointer"
+                aria-label="Close list"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4">
+              {activeCollection.movieIds
+                .map(id => movies.find(m => m.id === id))
+                .filter(Boolean)
+                .map((movie, idx) => (
+                  <div key={movie.id} className="space-y-1">
+                    <div className="flex items-center justify-between text-[10px] font-bold text-[#678] px-0.5">
+                      <span>#{idx + 1}</span>
+                      <span className="text-[#00E054]">{movie.rating.toFixed(1)} ★</span>
+                    </div>
+                    <MoviePosterCard
+                      movie={movie}
+                      userLog={userLogs[movie.id]}
+                      inWatchlist={watchlist.includes(movie.id)}
+                      onSelect={(id) => {
+                        setActiveCollection(null);
+                        onSelectMovie(id);
+                      }}
+                      onToggleWatched={onToggleWatched}
+                      onToggleWatchlist={onToggleWatchlist}
+                    />
+                  </div>
+                ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
