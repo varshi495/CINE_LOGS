@@ -1167,6 +1167,7 @@ export default function App() {
         <AiMovieAssistant
           movies={movies}
           userLogs={userLogs}
+          watchlist={watchlist}
           currentUser={currentUser}
           onClose={() => setAiOpen(false)}
           onSelectMovie={(id) => {
