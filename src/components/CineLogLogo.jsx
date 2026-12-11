@@ -1,97 +1,76 @@
 import React from 'react';
 
 export function CineLogLogo({ size = "md", showTagline = false, showWordmark = true }) {
-  const iconDimensions =
-    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-11 h-11" : "w-9 h-9";
+  const markSize =
+    size === "sm" ? "h-5 w-10" : size === "lg" ? "h-8 w-16" : "h-6 w-12";
   const textSize =
-    size === "sm" ? "text-base" : size === "lg" ? "text-2xl" : "text-xl";
+    size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl";
 
   return (
     <div className="inline-flex items-center gap-2.5 select-none group">
-      {/* Custom Geometric Cinema Viewfinder + Film Frame Aperture SVG Emblem */}
-      <div className={`relative ${iconDimensions} shrink-0 flex items-center justify-center`}>
-        {/* Subtle Ambient Backglow */}
-        <div className="absolute inset-0 rounded-xl bg-gradient-to-tr from-[#00E054]/25 to-[#FACC15]/25 blur-sm group-hover:blur-md group-hover:opacity-100 opacity-75 transition-all duration-300" />
+      {/* Tri-Color Cinema Discs + Overlapping Film Aperture Mark (Orange / Green / Blue) */}
+      <div className={`relative ${markSize} shrink-0 flex items-center`}>
         <svg
-          viewBox="0 0 44 44"
+          viewBox="0 0 64 32"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="relative w-full h-full drop-shadow-md transition-transform duration-300 group-hover:scale-105"
+          className="w-full h-full overflow-visible"
           aria-hidden="true"
         >
-          <defs>
-            <linearGradient id="cinelogFrameGrad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#00E054" />
-              <stop offset="55%" stopColor="#84CC16" />
-              <stop offset="100%" stopColor="#FACC15" />
-            </linearGradient>
-            <linearGradient id="cinelogPlayGrad" x1="17" y1="15" x2="30" y2="29" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FACC15" />
-              <stop offset="100%" stopColor="#FF8000" />
-            </linearGradient>
-          </defs>
-
-          {/* Outer Rounded Cinema Frame */}
-          <rect
-            x="3"
-            y="5"
-            width="38"
-            height="34"
-            rx="9"
-            fill="#14181C"
-            stroke="url(#cinelogFrameGrad)"
-            strokeWidth="2.4"
-          />
-
-          {/* Top & Bottom Sprocket Micro-Perforations */}
-          <rect x="9.5" y="8.5" width="3.5" height="2" rx="1" fill="#00E054" fillOpacity="0.75" />
-          <rect x="20.25" y="8.5" width="3.5" height="2" rx="1" fill="#00E054" fillOpacity="0.75" />
-          <rect x="31" y="8.5" width="3.5" height="2" rx="1" fill="#FACC15" fillOpacity="0.75" />
-
-          <rect x="9.5" y="33.5" width="3.5" height="2" rx="1" fill="#00E054" fillOpacity="0.75" />
-          <rect x="20.25" y="33.5" width="3.5" height="2" rx="1" fill="#00E054" fillOpacity="0.75" />
-          <rect x="31" y="33.5" width="3.5" height="2" rx="1" fill="#FACC15" fillOpacity="0.75" />
-
-          {/* Viewfinder Precision Ring */}
+          {/* Left Disc — Amber Orange */}
           <circle
-            cx="22"
-            cy="22"
-            r="8.8"
-            stroke="#2C3440"
-            strokeWidth="1.5"
-            className="group-hover:stroke-[#00E054]/50 transition-colors"
+            cx="14"
+            cy="16"
+            r="10.5"
+            fill="#FF8000"
+            className="transition-transform duration-300 ease-out group-hover:-translate-x-0.5"
+          />
+          {/* Center Disc — Cine Green */}
+          <circle
+            cx="32"
+            cy="16"
+            r="10.5"
+            fill="#00E054"
+            className="transition-transform duration-300 ease-out group-hover:scale-105 origin-center"
+          />
+          {/* Right Disc — Sky Blue */}
+          <circle
+            cx="50"
+            cy="16"
+            r="10.5"
+            fill="#40BCF4"
+            className="transition-transform duration-300 ease-out group-hover:translate-x-0.5"
           />
 
-          {/* Stylized 'C' Lens Arc */}
+          {/* Crisp Overlap Intersections (Lens Blend) */}
           <path
-            d="M26.5 15.2C25.2 14.3 23.7 13.8 22 13.8C17.47 13.8 13.8 17.47 13.8 22C13.8 26.53 17.47 30.2 22 30.2C23.7 30.2 25.2 29.7 26.5 28.8"
-            stroke="url(#cinelogFrameGrad)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
+            d="M23 9.7A10.5 10.5 0 0 1 23 22.3A10.5 10.5 0 0 1 23 9.7Z"
+            fill="#E2F0CB"
+            fillOpacity="0.28"
+          />
+          <path
+            d="M41 9.7A10.5 10.5 0 0 1 41 22.3A10.5 10.5 0 0 1 41 9.7Z"
+            fill="#CFFAFE"
+            fillOpacity="0.28"
           />
 
-          {/* Central Cinema Play / Prism Notch */}
+          {/* Subtle Center Film Play Notch inside the Green Disc */}
           <path
-            d="M20.2 18.2L27.2 22L20.2 25.8V18.2Z"
-            fill="url(#cinelogPlayGrad)"
-            className="transition-transform duration-300 origin-center group-hover:scale-110"
+            d="M30.2 12.6L35.4 16L30.2 19.4V12.6Z"
+            fill="#14181C"
+            fillOpacity="0.88"
           />
         </svg>
       </div>
 
-      {/* Crisp Typography Wordmark */}
+      {/* Crisp Letterboxd-Inspired Bold Wordmark (Name Preserved: CineLog) */}
       {showWordmark && (
         <div className="flex flex-col text-left leading-none">
-          <div className="flex items-center gap-1">
-            <span className={`${textSize} font-black tracking-tight text-white`}>
-              Cine
-              <span className="bg-gradient-to-r from-[#00E054] to-[#FACC15] bg-clip-text text-transparent">
-                Log
-              </span>
-            </span>
-          </div>
+          <span className={`${textSize} font-black tracking-[-0.03em] text-white`}>
+            Cine<span className="text-white">Log</span>
+          </span>
           {showTagline && (
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9AB] mt-1">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9AB] mt-1">
               Discover • Watch • Rate
             </span>
           )}

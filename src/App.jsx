@@ -692,13 +692,10 @@ export default function App() {
   // RENDER UI
   // ==========================================================================
   return (
-    <div className="min-h-screen flex flex-col bg-[#14181C] text-[#E1E7EF] font-sans selection:bg-[#00E054] selection:text-[#14181C]">
-      {/* Subtle Top Ambient Glow */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(0,224,84,0.06),transparent_65%)] z-0" />
-
-      {/* TOP NAVIGATION BAR */}
-      <header className="sticky top-0 z-40 bg-[#14181C]/85 backdrop-blur-xl border-b border-[#2C3440]/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div className="min-h-screen flex flex-col bg-[#14181C] text-[#9AB] font-sans selection:bg-[#00E054] selection:text-[#14181C]">
+      {/* TOP NAVIGATION BAR (Letterboxd-inspired compact header) */}
+      <header className="sticky top-0 z-40 bg-[#14181C]/90 backdrop-blur-md border-b border-white/[0.06]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <div className="flex items-center gap-6">
             <button
@@ -714,14 +711,13 @@ export default function App() {
             </button>
 
             {/* Primary Nav Links */}
-            <nav className="hidden md:flex items-center gap-1 bg-[#1C2228]/70 p-1 rounded-xl border border-[#2C3440]/70">
+            <nav className="hidden md:flex items-center gap-1">
               {[
-                { id: 'home', label: 'Home', icon: Home },
-                { id: 'discover', label: 'Films', icon: Compass },
-                { id: 'social', label: 'Activity', icon: Activity },
-                { id: 'stats', label: 'Stats', icon: BarChart3 }
+                { id: 'home', label: 'Home' },
+                { id: 'discover', label: 'Films' },
+                { id: 'social', label: 'Activity' },
+                { id: 'stats', label: 'Stats' }
               ].map(item => {
-                const Icon = item.icon;
                 const isActive = activeTab === item.id && !selectedMovieId && !viewedProfileUid;
                 return (
                   <button
@@ -731,13 +727,12 @@ export default function App() {
                       setViewedProfileUid(null);
                       setActiveTab(item.id);
                     }}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-[4px] text-[12px] font-bold uppercase tracking-[0.09em] transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#242C34] text-[#00E054] shadow-sm'
-                        : 'text-[#9AB] hover:text-white hover:bg-[#242C34]/50'
+                        ? 'text-white bg-[#2C3440]/80'
+                        : 'text-[#9AB] hover:text-white'
                     }`}
                   >
-                    <Icon size={14} />
                     {item.label}
                   </button>
                 );
@@ -745,60 +740,59 @@ export default function App() {
             </nav>
           </div>
 
-          {/* Quick Search Bar */}
-          <div className="hidden sm:flex items-center flex-1 max-w-xs relative group">
-            <Search size={15} className="absolute left-3.5 text-[#678] group-focus-within:text-[#00E054] transition-colors" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                if (activeTab !== 'discover') {
-                  setSelectedMovieId(null);
-                  setActiveTab('discover');
-                }
-              }}
-              placeholder="Search films, directors, cast..."
-              className="w-full bg-[#1C2228] text-sm text-white placeholder-[#678] pl-9 pr-10 py-1.5 rounded-full border border-[#2C3440] focus:border-[#00E054] focus:ring-2 focus:ring-[#00E054]/20 focus:outline-none transition-all"
-            />
-            {searchQuery ? (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 text-[#678] hover:text-white cursor-pointer"
-                aria-label="Clear search"
-              >
-                <X size={14} />
-              </button>
-            ) : (
-              <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold text-[#678] bg-[#14181C] border border-[#2C3440] rounded absolute right-2.5 pointer-events-none">
-                /
-              </kbd>
-            )}
-          </div>
+          {/* Right Cluster: Search, CineBot, Auth / + Log */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            {/* Compact Search Bar (Letterboxd white-on-focus input) */}
+            <div className="hidden sm:flex items-center w-44 lg:w-56 relative group">
+              <Search size={13} className="absolute left-3 text-[#678] group-focus-within:text-[#445566] transition-colors pointer-events-none" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  if (activeTab !== 'discover') {
+                    setSelectedMovieId(null);
+                    setActiveTab('discover');
+                  }
+                }}
+                placeholder="Search films..."
+                className="w-full bg-[#2C3440]/75 text-xs font-medium text-white placeholder-[#7D8C9D] pl-8 pr-7 py-1.5 rounded-full border border-white/5 focus:bg-white focus:text-[#14181C] focus:placeholder-[#678] focus:outline-none transition-all"
+              />
+              {searchQuery ? (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2.5 text-[#678] hover:text-[#14181C] cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  <X size={13} />
+                </button>
+              ) : (
+                <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 text-[9px] font-bold text-[#678] bg-[#14181C]/70 rounded-full absolute right-2 pointer-events-none group-focus-within:hidden">
+                  /
+                </kbd>
+              )}
+            </div>
 
-          {/* Right Actions: AI Bot, Log CTA, Auth */}
-          <div className="flex items-center gap-2.5">
             <button
               onClick={() => setAiOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#00E054]/20 to-[#FACC15]/20 border border-[#00E054]/40 text-[#00E054] hover:border-[#00E054] text-xs font-bold transition-all"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#2C3440]/70 hover:bg-[#2C3440] border border-white/10 text-[#E1E7EF] hover:text-[#00E054] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
               title="Open CineBot AI Movie Assistant"
             >
-              <Sparkles size={14} className="text-[#FACC15]" />
-              <span className="hidden lg:inline">CineBot AI</span>
+              <Sparkles size={13} className="text-[#40BCF4]" />
+              <span className="hidden lg:inline">CineBot</span>
             </button>
 
             {currentUser ? (
               <>
                 <button
                   onClick={() => setLogModalMovie(movies[0])}
-                  className="hidden sm:flex items-center gap-1.5 bg-[#00E054] hover:bg-[#00c449] text-[#14181C] font-extrabold text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg shadow-lg shadow-[#00E054]/10 transition-all"
+                  className="hidden sm:flex items-center gap-1 bg-[#00E054] hover:bg-[#00c449] text-[#14181C] font-extrabold text-[11px] uppercase tracking-[0.09em] px-3 py-1.5 rounded-[4px] shadow-md shadow-[#00E054]/15 transition-colors cursor-pointer"
                 >
-                  <Plus size={15} strokeWidth={3} />
+                  <Plus size={14} strokeWidth={3} />
                   Log
                 </button>
 
-                {/* User Dropdown Menu */}
                 <UserNavDropdown
                   user={currentUser}
                   onNavigate={(tab) => {
@@ -811,31 +805,31 @@ export default function App() {
                 />
               </>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => {
                     setAuthMode('login');
                     setAuthModalOpen(true);
                   }}
-                  className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#9AB] hover:text-white transition-colors"
+                  className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-[#9AB] hover:text-white transition-colors cursor-pointer"
                 >
-                  Log In
+                  Sign In
                 </button>
                 <button
                   onClick={() => {
                     setAuthMode('signup');
                     setAuthModalOpen(true);
                   }}
-                  className="px-4 py-1.5 rounded-lg bg-[#00E054] hover:bg-[#00c449] text-[#14181C] text-xs font-extrabold uppercase tracking-wider transition-colors"
+                  className="px-3 py-1.5 rounded-[4px] bg-[#00E054] hover:bg-[#00c449] text-[#14181C] text-[11px] font-extrabold uppercase tracking-[0.09em] transition-colors cursor-pointer"
                 >
-                  Sign Up
+                  Create Account
                 </button>
               </div>
             )}
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-[#9AB] hover:text-white"
+              className="md:hidden p-2 text-[#9AB] hover:text-white cursor-pointer"
             >
               <Menu size={20} />
             </button>
@@ -885,7 +879,7 @@ export default function App() {
       </header>
 
       {/* MAIN CONTENT ROUTER */}
-      <main className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+      <main className="relative z-10 flex-1 w-full pb-20">
         {selectedMovie ? (
           <MovieDetailPage
             movie={selectedMovie}
@@ -1112,18 +1106,19 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="relative z-10 border-t border-[#2C3440]/80 bg-[#0F1317] py-10 px-4 sm:px-6 text-xs text-[#678]">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="relative z-10 border-t border-[#2C3440] bg-[#1D232A] py-9 px-4 sm:px-6 text-xs text-[#678]">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <CineLogLogo size="sm" />
-            <span className="text-[#2C3440]">•</span>
+            <span className="text-[#445566]">•</span>
             <span className="text-[#9AB]">Discover. Watch. Rate. Review.</span>
           </div>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5 uppercase tracking-wider font-bold text-[11px]">
             <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('discover'); }} className="hover:text-white transition-colors cursor-pointer">Films</button>
-            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('social'); }} className="hover:text-white transition-colors cursor-pointer">Members</button>
-            <button onClick={() => setAiOpen(true)} className="hover:text-white transition-colors cursor-pointer">CineBot AI</button>
-            <button onClick={() => setApiSettingsOpen(true)} className="hover:text-white transition-colors cursor-pointer">TMDB & API Settings</button>
+            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('social'); }} className="hover:text-white transition-colors cursor-pointer">Activity</button>
+            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('stats'); }} className="hover:text-white transition-colors cursor-pointer">Stats</button>
+            <button onClick={() => setAiOpen(true)} className="hover:text-[#40BCF4] transition-colors cursor-pointer">CineBot</button>
+            <button onClick={() => setApiSettingsOpen(true)} className="hover:text-white transition-colors cursor-pointer">API</button>
           </div>
         </div>
       </footer>

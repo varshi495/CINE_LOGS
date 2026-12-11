@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Users, CheckCircle2, Activity } from 'lucide-react';
+import { Users, CheckCircle2 } from 'lucide-react';
 import { ReviewCard } from '../components/ReviewCard.jsx';
 
 export function SocialFeedPage({
@@ -26,19 +26,16 @@ export function SocialFeedPage({
   }, [reviews, feedFilter, currentUser]);
 
   return (
-    <div className="pt-6 grid grid-cols-1 lg:grid-cols-3 gap-8 animate-fade-up">
-      <div className="lg:col-span-2 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2C3440] pb-3.5">
-          <div className="flex items-center gap-2.5">
-            <Activity size={18} className="text-[#00E054]" />
-            <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-              Cinephile Activity Feed
-            </h1>
-          </div>
-          <div className="flex items-center gap-1.5 bg-[#1C2228] p-1 rounded-xl border border-[#2C3440]">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 grid grid-cols-1 lg:grid-cols-3 gap-10 animate-fade-up">
+      <div className="lg:col-span-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#445566] pb-2">
+          <h1 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB]">
+            Activity Feed
+          </h1>
+          <div className="flex items-center gap-1 bg-[#1C2228] p-0.5 rounded-[4px] border border-[#2C3440]">
             <button
               onClick={() => setFeedFilter('all')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-[3px] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                 feedFilter === 'all' ? 'bg-[#00E054] text-[#14181C]' : 'text-[#9AB] hover:text-white'
               }`}
             >
@@ -46,7 +43,7 @@ export function SocialFeedPage({
             </button>
             <button
               onClick={() => setFeedFilter('following')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-[3px] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                 feedFilter === 'following' ? 'bg-[#00E054] text-[#14181C]' : 'text-[#9AB] hover:text-white'
               }`}
             >
@@ -56,43 +53,45 @@ export function SocialFeedPage({
         </div>
 
         {displayedReviews.length === 0 ? (
-          <div className="bg-[#1C2228] border border-[#2C3440] rounded-2xl p-10 text-center">
-            <Users size={32} className="mx-auto text-[#678] mb-2" />
+          <div className="bg-[#1C2228] border border-[#2C3440] rounded-[4px] p-10 text-center mt-4">
+            <Users size={30} className="mx-auto text-[#678] mb-2" />
             <p className="text-sm font-bold text-white">No friend activity yet</p>
-            <p className="text-xs text-[#9AB] mt-1">Follow cinephiles on the right to see their reviews and logs here!</p>
+            <p className="text-xs text-[#9AB] mt-1">Follow members on the right to see their reviews here.</p>
           </div>
         ) : (
-          displayedReviews.map(rev => {
-            const movie = movies.find(m => m.id === rev.movieId);
-            if (!movie) return null;
-            return (
-              <ReviewCard
-                key={rev.id}
-                review={rev}
-                movie={movie}
-                currentUser={currentUser}
-                onSelectMovie={onSelectMovie}
-                onLike={() => onLikeReview(rev.id)}
-                onComment={(txt) => onCommentReview(rev.id, txt)}
-                onReport={() => onReportReview(rev.id)}
-                onViewUser={onViewUser}
-              />
-            );
-          })
+          <div>
+            {displayedReviews.map(rev => {
+              const movie = movies.find(m => m.id === rev.movieId);
+              if (!movie) return null;
+              return (
+                <ReviewCard
+                  key={rev.id}
+                  review={rev}
+                  movie={movie}
+                  currentUser={currentUser}
+                  onSelectMovie={onSelectMovie}
+                  onLike={() => onLikeReview(rev.id)}
+                  onComment={(txt) => onCommentReview(rev.id, txt)}
+                  onReport={() => onReportReview(rev.id)}
+                  onViewUser={onViewUser}
+                />
+              );
+            })}
+          </div>
         )}
       </div>
 
       {/* Discover Members Sidebar */}
-      <div className="space-y-4">
-        <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#B8C4D0] pb-2.5 border-b border-[#2C3440]">
-          Suggested Cinephiles
+      <div className="space-y-3">
+        <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB] pb-2 border-b border-[#445566]">
+          Popular Members
         </h2>
-        <div className="bg-[#1C2228]/90 border border-[#2C3440] rounded-2xl divide-y divide-[#2C3440]/80 shadow-lg shadow-black/20">
+        <div className="divide-y divide-[#2C3440]">
           {communityUsers.map(member => {
             const isFollowing = currentUser?.following?.includes(member.uid);
             const isSelf = currentUser?.uid === member.uid;
             return (
-              <div key={member.uid} className="p-4 space-y-2.5 hover:bg-[#242C34]/35 transition-colors">
+              <div key={member.uid} className="py-3.5 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div
                     onClick={() => onViewUser(member.uid)}
@@ -101,22 +100,22 @@ export function SocialFeedPage({
                     <img
                       src={member.avatar}
                       alt={member.name}
-                      className="w-10 h-10 rounded-full object-cover ring-1 ring-[#2C3440] group-hover:ring-[#00E054] transition-all shrink-0"
+                      className="w-9 h-9 rounded-full object-cover ring-1 ring-white/15 group-hover:ring-[#00E054] shrink-0"
                     />
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-white group-hover:text-[#00E054] flex items-center gap-1 truncate transition-colors">
+                      <p className="text-xs font-bold text-white group-hover:text-[#40BCF4] flex items-center gap-1 truncate transition-colors">
                         <span className="truncate">{member.name}</span>
-                        {member.isVerified && <CheckCircle2 size={13} className="text-[#00E054] shrink-0" />}
+                        {member.isVerified && <CheckCircle2 size={12} className="text-[#00E054] shrink-0" />}
                       </p>
-                      <p className="text-xs text-[#7D8C9D] truncate">@{member.username}</p>
+                      <p className="text-[11px] text-[#678] truncate">@{member.username}</p>
                     </div>
                   </div>
                   {!isSelf && (
                     <button
                       onClick={() => onToggleFollow(member.uid)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shrink-0 cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-[3px] text-[10px] font-extrabold uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
                         isFollowing
-                          ? 'bg-[#242C34] text-white border border-[#2C3440]'
+                          ? 'bg-[#2C3440] text-white border border-white/10'
                           : 'bg-[#00E054] hover:bg-[#00c449] text-[#14181C]'
                       }`}
                     >

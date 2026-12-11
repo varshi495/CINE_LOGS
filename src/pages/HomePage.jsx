@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import {
-  TrendingUp,
-  Play,
   ChevronRight,
   ChevronLeft,
+  Eye,
+  Heart,
   Star,
-  Sparkles,
   List,
   MessageSquare,
-  Award,
+  Calendar,
+  Sparkles,
   CheckCircle2,
-  Clock
+  Play
 } from 'lucide-react';
 import { MoviePosterCard } from '../components/MoviePosterCard.jsx';
 import { ReviewCard } from '../components/ReviewCard.jsx';
@@ -42,321 +42,373 @@ export function HomePage({
     if (heroCandidates.length <= 1) return;
     const timer = setInterval(() => {
       setHeroIndex(prev => (prev + 1) % heroCandidates.length);
-    }, 7000);
+    }, 8000);
     return () => clearInterval(timer);
   }, [heroCandidates.length]);
 
   const heroMovie = heroCandidates[heroIndex % heroCandidates.length] || movies[0];
 
+  const letterboxdFeatures = [
+    {
+      icon: Eye,
+      text: "Keep track of every film you’ve ever watched (or just start from the day you join).",
+      hoverAccent: "hover:bg-[#00E054]/15 hover:border-[#00E054]/40 group-hover:text-[#00E054]"
+    },
+    {
+      icon: Heart,
+      text: "Show some love for your favorite films, lists and reviews with a “like”.",
+      hoverAccent: "hover:bg-[#FF8000]/15 hover:border-[#FF8000]/40 group-hover:text-[#FF8000]"
+    },
+    {
+      icon: MessageSquare,
+      text: "Write and share reviews, and follow friends and other members to read theirs.",
+      hoverAccent: "hover:bg-[#40BCF4]/15 hover:border-[#40BCF4]/40 group-hover:text-[#40BCF4]"
+    },
+    {
+      icon: Star,
+      text: "Rate each film on a five-star scale (with halves) to record and share your reaction.",
+      hoverAccent: "hover:bg-[#00E054]/15 hover:border-[#00E054]/40 group-hover:text-[#00E054]"
+    },
+    {
+      icon: Calendar,
+      text: "Keep a diary of your film watching and build a personal watchlist for later.",
+      hoverAccent: "hover:bg-[#FF8000]/15 hover:border-[#FF8000]/40 group-hover:text-[#FF8000]"
+    },
+    {
+      icon: List,
+      text: "Compile and share lists of films on any topic and explore curated collections.",
+      hoverAccent: "hover:bg-[#40BCF4]/15 hover:border-[#40BCF4]/40 group-hover:text-[#40BCF4]"
+    }
+  ];
+
   return (
-    <div className="space-y-12 pt-5 animate-fade-up">
-      {/* CINEMATIC HERO SPOTLIGHT */}
-      <section className="relative rounded-3xl overflow-hidden border border-[#2C3440] bg-[#1C2228] min-h-[400px] sm:min-h-[460px] flex items-end shadow-2xl shadow-black/50">
-        <img
-          key={heroMovie.id}
-          src={heroMovie.backdrop}
-          alt={heroMovie.title}
-          className="absolute inset-0 w-full h-full object-cover opacity-60 transition-opacity duration-700"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#14181C] via-[#14181C]/70 to-black/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#14181C] via-[#14181C]/75 to-transparent" />
+    <div className="animate-fade-up">
+      {/* FULL-BLEED LETTERBOXD-STYLE FADING BACKDROP HERO */}
+      <section className="relative w-full min-h-[430px] sm:min-h-[500px] flex items-end justify-center overflow-hidden bg-[#14181C]">
+        <div className="absolute inset-0 max-w-[1280px] mx-auto">
+          <img
+            key={heroMovie.id}
+            src={heroMovie.backdrop}
+            alt={heroMovie.title}
+            className="w-full h-full object-cover object-center opacity-70 transition-opacity duration-700"
+          />
+          {/* Signature 4-side Letterboxd radial + linear vignette into #14181C */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#14181C] via-[#14181C]/45 to-[#14181C]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#14181C] via-transparent to-[#14181C]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#14181C_95%)]" />
+        </div>
 
-        {/* Spotlight Switcher Controls */}
-        {heroCandidates.length > 1 && (
-          <div className="absolute top-5 right-5 z-20 flex items-center gap-2">
-            <button
-              onClick={() => setHeroIndex(prev => (prev - 1 + heroCandidates.length) % heroCandidates.length)}
-              className="p-2 rounded-full bg-black/50 hover:bg-black/80 border border-white/15 text-white backdrop-blur-md transition-colors cursor-pointer"
-              aria-label="Previous featured film"
-            >
-              <ChevronLeft size={15} />
-            </button>
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/50 border border-white/10 backdrop-blur-md">
-              {heroCandidates.map((m, idx) => (
-                <button
-                  key={m.id}
-                  onClick={() => setHeroIndex(idx)}
-                  aria-label={`Feature ${m.title}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    idx === heroIndex ? 'w-5 bg-[#00E054]' : 'w-1.5 bg-white/35 hover:bg-white/60'
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              onClick={() => setHeroIndex(prev => (prev + 1) % heroCandidates.length)}
-              className="p-2 rounded-full bg-black/50 hover:bg-black/80 border border-white/15 text-white backdrop-blur-md transition-colors cursor-pointer"
-              aria-label="Next featured film"
-            >
-              <ChevronRight size={15} />
-            </button>
-          </div>
-        )}
-
-        <div className="relative z-10 p-6 sm:p-10 max-w-2xl space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00E054]/15 border border-[#00E054]/40 text-[#00E054] text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
-              <TrendingUp size={13} /> Trending Spotlight
-            </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/50 border border-white/10 text-xs font-bold text-white backdrop-blur-sm">
-              <Star size={12} className="fill-[#FACC15] text-[#FACC15]" />
-              {heroMovie.rating.toFixed(1)}
-            </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/50 border border-white/10 text-xs font-medium text-[#B8C4D0] backdrop-blur-sm">
-              <Clock size={12} /> {heroMovie.runtime}m
-            </span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-[1.1]">
-            {currentUser
-              ? `Welcome back, ${currentUser.name.split(' ')[0]}.`
-              : "Track films you’ve watched. Save those you want to see."}
-          </h1>
-
-          <p className="text-sm sm:text-base text-[#B8C4D0] leading-relaxed">
-            {currentUser
-              ? `Tonight's spotlight: ${heroMovie.title} (${heroMovie.year}) directed by ${heroMovie.director} — ${heroMovie.tagline || heroMovie.genres.join(' • ')}`
-              : "Discover. Watch. Rate. Review. Join a thriving community of cinephiles logging films, curating lists, and sharing reviews."}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            {!currentUser ? (
+        {/* Backdrop Film Attribution + Switcher */}
+        <div className="absolute top-4 right-4 sm:right-8 z-20 flex items-center gap-2">
+          <button
+            onClick={() => onSelectMovie(heroMovie.id)}
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-black/55 hover:bg-black/80 border border-white/10 text-[11px] font-medium text-[#CDD8E3] hover:text-white backdrop-blur-md transition-colors cursor-pointer"
+          >
+            <span>Still from <strong className="text-white">{heroMovie.title}</strong> ({heroMovie.year})</span>
+          </button>
+          {heroCandidates.length > 1 && (
+            <div className="flex items-center gap-1 bg-black/55 border border-white/10 rounded-[4px] p-0.5 backdrop-blur-md">
               <button
-                onClick={onOpenSignup}
-                className="px-6 py-3 rounded-xl bg-[#00E054] hover:bg-[#00c449] text-[#14181C] font-extrabold text-sm tracking-wide shadow-xl shadow-[#00E054]/20 transition-all cursor-pointer"
+                onClick={() => setHeroIndex(prev => (prev - 1 + heroCandidates.length) % heroCandidates.length)}
+                className="p-1 text-[#9AB] hover:text-white cursor-pointer"
+                aria-label="Previous backdrop"
               >
-                Get Started — It's Free
+                <ChevronLeft size={14} />
               </button>
-            ) : (
               <button
-                onClick={() => onSelectMovie(heroMovie.id)}
-                className="px-6 py-3 rounded-xl bg-[#00E054] hover:bg-[#00c449] text-[#14181C] font-extrabold text-sm tracking-wide shadow-xl shadow-[#00E054]/20 transition-all flex items-center gap-2 cursor-pointer"
+                onClick={() => setHeroIndex(prev => (prev + 1) % heroCandidates.length)}
+                className="p-1 text-[#9AB] hover:text-white cursor-pointer"
+                aria-label="Next backdrop"
               >
-                <Play size={16} className="fill-current" /> Explore {heroMovie.title}
+                <ChevronRight size={14} />
               </button>
-            )}
-            <button
-              onClick={() => onSelectMovie(heroMovie.id)}
-              className="px-5 py-3 rounded-xl bg-[#242C34]/85 hover:bg-[#2C3440] text-white border border-white/10 font-bold text-sm backdrop-blur-md transition-colors cursor-pointer"
-            >
-              {currentUser ? "Film Details" : `View ${heroMovie.title}`}
-            </button>
-            <button
-              onClick={onExploreAll}
-              className="px-4 py-3 rounded-xl text-[#B8C4D0] hover:text-white font-bold text-sm transition-colors cursor-pointer"
-            >
-              Browse Catalog →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* TRENDING MOVIES */}
-      <section>
-        <div className="flex items-center justify-between mb-5 pb-2.5 border-b border-[#2C3440]/80">
-          <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#B8C4D0] flex items-center gap-2">
-            <TrendingUp size={15} className="text-[#00E054]" /> Trending Movies
-          </h2>
-          <button
-            onClick={onExploreAll}
-            className="text-xs font-bold text-[#7D8C9D] hover:text-[#00E054] flex items-center gap-1 transition-colors cursor-pointer"
-          >
-            View All <ChevronRight size={14} />
-          </button>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 sm:gap-5">
-          {trendingMovies.map(movie => (
-            <MoviePosterCard
-              key={movie.id}
-              movie={movie}
-              userLog={userLogs[movie.id]}
-              inWatchlist={watchlist.includes(movie.id)}
-              onSelect={onSelectMovie}
-              onToggleWatched={onToggleWatched}
-              onToggleWatchlist={onToggleWatchlist}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* POPULAR THIS WEEK */}
-      <section>
-        <div className="flex items-center justify-between mb-5 pb-2.5 border-b border-[#2C3440]/80">
-          <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#B8C4D0] flex items-center gap-2">
-            <Star size={15} className="text-[#FACC15]" /> Popular This Week
-          </h2>
-          <button
-            onClick={onExploreAll}
-            className="text-xs font-bold text-[#7D8C9D] hover:text-[#FACC15] flex items-center gap-1 transition-colors cursor-pointer"
-          >
-            More <ChevronRight size={14} />
-          </button>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 sm:gap-5">
-          {popularWeekMovies.map(movie => (
-            <MoviePosterCard
-              key={movie.id}
-              movie={movie}
-              userLog={userLogs[movie.id]}
-              inWatchlist={watchlist.includes(movie.id)}
-              onSelect={onSelectMovie}
-              onToggleWatched={onToggleWatched}
-              onToggleWatchlist={onToggleWatchlist}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* PERSONALIZED RECOMMENDATIONS */}
-      <section className="bg-gradient-to-br from-[#1C2228]/90 to-[#161B20] border border-[#2C3440] rounded-3xl p-5 sm:p-7 shadow-xl shadow-black/25">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-          <div>
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
-              <Sparkles size={16} className="text-[#00E054]" />
-              {currentUser ? `Recommended For ${currentUser.name.split(' ')[0]}` : "Critically Acclaimed Picks For You"}
-            </h2>
-            <p className="text-xs text-[#7D8C9D] mt-1">
-              Curated dynamically from your watched genres and top-rated favorites
-            </p>
-          </div>
-          <button
-            onClick={onExploreAll}
-            className="self-start sm:self-auto text-xs font-bold text-[#00E054] hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            Explore All Films <ChevronRight size={14} />
-          </button>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-          {recommendedMovies.map(movie => (
-            <MoviePosterCard
-              key={movie.id}
-              movie={movie}
-              userLog={userLogs[movie.id]}
-              inWatchlist={watchlist.includes(movie.id)}
-              onSelect={onSelectMovie}
-              onToggleWatched={onToggleWatched}
-              onToggleWatchlist={onToggleWatchlist}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* FEATURED MOVIE COLLECTIONS */}
-      <section>
-        <div className="flex items-center justify-between mb-5 pb-2.5 border-b border-[#2C3440]/80">
-          <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#B8C4D0] flex items-center gap-2">
-            <List size={15} className="text-[#FACC15]" /> Featured Movie Collections
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {collections.map(col => {
-            const colMovies = col.movieIds.map(id => movies.find(m => m.id === id)).filter(Boolean);
-            return (
-              <div
-                key={col.id}
-                className={`group rounded-2xl border border-[#2C3440] bg-gradient-to-br ${col.accent || 'from-[#1C2228] to-[#242C34]'} bg-[#1C2228] p-5 hover:border-[#00E054]/60 transition-all duration-300 shadow-lg shadow-black/20 flex flex-col justify-between`}
-              >
-                <div>
-                  {/* Overlapping Poster Stack */}
-                  <div className="flex -space-x-3 group-hover:-space-x-1.5 transition-all duration-300 mb-5">
-                    {colMovies.slice(0, 5).map((m, idx) => (
-                      <img
-                        key={m.id}
-                        src={m.poster}
-                        alt={m.title}
-                        onClick={() => onSelectMovie(m.id)}
-                        style={{ zIndex: 10 - idx }}
-                        className="w-16 h-24 rounded-xl object-cover border-2 border-[#14181C] shadow-lg cursor-pointer hover:-translate-y-2 hover:z-30 transition-all duration-200"
-                      />
-                    ))}
-                  </div>
-                  <h3 className="text-base font-bold text-white group-hover:text-[#00E054] transition-colors">
-                    {col.title}
-                  </h3>
-                  <p className="text-xs text-[#9AB] mt-1.5 line-clamp-2 leading-relaxed">
-                    {col.description}
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-[#2C3440]/70 flex items-center justify-between text-[11px] text-[#7D8C9D]">
-                  <span>
-                    Curated by <strong className="text-gray-200">{col.curator}</strong>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#00E054]/10 text-[#00E054] font-bold">
-                    {colMovies.length} films
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* RECENTLY REVIEWED MOVIES (SOCIAL FEED PREVIEW) */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center justify-between pb-2.5 border-b border-[#2C3440]/80">
-            <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#B8C4D0] flex items-center gap-2">
-              <MessageSquare size={15} className="text-[#00E054]" /> Popular Reviews This Week
-            </h2>
-          </div>
-          {reviews.slice(0, 4).map(review => {
-            const movie = movies.find(m => m.id === review.movieId);
-            if (!movie) return null;
-            return (
-              <ReviewCard
-                key={review.id}
-                review={review}
-                movie={movie}
-                currentUser={currentUser}
-                onSelectMovie={onSelectMovie}
-                onLike={() => onLikeReview(review.id)}
-                onComment={(txt) => onCommentReview(review.id, txt)}
-                onViewUser={onViewUser}
-              />
-            );
-          })}
+            </div>
+          )}
         </div>
 
-        {/* Popular Reviewers Sidebar */}
-        <div className="space-y-4">
-          <div className="pb-2.5 border-b border-[#2C3440]/80">
-            <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#B8C4D0] flex items-center gap-2">
-              <Award size={15} className="text-[#FACC15]" /> Popular Reviewers
-            </h2>
-          </div>
-          <div className="bg-[#1C2228]/90 border border-[#2C3440] rounded-2xl divide-y divide-[#2C3440]/80 overflow-hidden shadow-lg shadow-black/20">
-            {communityUsers.slice(0, 6).map(member => (
-              <div key={member.uid} className="p-4 flex items-center justify-between gap-3 hover:bg-[#242C34]/40 transition-colors">
-                <div
-                  onClick={() => onViewUser(member.uid)}
-                  className="flex items-center gap-3 cursor-pointer group min-w-0"
-                >
-                  <img
-                    src={member.avatar}
-                    alt={member.name}
-                    className="w-10 h-10 rounded-full object-cover ring-2 ring-[#2C3440] group-hover:ring-[#00E054] transition-all shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold text-white group-hover:text-[#00E054] flex items-center gap-1 truncate transition-colors">
-                      <span className="truncate">{member.name}</span>
-                      {member.isVerified && <CheckCircle2 size={13} className="text-[#00E054] shrink-0" />}
-                    </p>
-                    <p className="text-xs text-[#7D8C9D] truncate">
-                      @{member.username} • {member.followers.length} followers
-                    </p>
-                  </div>
-                </div>
+        {/* Centered Editorial Headline */}
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14 text-center space-y-5">
+          {!currentUser ? (
+            <>
+              <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-white leading-[1.18] tracking-tight drop-shadow-lg">
+                Track films you’ve watched.
+                <br />
+                Save those you want to see.
+                <br />
+                <span className="text-[#DDE4EC]">Tell your friends what’s good.</span>
+              </h1>
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 <button
-                  onClick={() => onViewUser(member.uid)}
-                  className="px-3 py-1.5 rounded-lg bg-[#242C34] hover:bg-[#00E054] hover:text-[#14181C] text-xs font-bold text-white transition-colors shrink-0 cursor-pointer"
+                  onClick={onOpenSignup}
+                  className="px-6 py-3 rounded-[4px] bg-[#00E054] hover:bg-[#00c449] text-[#14181C] font-extrabold text-xs sm:text-sm uppercase tracking-[0.09em] shadow-xl shadow-[#00E054]/20 transition-all cursor-pointer"
                 >
-                  Profile
+                  Get started — it’s free!
+                </button>
+                <button
+                  onClick={onExploreAll}
+                  className="px-5 py-3 rounded-[4px] bg-[#2C3440]/85 hover:bg-[#445566] text-white font-bold text-xs sm:text-sm uppercase tracking-[0.08em] transition-colors cursor-pointer"
+                >
+                  Browse Films
                 </button>
               </div>
-            ))}
-          </div>
+              <p className="text-xs text-[#9AB] tracking-wide">
+                The social network for film lovers on CineLog.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00E054]">
+                Welcome back, {currentUser.name.split(' ')[0]}
+              </p>
+              <h1 className="font-editorial text-3xl sm:text-4xl font-bold text-white leading-tight drop-shadow-lg">
+                Here’s what CineLog is watching tonight.
+              </h1>
+              <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  onClick={() => onSelectMovie(heroMovie.id)}
+                  className="px-5 py-2.5 rounded-[4px] bg-[#00E054] hover:bg-[#00c449] text-[#14181C] font-extrabold text-xs uppercase tracking-[0.09em] flex items-center gap-2 shadow-lg shadow-[#00E054]/20 cursor-pointer"
+                >
+                  <Play size={14} className="fill-current" /> Open {heroMovie.title}
+                </button>
+                <button
+                  onClick={onExploreAll}
+                  className="px-5 py-2.5 rounded-[4px] bg-[#2C3440]/90 hover:bg-[#445566] text-white font-bold text-xs uppercase tracking-[0.08em] cursor-pointer"
+                >
+                  Explore Catalog
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </section>
+
+      {/* MAIN EDITORIAL CONTENT */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 pt-2">
+        {/* POPULAR THIS WEEK */}
+        <section>
+          <div className="flex items-center justify-between mb-3.5 pb-1.5 border-b border-[#445566]">
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB]">
+              Popular Films This Week
+            </h2>
+            <button
+              onClick={onExploreAll}
+              className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#678] hover:text-white flex items-center gap-0.5 cursor-pointer"
+            >
+              More <ChevronRight size={13} />
+            </button>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5 sm:gap-4">
+            {popularWeekMovies.map(movie => (
+              <MoviePosterCard
+                key={movie.id}
+                movie={movie}
+                userLog={userLogs[movie.id]}
+                inWatchlist={watchlist.includes(movie.id)}
+                onSelect={onSelectMovie}
+                onToggleWatched={onToggleWatched}
+                onToggleWatchlist={onToggleWatchlist}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* "CINELOG LETS YOU..." FEATURE GRID (Iconic Letterboxd 2x3 Tiles) */}
+        {!currentUser && (
+          <section>
+            <div className="mb-3.5 pb-1.5 border-b border-[#445566]">
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB]">
+                CineLog Lets You…
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {letterboxdFeatures.map((feat, i) => {
+                const Icon = feat.icon;
+                return (
+                  <div
+                    key={i}
+                    onClick={onOpenSignup}
+                    className={`group bg-[#2C3440]/60 border border-white/5 rounded-[4px] p-4 flex items-start gap-3.5 transition-all cursor-pointer ${feat.hoverAccent}`}
+                  >
+                    <Icon size={26} className="text-[#678] shrink-0 mt-0.5 transition-colors" />
+                    <p className="text-xs sm:text-[13px] text-[#9AB] group-hover:text-white leading-relaxed transition-colors">
+                      {feat.text}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* TRENDING ON CINELOG */}
+        <section>
+          <div className="flex items-center justify-between mb-3.5 pb-1.5 border-b border-[#445566]">
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB]">
+              Trending on CineLog
+            </h2>
+            <button
+              onClick={onExploreAll}
+              className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#678] hover:text-white flex items-center gap-0.5 cursor-pointer"
+            >
+              View All <ChevronRight size={13} />
+            </button>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5 sm:gap-4">
+            {trendingMovies.map(movie => (
+              <MoviePosterCard
+                key={movie.id}
+                movie={movie}
+                userLog={userLogs[movie.id]}
+                inWatchlist={watchlist.includes(movie.id)}
+                onSelect={onSelectMovie}
+                onToggleWatched={onToggleWatched}
+                onToggleWatchlist={onToggleWatchlist}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* RECOMMENDED FOR YOU */}
+        <section>
+          <div className="flex items-center justify-between mb-3.5 pb-1.5 border-b border-[#445566]">
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB] flex items-center gap-1.5">
+              <Sparkles size={13} className="text-[#00E054]" />
+              {currentUser ? `Recommended For ${currentUser.name.split(' ')[0]}` : "Critically Acclaimed Picks"}
+            </h2>
+            <button
+              onClick={onExploreAll}
+              className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#678] hover:text-white flex items-center gap-0.5 cursor-pointer"
+            >
+              Browse <ChevronRight size={13} />
+            </button>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5 sm:gap-4">
+            {recommendedMovies.map(movie => (
+              <MoviePosterCard
+                key={movie.id}
+                movie={movie}
+                userLog={userLogs[movie.id]}
+                inWatchlist={watchlist.includes(movie.id)}
+                onSelect={onSelectMovie}
+                onToggleWatched={onToggleWatched}
+                onToggleWatchlist={onToggleWatchlist}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* TWO-COLUMN REVIEWS & LISTS / REVIEWERS */}
+        <section className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          {/* Left 2/3: Popular Reviews This Week */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center justify-between mb-1 pb-1.5 border-b border-[#445566]">
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB]">
+                Popular Reviews This Week
+              </h2>
+            </div>
+            <div>
+              {reviews.slice(0, 4).map(review => {
+                const movie = movies.find(m => m.id === review.movieId);
+                if (!movie) return null;
+                return (
+                  <ReviewCard
+                    key={review.id}
+                    review={review}
+                    movie={movie}
+                    currentUser={currentUser}
+                    onSelectMovie={onSelectMovie}
+                    onLike={() => onLikeReview(review.id)}
+                    onComment={(txt) => onCommentReview(review.id, txt)}
+                    onViewUser={onViewUser}
+                  />
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right 1/3: Popular Lists + Popular Reviewers */}
+          <div className="space-y-8">
+            {/* Curated Lists */}
+            <div>
+              <div className="mb-3 pb-1.5 border-b border-[#445566]">
+                <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB]">
+                  Popular Lists
+                </h2>
+              </div>
+              <div className="space-y-4">
+                {collections.map(col => {
+                  const colMovies = col.movieIds.map(id => movies.find(m => m.id === id)).filter(Boolean);
+                  return (
+                    <div key={col.id} className="group space-y-2">
+                      {/* Letterboxd Overlapping Poster Strip */}
+                      <div className="flex -space-x-2 rounded-[4px] overflow-hidden bg-[#1C2228] p-1.5 border border-[#2C3440] group-hover:border-[#40BCF4]/60 transition-colors">
+                        {colMovies.slice(0, 5).map((m, idx) => (
+                          <img
+                            key={m.id}
+                            src={m.poster}
+                            alt={m.title}
+                            onClick={() => onSelectMovie(m.id)}
+                            style={{ zIndex: 10 - idx }}
+                            className="w-1/5 aspect-[2/3] rounded-[3px] object-cover ring-1 ring-[#14181C] shadow-md cursor-pointer hover:scale-105 hover:z-20 transition-transform"
+                          />
+                        ))}
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-bold text-white group-hover:text-[#40BCF4] transition-colors">
+                          {col.title}
+                        </h3>
+                        <p className="text-[11px] text-[#678]">
+                          Curated by <strong className="text-[#9AB]">{col.curator}</strong> • {colMovies.length} films
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Popular Reviewers */}
+            <div>
+              <div className="mb-2 pb-1.5 border-b border-[#445566]">
+                <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9AB]">
+                  Popular Reviewers
+                </h2>
+              </div>
+              <div className="divide-y divide-[#2C3440]">
+                {communityUsers.slice(0, 5).map(member => (
+                  <div key={member.uid} className="py-3 flex items-center justify-between gap-3">
+                    <div
+                      onClick={() => onViewUser(member.uid)}
+                      className="flex items-center gap-3 cursor-pointer group min-w-0"
+                    >
+                      <img
+                        src={member.avatar}
+                        alt={member.name}
+                        className="w-9 h-9 rounded-full object-cover ring-1 ring-white/15 group-hover:ring-[#00E054] shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-white group-hover:text-[#40BCF4] flex items-center gap-1 truncate transition-colors">
+                          <span className="truncate">{member.name}</span>
+                          {member.isVerified && <CheckCircle2 size={12} className="text-[#00E054] shrink-0" />}
+                        </p>
+                        <p className="text-[11px] text-[#678] truncate">
+                          @{member.username} • {member.followers.length} followers
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => onViewUser(member.uid)}
+                      className="px-2.5 py-1 rounded-[3px] bg-[#2C3440] hover:bg-[#445566] text-[10px] font-bold uppercase tracking-wider text-white transition-colors shrink-0 cursor-pointer"
+                    >
+                      Profile
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

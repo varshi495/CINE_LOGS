@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { User, BarChart3, Settings, LogOut } from 'lucide-react';
+import { User, BarChart3, Settings, LogOut, ChevronDown } from 'lucide-react';
 
 export function UserNavDropdown({ user, onNavigate, onOpenSettings, onLogout }) {
   const [open, setOpen] = useState(false);
@@ -17,48 +17,49 @@ export function UserNavDropdown({ user, onNavigate, onOpenSettings, onLogout }) 
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 bg-[#242C34] hover:bg-[#2C3440] pl-1.5 pr-3 py-1 rounded-full border border-[#2C3440] transition-colors"
+        className="flex items-center gap-2 bg-[#2C3440]/70 hover:bg-[#2C3440] pl-1 pr-2.5 py-1 rounded-[4px] border border-white/10 transition-colors cursor-pointer"
       >
         <img
           src={user.avatar}
           alt={user.name}
-          className="w-7 h-7 rounded-full object-cover bg-[#14181C]"
+          className="w-6 h-6 rounded-[3px] object-cover bg-[#14181C]"
         />
-        <span className="text-xs font-bold text-white hidden sm:inline max-w-[100px] truncate">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-white hidden sm:inline max-w-[100px] truncate">
           {user.username}
         </span>
+        <ChevronDown size={12} className="text-[#9AB]" />
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-56 bg-[#1C2228] border border-[#2C3440] rounded-xl shadow-2xl py-2 z-50">
-          <div className="px-4 py-2.5 border-b border-[#2C3440]">
-            <p className="text-sm font-bold text-white truncate">{user.name}</p>
-            <p className="text-xs text-[#678] truncate">@{user.username}</p>
+        <div className="absolute right-0 mt-2 w-52 bg-[#2C3440] border border-[#445566] rounded-[4px] shadow-2xl py-1.5 z-50 animate-fade-up">
+          <div className="px-3.5 py-2 border-b border-[#445566]/60">
+            <p className="text-xs font-bold text-white truncate">{user.name}</p>
+            <p className="text-[11px] text-[#9AB] truncate">@{user.username}</p>
           </div>
           <button
             onClick={() => { setOpen(false); onNavigate('profile'); }}
-            className="w-full text-left px-4 py-2 text-xs font-semibold text-[#E1E7EF] hover:bg-[#242C34] hover:text-[#00E054] flex items-center gap-2.5"
+            className="w-full text-left px-3.5 py-2 text-xs font-semibold text-[#DDE4EC] hover:bg-[#445566]/50 hover:text-[#00E054] flex items-center gap-2.5 cursor-pointer"
           >
-            <User size={14} /> Profile & Watchlist
+            <User size={13} /> Profile & Watchlist
           </button>
           <button
             onClick={() => { setOpen(false); onNavigate('stats'); }}
-            className="w-full text-left px-4 py-2 text-xs font-semibold text-[#E1E7EF] hover:bg-[#242C34] hover:text-[#00E054] flex items-center gap-2.5"
+            className="w-full text-left px-3.5 py-2 text-xs font-semibold text-[#DDE4EC] hover:bg-[#445566]/50 hover:text-[#00E054] flex items-center gap-2.5 cursor-pointer"
           >
-            <BarChart3 size={14} /> Film Statistics
+            <BarChart3 size={13} /> Stats
           </button>
           <button
             onClick={() => { setOpen(false); onOpenSettings(); }}
-            className="w-full text-left px-4 py-2 text-xs font-semibold text-[#E1E7EF] hover:bg-[#242C34] flex items-center gap-2.5"
+            className="w-full text-left px-3.5 py-2 text-xs font-semibold text-[#DDE4EC] hover:bg-[#445566]/50 flex items-center gap-2.5 cursor-pointer"
           >
-            <Settings size={14} /> API & Settings
+            <Settings size={13} /> Settings
           </button>
-          <div className="border-t border-[#2C3440] mt-1 pt-1">
+          <div className="border-t border-[#445566]/60 mt-1 pt-1">
             <button
               onClick={() => { setOpen(false); onLogout(); }}
-              className="w-full text-left px-4 py-2 text-xs font-bold text-rose-400 hover:bg-rose-500/10 flex items-center gap-2.5"
+              className="w-full text-left px-3.5 py-2 text-xs font-bold text-rose-300 hover:bg-rose-500/15 flex items-center gap-2.5 cursor-pointer"
             >
-              <LogOut size={14} /> Log Out
+              <LogOut size={13} /> Sign Out
             </button>
           </div>
         </div>
