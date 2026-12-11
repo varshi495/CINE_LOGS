@@ -114,11 +114,21 @@ export function MovieDetailPage({
             </div>
 
             <button
-              onClick={() => setShowTrailer(!showTrailer)}
+              onClick={() => {
+                if (movie.trailerId) {
+                  setShowTrailer(!showTrailer);
+                } else {
+                  window.open(
+                    `https://www.youtube.com/results?search_query=${encodeURIComponent(`${movie.title} ${movie.year} official trailer`)}`,
+                    '_blank',
+                    'noopener,noreferrer'
+                  );
+                }
+              }}
               className="w-full py-2 rounded-[4px] bg-[#2C3440] hover:bg-[#445566] border border-white/10 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Play size={13} className="text-[#00E054] fill-[#00E054]" />
-              {showTrailer ? "Hide Trailer" : "Trailer"}
+              {movie.trailerId ? (showTrailer ? "Hide Trailer" : "Trailer") : "Watch Trailer ↗"}
             </button>
           </div>
 
