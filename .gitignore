@@ -3,17 +3,19 @@ node_modules/
 .pnp
 .pnp.*
 
-# Build output
+# Build output & Vercel
 dist/
 dist-ssr/
+.vercel/
 *.local
 
-# Environment variables
+# Environment variables & OAuth secrets
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+client_secret_*.json
 
 # Logs
 logs/

@@ -7,27 +7,28 @@ import {
   Menu,
   SlidersHorizontal,
   CheckCircle2,
+  AlertTriangle,
   Home,
   Compass,
   Activity,
   BarChart3
 } from 'lucide-react';
+import { supabase } from './lib/supabase.js';
 import {
-  signInAnonymously,
-  signInWithCustomToken,
-  onAuthStateChanged,
-  signOut
-} from 'firebase/auth';
-import {
-  doc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  onSnapshot,
-  collection,
-  query
-} from 'firebase/firestore';
-import { auth, db, appId } from './firebase/config.js';
+  fetchPublicData,
+  fetchUserPrivateState,
+  ensureUserProfile,
+  updateProfileRow,
+  upsertMovieLog,
+  insertReview,
+  setReviewLike,
+  insertReviewComment,
+  insertReviewReport,
+  setFollowUser,
+  insertCustomList,
+  removeCustomList,
+  addMovieToListDb
+} from './services/cinelogApi.js';
 import {
   INITIAL_MOVIES,
   INITIAL_COLLECTIONS,
@@ -54,7 +55,6 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // --- Auth & User State ---
-  const [firebaseUser, setFirebaseUser] = useState(null);
   const [currentUser, setCurrentUser] = useState(null); // null = guest, object = logged-in CineLog member
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState('login'); // 'login' | 'signup' | 'forgot'
@@ -63,7 +63,7 @@ export default function App() {
   // --- Data State ---
   const [movies, setMovies] = useState(INITIAL_MOVIES);
   const [reviews, setReviews] = useState(INITIAL_REVIEWS);
-  const [collections] = useState(INITIAL_COLLECTIONS);
+  const [collections, setCollections] = useState(INITIAL_COLLECTIONS);
   const [communityUsers, setCommunityUsers] = useState(SEED_USERS);
 
   // User-specific collections/logs
@@ -98,113 +98,104 @@ export default function App() {
   };
 
   // ==========================================================================
-  // FIREBASE AUTHENTICATION & FIRESTORE SYNC
+  // SUPABASE PUBLIC DATA LOAD & AUTH SESSION SYNC
   // ==========================================================================
-  useEffect(() => {
-    if (!auth) return;
-    const initAuth = async () => {
-      try {
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else if (!auth.currentUser) {
-          await signInAnonymously(auth);
-        }
-      } catch (e) {
-        console.warn("Auth init notice:", e.message);
-      }
-    };
-    initAuth();
+  const loadPublicData = async () => {
+    if (!supabase) return;
+    try {
+      const data = await fetchPublicData();
+      if (!data) return;
+      if (data.movies.length > 0) setMovies(data.movies);
+      if (data.collections.length > 0) setCollections(data.collections);
+      if (data.profiles.length > 0) setCommunityUsers(data.profiles);
+      if (data.reviews.length > 0) setReviews(data.reviews);
+    } catch (err) {
+      console.warn("Supabase public load notice (using local fallback):", err.message);
+    }
+  };
 
-    const unsub = onAuthStateChanged(auth, async (fbUser) => {
-      setFirebaseUser(fbUser);
-      if (fbUser && !fbUser.isAnonymous && db) {
-        // Restore persistent CineLog user profile from Firestore
-        try {
-          const profileRef = doc(db, 'artifacts', appId, 'users', fbUser.uid, 'profile', 'main');
-          const snap = await getDoc(profileRef);
-          if (snap.exists()) {
-            setCurrentUser(snap.data());
-          } else {
-            const fallbackProfile = {
-              uid: fbUser.uid,
-              name: fbUser.displayName || fbUser.email?.split('@')[0] || "Cinephile",
-              username: (fbUser.email?.split('@')[0] || "user_" + fbUser.uid.slice(0, 5)).toLowerCase().replace(/[^a-z0-9_]/g, ''),
-              email: fbUser.email || "",
-              bio: "Exploring cinema one frame at a time.",
-              avatar: fbUser.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${fbUser.uid}`,
-              isVerified: false,
-              isAdmin: true,
-              followers: ["u_elena"],
-              following: ["u_elena", "u_marcus"],
-              favorites: ["m1", "m3", "m4", "m11"]
-            };
-            await setDoc(profileRef, fallbackProfile);
-            setCurrentUser(fallbackProfile);
-          }
-        } catch (err) {
-          console.warn("Profile load notice:", err);
+  const hydrateSignedInUser = async (authUser) => {
+    if (!authUser) {
+      setCurrentUser(null);
+      setUserLogs({});
+      setWatchlist([]);
+      setCustomLists([]);
+      return;
+    }
+    try {
+      const [profile, privateState] = await Promise.all([
+        ensureUserProfile(authUser),
+        fetchUserPrivateState(authUser.id)
+      ]);
+      if (profile) {
+        setCurrentUser(profile);
+        setCommunityUsers(prev => {
+          const exists = prev.some(u => u.uid === profile.uid);
+          return exists ? prev.map(u => (u.uid === profile.uid ? profile : u)) : [profile, ...prev];
+        });
+      }
+      if (privateState) {
+        setUserLogs(privateState.userLogs);
+        setWatchlist(privateState.watchlist);
+        setCustomLists(privateState.customLists);
+        if (privateState.reportedReviewIds.size > 0) {
+          setReviews(prev =>
+            prev.map(r => (privateState.reportedReviewIds.has(r.id) ? { ...r, reported: true } : r))
+          );
+        }
+      }
+    } catch (err) {
+      console.warn("Supabase user hydration notice:", err.message);
+    }
+  };
+
+  useEffect(() => {
+    loadPublicData();
+
+    if (!supabase) return;
+
+    // Surface OAuth callback errors if redirected back with ?error=...
+    const urlParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const oauthErr = urlParams.get('error_description') || urlParams.get('error') || hashParams.get('error_description') || hashParams.get('error');
+    const hadOAuthParams = urlParams.has('code') || urlParams.has('error') || hashParams.has('access_token') || hashParams.has('error');
+
+    if (oauthErr) {
+      showToast(oauthErr, "error");
+    }
+    if (hadOAuthParams) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    let handledInitialSession = false;
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user && !handledInitialSession) {
+        handledInitialSession = true;
+        hydrateSignedInUser(session.user);
+        if (hadOAuthParams && !oauthErr) {
+          showToast("Signed in with Google!");
         }
       }
     });
-    return () => unsub();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') {
+        handledInitialSession = false;
+        setCurrentUser(null);
+        setUserLogs({});
+        setWatchlist(["m3", "m16"]);
+        setCustomLists([]);
+      } else if (session?.user && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED')) {
+        if (!handledInitialSession || event === 'SIGNED_IN') {
+          handledInitialSession = true;
+          hydrateSignedInUser(session.user);
+        }
+      }
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
-
-  // Sync user's logs, watchlist, and lists from Firestore when logged in
-  useEffect(() => {
-    if (!db || !firebaseUser || !currentUser) return;
-    const stateRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'cinelogData', 'state');
-    const unsub = onSnapshot(
-      stateRef,
-      (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          if (data.userLogs) setUserLogs(data.userLogs);
-          if (data.watchlist) setWatchlist(data.watchlist);
-          if (data.customLists) setCustomLists(data.customLists);
-        }
-      },
-      (err) => console.warn("Sync state listener:", err)
-    );
-    return () => unsub();
-  }, [firebaseUser, currentUser]);
-
-  // Sync public reviews from Firestore
-  useEffect(() => {
-    if (!db || !firebaseUser) return;
-    const revCol = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
-    const unsub = onSnapshot(
-      query(revCol),
-      (snapshot) => {
-        if (!snapshot.empty) {
-          const remoteReviews = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          const merged = [...remoteReviews];
-          INITIAL_REVIEWS.forEach(seed => {
-            if (!merged.some(r => r.id === seed.id)) merged.push(seed);
-          });
-          merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          setReviews(merged);
-        }
-      },
-      (err) => console.warn("Public reviews listener:", err)
-    );
-    return () => unsub();
-  }, [firebaseUser]);
-
-  // Persist user data helper
-  const persistUserState = async (nextLogs, nextWatchlist, nextLists) => {
-    if (!db || !currentUser) return;
-    try {
-      const stateRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'cinelogData', 'state');
-      await setDoc(stateRef, {
-        userLogs: nextLogs,
-        watchlist: nextWatchlist,
-        customLists: nextLists,
-        updatedAt: Date.now()
-      }, { merge: true });
-    } catch (e) {
-      console.warn("Save state notice:", e);
-    }
-  };
 
   // Optional live TMDB search integration if user enters an API key
   useEffect(() => {
@@ -267,14 +258,17 @@ export default function App() {
 
   const handleLogout = async () => {
     try {
-      if (auth) await signOut(auth);
-      if (auth) await signInAnonymously(auth);
+      if (supabase) await supabase.auth.signOut();
     } catch (e) {
       console.warn(e);
     }
     setCurrentUser(null);
+    setUserLogs({});
+    setWatchlist(["m3", "m16"]);
+    setCustomLists([]);
     setActiveTab('home');
     setSelectedMovieId(null);
+    setViewedProfileUid(null);
     showToast("Signed out of CineLog");
   };
 
@@ -282,32 +276,48 @@ export default function App() {
   // CORE MOVIE & SOCIAL ACTIONS
   // ==========================================================================
   const toggleWatched = (movieId) => {
-    requireAuth(() => {
+    requireAuth(async () => {
+      const movie = movies.find(m => m.id === movieId);
       const existing = userLogs[movieId] || {};
       const nextWatched = !existing.watched;
+      const nextDate = nextWatched ? new Date().toISOString().slice(0, 10) : existing.watchedDate;
       const nextLogs = {
         ...userLogs,
         [movieId]: {
           ...existing,
           watched: nextWatched,
-          watchedDate: nextWatched ? new Date().toISOString().slice(0, 10) : existing.watchedDate
+          watchedDate: nextDate
         }
       };
       setUserLogs(nextLogs);
 
-      // Automatically remove from watchlist when marked watched
       let nextWatchlist = watchlist;
-      if (nextWatched && watchlist.includes(movieId)) {
+      const wasInWatchlist = watchlist.includes(movieId);
+      if (nextWatched && wasInWatchlist) {
         nextWatchlist = watchlist.filter(id => id !== movieId);
         setWatchlist(nextWatchlist);
       }
-      persistUserState(nextLogs, nextWatchlist, customLists);
       showToast(nextWatched ? "Marked as watched" : "Removed from watched");
+
+      if (supabase && movie) {
+        try {
+          await upsertMovieLog(currentUser.uid, movie, {
+            watched: nextWatched,
+            liked: existing.liked,
+            rating: existing.rating,
+            watchedDate: nextDate,
+            inWatchlist: nextWatchlist.includes(movieId)
+          });
+        } catch (err) {
+          console.warn("Save watched error:", err.message);
+        }
+      }
     });
   };
 
   const toggleLikeMovie = (movieId) => {
-    requireAuth(() => {
+    requireAuth(async () => {
+      const movie = movies.find(m => m.id === movieId);
       const existing = userLogs[movieId] || {};
       const nextLiked = !existing.liked;
       const nextLogs = {
@@ -315,53 +325,100 @@ export default function App() {
         [movieId]: { ...existing, liked: nextLiked }
       };
       setUserLogs(nextLogs);
-      persistUserState(nextLogs, watchlist, customLists);
       showToast(nextLiked ? "Added to liked films" : "Removed like");
+
+      if (supabase && movie) {
+        try {
+          await upsertMovieLog(currentUser.uid, movie, {
+            watched: existing.watched,
+            liked: nextLiked,
+            rating: existing.rating,
+            watchedDate: existing.watchedDate,
+            inWatchlist: watchlist.includes(movieId)
+          });
+        } catch (err) {
+          console.warn("Save like error:", err.message);
+        }
+      }
     });
   };
 
   const rateMovie = (movieId, newRating) => {
-    requireAuth(() => {
+    requireAuth(async () => {
+      const movie = movies.find(m => m.id === movieId);
       const existing = userLogs[movieId] || {};
+      const watchedDate = existing.watchedDate || new Date().toISOString().slice(0, 10);
       const nextLogs = {
         ...userLogs,
         [movieId]: {
           ...existing,
           watched: true,
           rating: newRating,
-          watchedDate: existing.watchedDate || new Date().toISOString().slice(0, 10)
+          watchedDate
         }
       };
       setUserLogs(nextLogs);
-      persistUserState(nextLogs, watchlist, customLists);
       showToast(newRating > 0 ? `Rated ${newRating.toFixed(1)} stars` : "Rating cleared");
+
+      if (supabase && movie) {
+        try {
+          await upsertMovieLog(currentUser.uid, movie, {
+            watched: true,
+            liked: existing.liked,
+            rating: newRating,
+            watchedDate,
+            inWatchlist: watchlist.includes(movieId)
+          });
+        } catch (err) {
+          console.warn("Save rating error:", err.message);
+        }
+      }
     });
   };
 
   const toggleWatchlist = (movieId) => {
-    requireAuth(() => {
+    requireAuth(async () => {
+      const movie = movies.find(m => m.id === movieId);
       const exists = watchlist.includes(movieId);
       const nextWatchlist = exists
         ? watchlist.filter(id => id !== movieId)
         : [movieId, ...watchlist];
       setWatchlist(nextWatchlist);
-      persistUserState(userLogs, nextWatchlist, customLists);
       showToast(exists ? "Removed from Watchlist" : "Added to Watchlist");
+
+      if (supabase && movie) {
+        try {
+          const existing = userLogs[movieId] || {};
+          await upsertMovieLog(currentUser.uid, movie, {
+            watched: existing.watched,
+            liked: existing.liked,
+            rating: existing.rating,
+            watchedDate: existing.watchedDate,
+            inWatchlist: !exists
+          });
+        } catch (err) {
+          console.warn("Save watchlist error:", err.message);
+        }
+      }
     });
   };
 
   const publishReview = async ({ movieId, rating, text, watchedDate, rewatch }) => {
     if (!currentUser) return;
-    const newRev = {
+    const movie = movies.find(m => m.id === movieId);
+    const effectiveRating = rating || (userLogs[movieId]?.rating || 4.0);
+    const effectiveDate = watchedDate || new Date().toISOString().slice(0, 10);
+
+    const optimisticRev = {
       id: `rev_${Date.now()}`,
       movieId,
       userId: currentUser.uid,
       userName: currentUser.name,
       userHandle: currentUser.username,
       userAvatar: currentUser.avatar,
-      rating: rating || 4.0,
+      rating: effectiveRating,
       text: text.trim(),
-      watchedDate: watchedDate || new Date().toISOString().slice(0, 10),
+      watchedDate: effectiveDate,
       rewatch: Boolean(rewatch),
       likes: [],
       comments: [],
@@ -369,31 +426,48 @@ export default function App() {
       createdAt: Date.now()
     };
 
-    // Update user logs simultaneously
+    const existing = userLogs[movieId] || {};
     const nextLogs = {
       ...userLogs,
       [movieId]: {
-        ...(userLogs[movieId] || {}),
+        ...existing,
         watched: true,
-        rating: rating || (userLogs[movieId]?.rating || 4.0),
-        watchedDate: newRev.watchedDate
+        rating: effectiveRating,
+        watchedDate: effectiveDate
       }
     };
     setUserLogs(nextLogs);
 
-    let nextWatchlist = watchlist;
     if (watchlist.includes(movieId)) {
-      nextWatchlist = watchlist.filter(id => id !== movieId);
-      setWatchlist(nextWatchlist);
+      setWatchlist(prev => prev.filter(id => id !== movieId));
     }
-    persistUserState(nextLogs, nextWatchlist, customLists);
 
-    setReviews(prev => [newRev, ...prev]);
-    if (db) {
+    setReviews(prev => [optimisticRev, ...prev]);
+
+    if (supabase && movie) {
       try {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reviews', newRev.id), newRev);
+        const [savedRev] = await Promise.all([
+          insertReview(currentUser.uid, movie, {
+            rating: effectiveRating,
+            text,
+            watchedDate: effectiveDate,
+            rewatch
+          }),
+          upsertMovieLog(currentUser.uid, movie, {
+            watched: true,
+            liked: existing.liked,
+            rating: effectiveRating,
+            watchedDate: effectiveDate,
+            inWatchlist: false
+          })
+        ]);
+        if (savedRev) {
+          setReviews(prev =>
+            prev.map(r => (r.id === optimisticRev.id ? { ...r, id: savedRev.id } : r))
+          );
+        }
       } catch (e) {
-        console.warn("Firestore review save notice:", e);
+        console.warn("Supabase review save notice:", e.message);
       }
     }
     showToast("Review published to CineLog!");
@@ -402,21 +476,26 @@ export default function App() {
   const toggleLikeReview = async (reviewId) => {
     requireAuth(async () => {
       const uid = currentUser.uid;
+      const target = reviews.find(r => r.id === reviewId);
+      const currentlyLiked = Boolean(target?.likes?.includes(uid));
+
       setReviews(prev =>
         prev.map(r => {
           if (r.id !== reviewId) return r;
-          const liked = r.likes?.includes(uid);
-          const nextLikes = liked
+          const nextLikes = currentlyLiked
             ? r.likes.filter(id => id !== uid)
             : [...(r.likes || []), uid];
-          if (db) {
-            updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reviews', reviewId), {
-              likes: nextLikes
-            }).catch(() => {});
-          }
           return { ...r, likes: nextLikes };
         })
       );
+
+      if (supabase) {
+        try {
+          await setReviewLike(reviewId, uid, !currentlyLiked);
+        } catch (err) {
+          console.warn("Review like error:", err.message);
+        }
+      }
     });
   };
 
@@ -433,28 +512,37 @@ export default function App() {
       setReviews(prev =>
         prev.map(r => {
           if (r.id !== reviewId) return r;
-          const nextComments = [...(r.comments || []), newComment];
-          if (db) {
-            updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reviews', reviewId), {
-              comments: nextComments
-            }).catch(() => {});
-          }
-          return { ...r, comments: nextComments };
+          return { ...r, comments: [...(r.comments || []), newComment] };
         })
       );
       showToast("Comment added");
+
+      if (supabase) {
+        try {
+          await insertReviewComment(reviewId, currentUser.uid, commentText);
+        } catch (err) {
+          console.warn("Review comment error:", err.message);
+        }
+      }
     });
   };
 
   const reportReview = (reviewId) => {
-    requireAuth(() => {
+    requireAuth(async () => {
       setReviews(prev => prev.map(r => (r.id === reviewId ? { ...r, reported: true } : r)));
       showToast("Review flagged for moderator review", "info");
+      if (supabase) {
+        try {
+          await insertReviewReport(reviewId, currentUser.uid);
+        } catch (err) {
+          console.warn("Report review error:", err.message);
+        }
+      }
     });
   };
 
   const toggleFollowUser = (targetUid) => {
-    requireAuth(() => {
+    requireAuth(async () => {
       if (targetUid === currentUser.uid) return;
       const isFollowing = currentUser.following?.includes(targetUid);
       const nextFollowing = isFollowing
@@ -472,10 +560,15 @@ export default function App() {
           return { ...u, followers: nextFollowers };
         })
       );
-      if (db) {
-        setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main'), updatedUser, { merge: true }).catch(() => {});
-      }
       showToast(isFollowing ? "Unfollowed user" : "Following user");
+
+      if (supabase) {
+        try {
+          await setFollowUser(currentUser.uid, targetUid, !isFollowing);
+        } catch (err) {
+          console.warn("Follow toggle error:", err.message);
+        }
+      }
     });
   };
 
@@ -748,7 +841,7 @@ export default function App() {
             onCommentReview={addCommentToReview}
             onReportReview={reportReview}
             onAddToCustomList={(listId) => {
-              requireAuth(() => {
+              requireAuth(async () => {
                 const nextLists = customLists.map(l => {
                   if (l.id !== listId) return l;
                   const exists = l.movieIds.includes(selectedMovie.id);
@@ -758,8 +851,14 @@ export default function App() {
                   };
                 });
                 setCustomLists(nextLists);
-                persistUserState(userLogs, watchlist, nextLists);
                 showToast("Added film to custom list");
+                if (supabase) {
+                  try {
+                    await addMovieToListDb(listId, selectedMovie);
+                  } catch (err) {
+                    console.warn("Add to list error:", err.message);
+                  }
+                }
               });
             }}
             onViewUser={(uid) => {
@@ -783,30 +882,45 @@ export default function App() {
             customLists={viewedProfileUid === currentUser?.uid ? customLists : []}
             onSelectMovie={(id) => setSelectedMovieId(id)}
             onToggleFollow={() => toggleFollowUser(viewedProfileUid)}
-            onUpdateProfile={(updates) => {
+            onUpdateProfile={async (updates) => {
               const updated = { ...currentUser, ...updates };
               setCurrentUser(updated);
-              if (db) {
-                setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main'), updated, { merge: true }).catch(() => {});
-              }
               showToast("Profile updated");
+              if (supabase && currentUser) {
+                try {
+                  await updateProfileRow(currentUser.uid, updates);
+                } catch (err) {
+                  console.warn("Profile update error:", err.message);
+                }
+              }
             }}
             onToggleWatchlist={toggleWatchlist}
             onToggleWatched={toggleWatched}
-            onCreateList={(title, desc) => {
-              const nextLists = [
-                ...customLists,
-                { id: `cl_${Date.now()}`, title, description: desc, movieIds: [] }
-              ];
-              setCustomLists(nextLists);
-              persistUserState(userLogs, watchlist, nextLists);
+            onCreateList={async (title, desc) => {
+              const tempId = `cl_${Date.now()}`;
+              setCustomLists(prev => [...prev, { id: tempId, title, description: desc, movieIds: [] }]);
               showToast("Custom list created");
+              if (supabase && currentUser) {
+                try {
+                  const created = await insertCustomList(currentUser.uid, title, desc);
+                  if (created) {
+                    setCustomLists(prev => prev.map(l => (l.id === tempId ? created : l)));
+                  }
+                } catch (err) {
+                  console.warn("Create list error:", err.message);
+                }
+              }
             }}
-            onDeleteList={(listId) => {
-              const nextLists = customLists.filter(l => l.id !== listId);
-              setCustomLists(nextLists);
-              persistUserState(userLogs, watchlist, nextLists);
+            onDeleteList={async (listId) => {
+              setCustomLists(prev => prev.filter(l => l.id !== listId));
               showToast("List removed");
+              if (supabase) {
+                try {
+                  await removeCustomList(listId);
+                } catch (err) {
+                  console.warn("Delete list error:", err.message);
+                }
+              }
             }}
             onBack={() => setViewedProfileUid(null)}
           />
@@ -887,31 +1001,46 @@ export default function App() {
             customLists={customLists}
             onSelectMovie={(id) => setSelectedMovieId(id)}
             onToggleFollow={() => {}}
-            onUpdateProfile={(updates) => {
+            onUpdateProfile={async (updates) => {
               if (!currentUser) return;
               const updated = { ...currentUser, ...updates };
               setCurrentUser(updated);
-              if (db) {
-                setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main'), updated, { merge: true }).catch(() => {});
-              }
               showToast("Profile updated");
+              if (supabase) {
+                try {
+                  await updateProfileRow(currentUser.uid, updates);
+                } catch (err) {
+                  console.warn("Profile update error:", err.message);
+                }
+              }
             }}
             onToggleWatchlist={toggleWatchlist}
             onToggleWatched={toggleWatched}
-            onCreateList={(title, desc) => {
-              const nextLists = [
-                ...customLists,
-                { id: `cl_${Date.now()}`, title, description: desc, movieIds: [] }
-              ];
-              setCustomLists(nextLists);
-              persistUserState(userLogs, watchlist, nextLists);
+            onCreateList={async (title, desc) => {
+              const tempId = `cl_${Date.now()}`;
+              setCustomLists(prev => [...prev, { id: tempId, title, description: desc, movieIds: [] }]);
               showToast("Custom list created");
+              if (supabase && currentUser) {
+                try {
+                  const created = await insertCustomList(currentUser.uid, title, desc);
+                  if (created) {
+                    setCustomLists(prev => prev.map(l => (l.id === tempId ? created : l)));
+                  }
+                } catch (err) {
+                  console.warn("Create list error:", err.message);
+                }
+              }
             }}
-            onDeleteList={(listId) => {
-              const nextLists = customLists.filter(l => l.id !== listId);
-              setCustomLists(nextLists);
-              persistUserState(userLogs, watchlist, nextLists);
+            onDeleteList={async (listId) => {
+              setCustomLists(prev => prev.filter(l => l.id !== listId));
               showToast("List removed");
+              if (supabase) {
+                try {
+                  await removeCustomList(listId);
+                } catch (err) {
+                  console.warn("Delete list error:", err.message);
+                }
+              }
             }}
           />
         ) : null}
@@ -942,9 +1071,6 @@ export default function App() {
       {authModalOpen && (
         <AuthModal
           initialMode={authMode}
-          auth={auth}
-          db={db}
-          appId={appId}
           communityUsers={communityUsers}
           onClose={() => {
             setAuthModalOpen(false);
@@ -1005,7 +1131,7 @@ export default function App() {
               </button>
             </div>
             <p className="text-xs text-[#9AB] mb-4 leading-relaxed">
-              CineLog includes a built-in curated catalog of iconic and contemporary films out-of-the-box. Optionally enter a TMDB v3 API Key below to expand live search results dynamically.
+              CineLog includes a built-in curated catalog of iconic and contemporary films stored in Supabase. Optionally enter a TMDB v3 API Key below to expand live search results dynamically.
             </p>
             <label className="block text-xs font-bold uppercase text-[#9AB] mb-1.5">
               TMDB API Key (Optional)
@@ -1031,8 +1157,18 @@ export default function App() {
 
       {/* TOAST NOTIFICATION */}
       {toast && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#242C34] border border-[#00E054] text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold animate-bounce">
-          <CheckCircle2 size={16} className="text-[#00E054]" />
+        <div
+          className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#242C34] text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold border ${
+            toast.type === 'error'
+              ? 'border-rose-500 text-rose-200'
+              : 'border-[#00E054] animate-bounce'
+          }`}
+        >
+          {toast.type === 'error' ? (
+            <AlertTriangle size={16} className="text-rose-400 shrink-0" />
+          ) : (
+            <CheckCircle2 size={16} className="text-[#00E054] shrink-0" />
+          )}
           {toast.message}
         </div>
       )}

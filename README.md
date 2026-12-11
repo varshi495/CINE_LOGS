@@ -1,6 +1,6 @@
 # CineLog — Discover. Watch. Rate. Review.
 
-A dark-themed social film tracking, rating, and review web application built with React, Vite, Tailwind CSS, Lucide Icons, and optional Firebase, TMDB, and Gemini API integrations.
+A dark-themed social film tracking, rating, and review web application built with React, Vite, Tailwind CSS, Lucide Icons, and Supabase (Postgres + Auth + Row Level Security), with optional TMDB and Gemini API integrations.
 
 ## Features
 
@@ -23,10 +23,12 @@ A dark-themed social film tracking, rating, and review web application built wit
     ├── main.jsx
     ├── App.jsx
     ├── index.css
-    ├── firebase/
-    │   └── config.js                           # Firebase Auth & Firestore setup (with offline fallback)
+    ├── lib/
+    │   └── supabase.js                         # Supabase JS client initialization
+    ├── services/
+    │   └── cinelogApi.js                       # Supabase queries, mutations & profile sync
     ├── data/
-    │   └── seedData.js                         # Curated movies, collections, seed users & reviews
+    │   └── seedData.js                         # Fallback curated movies, collections, users & reviews
     ├── components/
     │   ├── AiMovieAssistant.jsx
     │   ├── AuthModal.jsx
@@ -51,27 +53,52 @@ A dark-themed social film tracking, rating, and review web application built wit
 
 - Node.js (v18+ recommended) and npm
 
-### Installation & Development
+### 1. Install Dependencies
 
 ```bash
 npm install
+```
+
+### 2. Start the Development Server
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (by default `http://localhost:5173/`).
+Vite will start the local development server and print the URL (by default `http://localhost:5173/`).
 
-### Production Build
+To specify a custom port or expose the server on your local network:
+
+```bash
+npm run dev -- --port 5173 --host
+```
+
+Press `Ctrl + C` in the terminal to stop the server.
+
+### 3. Production Build & Preview Server
+
+Build the optimized bundle into `dist/` and serve it locally with Vite's preview server:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Optional Configuration
+## Supabase & Optional Configuration
 
-CineLog works out of the box in offline/demo mode using in-memory React state and the built-in catalog. To enable cloud persistence or live AI/catalog lookups, set the following environment variables in a `.env.local` file (not committed to git):
+CineLog is wired to Supabase for Postgres persistence and authentication (`src/lib/supabase.js` and `src/services/cinelogApi.js`). Configure the environment variables below in `.env.local` (already gitignored):
 
-- `VITE_FIREBASE_CONFIG`: JSON string of your Firebase web app config (`apiKey`, `authDomain`, `projectId`, etc.)
-- `VITE_APP_ID`: Optional Firestore namespace ID (defaults to `cinelog-default-app`)
+- `VITE_SUPABASE_URL`: Your Supabase project URL (e.g. `https://<project-ref>.supabase.co`)
+- `VITE_SUPABASE_PUBLISHABLE_KEY`: Your Supabase publishable key (`sb_publishable_...`)
 - `VITE_GEMINI_API_KEY`: Optional Google Gemini API key for live CineBot AI responses (falls back to local recommendations when unset)
 - **TMDB API Key**: Can be entered directly in the in-app **TMDB & API Settings** modal to expand search results dynamically.
+
+### Database Schema (Supabase)
+
+Applied via Supabase MCP migration `cinelog_schema`:
+
+- `public.movies` & `public.collections` — Film catalog and curated editorial collections (public read; authenticated TMDB additions)
+- `public.profiles` & `public.follows` — Cinephile profiles and follower graph
+- `public.user_movie_logs` — Per-user watched, liked, watchlist, and half-star ratings
+- `public.custom_lists` & `public.custom_list_items` — User-created film lists
+- `public.reviews`, `public.review_likes`, `public.review_comments`, `public.review_reports` — Community reviews, likes, comments, and moderation flags

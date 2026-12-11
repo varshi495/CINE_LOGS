@@ -1,17 +1,10 @@
 import React, { useState } from 'react';
 import { X, AlertTriangle, CheckCircle2, Eye, EyeOff } from 'lucide-react';
-import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  GoogleAuthProvider,
-  signInWithPopup,
-  updateProfile
-} from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { supabase } from '../lib/supabase.js';
+import { ensureUserProfile } from '../services/cinelogApi.js';
 import { CineLogLogo } from './CineLogLogo.jsx';
 
-export function AuthModal({ initialMode, auth, db, appId, communityUsers, onClose, onSuccess }) {
+export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
   const [mode, setMode] = useState(initialMode); // 'login' | 'signup' | 'forgot'
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
@@ -36,12 +29,18 @@ export function AuthModal({ initialMode, auth, db, appId, communityUsers, onClos
       }
       setLoading(true);
       try {
-        if (auth) await sendPasswordResetEmail(auth, email.trim());
+        if (supabase) {
+          const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+            redirectTo: window.location.origin
+          });
+          if (resetErr) throw resetErr;
+        }
+        setInfoMessage(`Password reset instructions sent to ${email.trim()}. Check your inbox.`);
       } catch (err) {
-        // Fallback confirmation even if demo project has unconfigured SMTP
+        setError(err.message || "Unable to send password reset email.");
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
-      setInfoMessage(`Password reset instructions sent to ${email.trim()}. Check your inbox.`);
       return;
     }
 
@@ -75,71 +74,88 @@ export function AuthModal({ initialMode, auth, db, appId, communityUsers, onClos
 
       setLoading(true);
       try {
-        let uid = `user_${Date.now()}`;
-        if (auth) {
-          const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
-          uid = cred.user.uid;
-          await updateProfile(cred.user, { displayName: fullName.trim() });
+        if (!supabase) {
+          const localProfile = {
+            uid: `user_${Date.now()}`,
+            name: fullName.trim(),
+            username: cleanHandle,
+            email: email.trim(),
+            bio: "Cinephile on CineLog. Discover. Watch. Rate. Review.",
+            avatar: avatarUrl.trim() || `https://api.dicebear.com/7.x/avataaars/svg?seed=${cleanHandle}`,
+            isVerified: false,
+            followers: [],
+            following: ["u_elena", "u_marcus"],
+            favorites: ["m1", "m3", "m4", "m11"]
+          };
+          onSuccess(localProfile);
+          return;
         }
-        const newProfile = {
-          uid,
-          name: fullName.trim(),
-          username: cleanHandle,
+
+        const { data, error: signUpErr } = await supabase.auth.signUp({
           email: email.trim(),
-          bio: "Cinephile on CineLog. Discover. Watch. Rate. Review.",
-          avatar: avatarUrl.trim() || `https://api.dicebear.com/7.x/avataaars/svg?seed=${cleanHandle}`,
-          isVerified: false,
-          isAdmin: true,
-          followers: [],
-          following: ["u_elena", "u_marcus"],
-          favorites: ["m1", "m3", "m4", "m11"]
-        };
-        if (db) {
-          await setDoc(doc(db, 'artifacts', appId, 'users', uid, 'profile', 'main'), newProfile);
+          password,
+          options: {
+            data: {
+              full_name: fullName.trim(),
+              username: cleanHandle,
+              avatar_url: avatarUrl.trim() || `https://api.dicebear.com/7.x/avataaars/svg?seed=${cleanHandle}`
+            }
+          }
+        });
+        if (signUpErr) throw signUpErr;
+
+        if (data.session && data.user) {
+          const profile = await ensureUserProfile(data.user, {
+            name: fullName.trim(),
+            username: cleanHandle,
+            avatar: avatarUrl.trim() || undefined
+          });
+          onSuccess(profile);
+        } else {
+          setInfoMessage(
+            `Account created for ${email.trim()}! Please check your email to confirm your address before signing in.`
+          );
+          setMode('login');
         }
-        setLoading(false);
-        onSuccess(newProfile);
       } catch (err) {
+        setError(err.message || "Unable to create account.");
+      } finally {
         setLoading(false);
-        setError(err.message?.replace("Firebase: ", "") || "Unable to create account.");
       }
     } else {
       // Login Flow
       setLoading(true);
       try {
-        let uid = `user_${Date.now()}`;
-        let displayName = email.split('@')[0];
-        if (auth) {
-          const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-          uid = cred.user.uid;
-          displayName = cred.user.displayName || displayName;
-          if (db) {
-            const snap = await getDoc(doc(db, 'artifacts', appId, 'users', uid, 'profile', 'main'));
-            if (snap.exists()) {
-              setLoading(false);
-              onSuccess(snap.data());
-              return;
-            }
-          }
+        if (!supabase) {
+          const displayName = email.split('@')[0];
+          const localProfile = {
+            uid: `user_${Date.now()}`,
+            name: displayName,
+            username: displayName.toLowerCase().replace(/[^a-z0-9_]/g, '') || 'cinephile',
+            email: email.trim(),
+            bio: "Discover. Watch. Rate. Review.",
+            avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${displayName}`,
+            isVerified: false,
+            followers: ["u_elena"],
+            following: ["u_elena", "u_marcus"],
+            favorites: ["m1", "m3", "m4", "m11"]
+          };
+          onSuccess(localProfile);
+          return;
         }
-        const profile = {
-          uid,
-          name: displayName,
-          username: displayName.toLowerCase().replace(/[^a-z0-9_]/g, ''),
+
+        const { data, error: signInErr } = await supabase.auth.signInWithPassword({
           email: email.trim(),
-          bio: "Discover. Watch. Rate. Review.",
-          avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${uid}`,
-          isVerified: false,
-          isAdmin: true,
-          followers: ["u_elena"],
-          following: ["u_elena", "u_marcus"],
-          favorites: ["m1", "m3", "m4", "m11"]
-        };
-        setLoading(false);
+          password
+        });
+        if (signInErr) throw signInErr;
+
+        const profile = await ensureUserProfile(data.user);
         onSuccess(profile);
       } catch (err) {
+        setError(err.message || "Invalid email or password.");
+      } finally {
         setLoading(false);
-        setError(err.message?.replace("Firebase: ", "") || "Invalid email or password.");
       }
     }
   };
@@ -148,35 +164,50 @@ export function AuthModal({ initialMode, auth, db, appId, communityUsers, onClos
     setError("");
     setLoading(true);
     try {
-      if (auth) {
-        const provider = new GoogleAuthProvider();
-        const cred = await signInWithPopup(auth, provider);
-        const uid = cred.user.uid;
-        const profile = {
-          uid,
-          name: cred.user.displayName || "CineLog Member",
-          username: (cred.user.email?.split('@')[0] || "cinephile").toLowerCase().replace(/[^a-z0-9_]/g, ''),
-          email: cred.user.email || "",
-          bio: "Discover. Watch. Rate. Review.",
-          avatar: cred.user.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${uid}`,
-          isVerified: true,
-          isAdmin: true,
-          followers: ["u_elena"],
-          following: ["u_elena", "u_marcus"],
-          favorites: ["m1", "m3", "m4", "m11"]
-        };
-        if (db) {
-          await setDoc(doc(db, 'artifacts', appId, 'users', uid, 'profile', 'main'), profile, { merge: true });
-        }
+      if (!supabase) {
+        setError("Google Sign-In requires Supabase configuration. Use Email/Password Sign Up or Log In.");
         setLoading(false);
-        onSuccess(profile);
-      } else {
-        setLoading(false);
-        setError("Google Sign-In requires Firebase configuration. Use Email/Password Sign Up or Log In.");
+        return;
       }
+
+      // Check live Supabase Auth provider settings before redirecting so users never hit a raw 400 JSON page
+      const supabaseUrl = import.meta.env?.VITE_SUPABASE_URL;
+      const supabaseKey = import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY;
+      if (supabaseUrl && supabaseKey) {
+        const settingsRes = await fetch(`${supabaseUrl}/auth/v1/settings`, {
+          headers: { apikey: supabaseKey }
+        });
+        if (settingsRes.ok) {
+          const settings = await settingsRes.json();
+          if (!settings?.external?.google) {
+            setError(
+              "Google login is disabled in your Supabase project. Enable Google under Authentication → Providers in the Supabase Dashboard (and add your Google Client ID & Secret), or use Email/Password below."
+            );
+            setLoading(false);
+            return;
+          }
+        }
+      }
+
+      const { error: oauthErr } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin,
+          queryParams: {
+            access_type: 'offline',
+            prompt: 'select_account'
+          }
+        }
+      });
+      if (oauthErr) throw oauthErr;
     } catch (err) {
       setLoading(false);
-      setError("Google popup closed or blocked in preview. Use Email/Password Sign Up or Log In.");
+      const msg = err?.message || "";
+      if (msg.toLowerCase().includes("provider is not enabled") || msg.toLowerCase().includes("unsupported provider")) {
+        setError("Google provider is not enabled yet in Supabase Dashboard (Authentication → Providers → Google).");
+      } else {
+        setError(msg || "Google OAuth failed.");
+      }
     }
   };
 
@@ -343,13 +374,29 @@ export function AuthModal({ initialMode, auth, db, appId, communityUsers, onClos
 
             <button
               type="button"
+              disabled={loading}
               onClick={handleGoogleSignIn}
-              className="w-full py-2.5 rounded-xl bg-[#242C34] hover:bg-[#2C3440] border border-[#2C3440] text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-2.5 rounded-xl bg-[#242C34] hover:bg-[#2C3440] border border-[#2C3440] text-white text-xs font-bold flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
             >
-              <span className="w-4 h-4 rounded-full bg-white text-[#14181C] font-black text-[10px] flex items-center justify-center">
-                G
-              </span>
-              Continue with Google
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                />
+              </svg>
+              {loading ? "Redirecting to Google..." : "Continue with Google"}
             </button>
           </>
         )}
