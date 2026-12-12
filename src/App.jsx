@@ -10,8 +10,7 @@ import {
   AlertTriangle,
   Home,
   Compass,
-  Activity,
-  BarChart3
+  Activity
 } from 'lucide-react';
 import { supabase } from './lib/supabase.js';
 import {
@@ -45,11 +44,11 @@ import { DiscoveryPage } from './pages/DiscoveryPage.jsx';
 import { MovieDetailPage } from './pages/MovieDetailPage.jsx';
 import { UserProfilePage } from './pages/UserProfilePage.jsx';
 import { SocialFeedPage } from './pages/SocialFeedPage.jsx';
-import { StatsDashboardPage } from './pages/StatsDashboardPage.jsx';
 
 export default function App() {
   // --- Navigation & View State ---
-  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'discover' | 'social' | 'profile' | 'stats'
+  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'discover' | 'social' | 'profile'
+  const [profileSubTab, setProfileSubTab] = useState('watched');
   const [selectedMovieId, setSelectedMovieId] = useState(null);
   const [viewedProfileUid, setViewedProfileUid] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -720,8 +719,7 @@ export default function App() {
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'discover', label: 'Films' },
-                { id: 'social', label: 'Activity' },
-                { id: 'stats', label: 'Stats' }
+                { id: 'social', label: 'Activity' }
               ].map(item => {
                 const isActive = activeTab === item.id && !selectedMovieId && !viewedProfileUid;
                 return (
@@ -808,7 +806,13 @@ export default function App() {
                   onNavigate={(tab) => {
                     setSelectedMovieId(null);
                     setViewedProfileUid(null);
-                    setActiveTab(tab);
+                    if (tab === 'profile:stats') {
+                      setProfileSubTab('stats');
+                      setActiveTab('profile');
+                    } else {
+                      setProfileSubTab('watched');
+                      setActiveTab(tab);
+                    }
                   }}
                   onOpenSettings={() => setApiSettingsOpen(true)}
                   onLogout={handleLogout}
@@ -867,7 +871,6 @@ export default function App() {
                 { id: 'home', label: 'Home' },
                 { id: 'discover', label: 'Films' },
                 { id: 'social', label: 'Social Feed' },
-                { id: 'stats', label: 'Statistics' },
                 ...(currentUser ? [{ id: 'profile', label: 'My Profile' }] : [])
               ].map(tab => (
                 <button
@@ -1047,17 +1050,6 @@ export default function App() {
             onToggleFollow={toggleFollowUser}
             onViewUser={(uid) => setViewedProfileUid(uid)}
           />
-        ) : activeTab === 'stats' ? (
-          <StatsDashboardPage
-            movies={movies}
-            userLogs={userLogs}
-            reviews={reviews.filter(r => r.userId === currentUser?.uid)}
-            currentUser={currentUser}
-            onOpenLogin={() => {
-              setAuthMode('login');
-              setAuthModalOpen(true);
-            }}
-          />
         ) : activeTab === 'profile' ? (
           <UserProfilePage
             profileUser={currentUser || communityUsers[0]}
@@ -1068,6 +1060,11 @@ export default function App() {
             userLogs={userLogs}
             watchlist={watchlist}
             customLists={customLists}
+            initialSubTab={profileSubTab}
+            onOpenLogin={() => {
+              setAuthMode('login');
+              setAuthModalOpen(true);
+            }}
             onSelectMovie={(id) => setSelectedMovieId(id)}
             onToggleFollow={() => {}}
             onUpdateProfile={async (updates) => {
@@ -1126,7 +1123,7 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-5 uppercase tracking-wider font-bold text-[11px]">
             <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('discover'); }} className="hover:text-white transition-colors cursor-pointer">Films</button>
             <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('social'); }} className="hover:text-white transition-colors cursor-pointer">Activity</button>
-            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('stats'); }} className="hover:text-white transition-colors cursor-pointer">Stats</button>
+            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setProfileSubTab('stats'); setActiveTab('profile'); }} className="hover:text-white transition-colors cursor-pointer">Stats</button>
             <button onClick={() => setAiOpen(true)} className="hover:text-[#40BCF4] transition-colors cursor-pointer">CineBot</button>
             <button onClick={() => setApiSettingsOpen(true)} className="hover:text-white transition-colors cursor-pointer">API</button>
           </div>

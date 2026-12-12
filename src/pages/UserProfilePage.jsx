@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ChevronLeft, Edit3, Trash2 } from 'lucide-react';
 import { MoviePosterCard } from '../components/MoviePosterCard.jsx';
 import { ReviewCard } from '../components/ReviewCard.jsx';
+import { StatsDashboardPage } from './StatsDashboardPage.jsx';
 
 export function UserProfilePage({
   profileUser,
@@ -12,6 +13,7 @@ export function UserProfilePage({
   userLogs,
   watchlist,
   customLists,
+  initialSubTab = 'watched',
   onSelectMovie,
   onToggleFollow,
   onUpdateProfile,
@@ -19,9 +21,14 @@ export function UserProfilePage({
   onToggleWatched,
   onCreateList,
   onDeleteList,
+  onOpenLogin,
   onBack
 }) {
-  const [subTab, setSubTab] = useState('watched'); // 'watched' | 'reviews' | 'watchlist' | 'lists'
+  const [subTab, setSubTab] = useState(initialSubTab); // 'watched' | 'reviews' | 'watchlist' | 'lists' | 'stats'
+
+  useEffect(() => {
+    setSubTab(initialSubTab || 'watched');
+  }, [profileUser.uid, initialSubTab]);
   const [editingBio, setEditingBio] = useState(false);
   const [bioDraft, setBioDraft] = useState(profileUser.bio || "");
   const [newListTitle, setNewListTitle] = useState("");
@@ -177,7 +184,8 @@ export function UserProfilePage({
           { id: 'watched', label: `Films (${watchedMovies.length})` },
           { id: 'reviews', label: `Reviews (${userReviews.length})` },
           { id: 'watchlist', label: `Watchlist (${watchlistMovies.length})` },
-          { id: 'lists', label: `Lists (${customLists.length})` }
+          { id: 'lists', label: `Lists (${customLists.length})` },
+          { id: 'stats', label: 'Stats' }
         ].map(t => (
           <button
             key={t.id}
@@ -338,6 +346,18 @@ export function UserProfilePage({
             })}
           </div>
         </div>
+      )}
+
+      {subTab === 'stats' && (
+        <StatsDashboardPage
+          embedded
+          movies={movies}
+          userLogs={userLogs}
+          reviews={userReviews}
+          profileUser={profileUser}
+          currentUser={currentUser}
+          onOpenLogin={onOpenLogin}
+        />
       )}
     </div>
   );

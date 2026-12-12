@@ -43,7 +43,7 @@ export function UserNavDropdown({ user, onNavigate, onOpenSettings, onLogout }) 
             <User size={13} /> Profile & Watchlist
           </button>
           <button
-            onClick={() => { setOpen(false); onNavigate('stats'); }}
+            onClick={() => { setOpen(false); onNavigate('profile:stats'); }}
             className="w-full text-left px-3.5 py-2 text-xs font-semibold text-[#DDE4EC] hover:bg-[#445566]/50 hover:text-[#00E054] flex items-center gap-2.5 cursor-pointer"
           >
             <BarChart3 size={13} /> Stats

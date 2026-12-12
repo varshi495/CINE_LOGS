@@ -1,8 +1,17 @@
 import React from 'react';
 import { Film, Clock, MessageSquare, Award, Star } from 'lucide-react';
 
-export function StatsDashboardPage({ movies, userLogs, reviews, currentUser, onOpenLogin }) {
-  const watchedIds = Object.keys(userLogs).filter(id => userLogs[id]?.watched);
+export function StatsDashboardPage({
+  movies,
+  userLogs,
+  reviews,
+  currentUser,
+  profileUser = null,
+  embedded = false,
+  onOpenLogin
+}) {
+  const displayUser = profileUser || currentUser;
+  const watchedIds = Object.keys(userLogs || {}).filter(id => userLogs[id]?.watched);
   const sampleFallbackIds = ["m1", "m2", "m3", "m4", "m5", "m7", "m11", "m14"];
   const activeIds = watchedIds.length > 0 ? watchedIds : sampleFallbackIds;
   const activeMovies = activeIds.map(id => movies.find(m => m.id === id)).filter(Boolean);
@@ -36,12 +45,12 @@ export function StatsDashboardPage({ movies, userLogs, reviews, currentUser, onO
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
 
-  const decadeCounts = { "1990s": 0, "2000s": 0, "2010s": 0, "2020s": 0 };
+  const decadeCounts = { "Classics": 0, "2000s": 0, "2010s": 0, "2020s": 0 };
   activeMovies.forEach(m => {
     if (m.year >= 2020) decadeCounts["2020s"]++;
     else if (m.year >= 2010) decadeCounts["2010s"]++;
     else if (m.year >= 2000) decadeCounts["2000s"]++;
-    else decadeCounts["1990s"]++;
+    else decadeCounts["Classics"]++;
   });
 
   const kpis = [
@@ -53,19 +62,19 @@ export function StatsDashboardPage({ movies, userLogs, reviews, currentUser, onO
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-8 animate-fade-up">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#445566]">
+    <div className={embedded ? "space-y-6 animate-fade-up" : "max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-8 animate-fade-up"}>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-[#445566]">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            {currentUser ? `${currentUser.name}’s Year in Film` : "CineLog Stats"}
-          </h1>
+          <h2 className="font-editorial text-xl sm:text-2xl font-bold text-white tracking-tight">
+            {displayUser ? `${displayUser.name}’s Year in Film` : "CineLog Stats"}
+          </h2>
           <p className="text-xs text-[#9AB] mt-1">
             {watchedIds.length > 0
               ? "Live analytics computed from your CineLog diary"
               : "Sample analytics — log films to build your personal year in film."}
           </p>
         </div>
-        {!currentUser && (
+        {!currentUser && onOpenLogin && (
           <button
             onClick={onOpenLogin}
             className="px-4 py-2 rounded-[4px] bg-[#00E054] hover:bg-[#00c449] text-[#14181C] font-extrabold text-[11px] uppercase tracking-wider cursor-pointer"
