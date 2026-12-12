@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, Film, X } from 'lucide-react';
 import { GENRES } from '../data/seedData.js';
 import { MoviePosterCard } from '../components/MoviePosterCard.jsx';
@@ -21,6 +21,15 @@ export function DiscoveryPage({
   onToggleWatched,
   onToggleWatchlist
 }) {
+  const [visibleCount, setVisibleCount] = useState(48);
+
+  useEffect(() => {
+    setVisibleCount(48);
+  }, [searchQuery, selectedGenre, selectedDecade, minRating, sortBy]);
+
+  const displayedMovies = movies.slice(0, visibleCount);
+  const remainingCount = Math.max(0, movies.length - displayedMovies.length);
+
   const hasActiveFilters =
     Boolean(searchQuery.trim()) ||
     selectedGenre !== "All" ||
@@ -146,19 +155,35 @@ export function DiscoveryPage({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {movies.map(movie => (
-            <MoviePosterCard
-              key={movie.id}
-              movie={movie}
-              userLog={userLogs[movie.id]}
-              inWatchlist={watchlist.includes(movie.id)}
-              onSelect={onSelectMovie}
-              onToggleWatched={onToggleWatched}
-              onToggleWatchlist={onToggleWatchlist}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {displayedMovies.map(movie => (
+              <MoviePosterCard
+                key={movie.id}
+                movie={movie}
+                userLog={userLogs[movie.id]}
+                inWatchlist={watchlist.includes(movie.id)}
+                onSelect={onSelectMovie}
+                onToggleWatched={onToggleWatched}
+                onToggleWatchlist={onToggleWatchlist}
+              />
+            ))}
+          </div>
+
+          {remainingCount > 0 && (
+            <div className="pt-4 pb-2 flex flex-col items-center gap-2">
+              <p className="text-[11px] text-[#678]">
+                Showing {displayedMovies.length} of {movies.length.toLocaleString()} films
+              </p>
+              <button
+                onClick={() => setVisibleCount(c => c + 48)}
+                className="px-6 py-2.5 rounded-[4px] bg-[#2C3440] hover:bg-[#445566] border border-white/10 text-xs font-extrabold uppercase tracking-wider text-white transition-colors cursor-pointer"
+              >
+                Load {Math.min(48, remainingCount)} More ({remainingCount} remaining)
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

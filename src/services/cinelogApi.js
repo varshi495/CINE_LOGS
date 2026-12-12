@@ -48,12 +48,29 @@ function mapProfileRow(row, followersMap, followingMap) {
   };
 }
 
+async function fetchAllMovies() {
+  const allRows = [];
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from('movies')
+      .select('*')
+      .order('rating_count', { ascending: false })
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    if (!data || data.length === 0) break;
+    allRows.push(...data);
+    if (data.length < pageSize) break;
+  }
+  return allRows;
+}
+
 export async function fetchPublicData() {
   if (!supabase) return null;
 
-  const [moviesRes, collectionsRes, profilesRes, followsRes, reviewsRes, likesRes, commentsRes] =
+  const [moviesData, collectionsRes, profilesRes, followsRes, reviewsRes, likesRes, commentsRes] =
     await Promise.all([
-      supabase.from('movies').select('*').order('rating_count', { ascending: false }),
+      fetchAllMovies(),
       supabase.from('collections').select('*').order('id', { ascending: true }),
       supabase.from('profiles').select('*').order('created_at', { ascending: true }),
       supabase.from('follows').select('follower_id, following_id'),
@@ -62,13 +79,14 @@ export async function fetchPublicData() {
       supabase.from('review_comments').select('*').order('created_at', { ascending: true })
     ]);
 
-  if (moviesRes.error) throw moviesRes.error;
   if (collectionsRes.error) throw collectionsRes.error;
   if (profilesRes.error) throw profilesRes.error;
   if (followsRes.error) throw followsRes.error;
   if (reviewsRes.error) throw reviewsRes.error;
   if (likesRes.error) throw likesRes.error;
   if (commentsRes.error) throw commentsRes.error;
+
+  const moviesRes = { data: moviesData };
 
   const followersMap = new Map();
   const followingMap = new Map();

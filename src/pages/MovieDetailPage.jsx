@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   ChevronLeft,
   Play,
@@ -36,8 +36,46 @@ export function MovieDetailPage({
   onViewUser
 }) {
   const [showTrailer, setShowTrailer] = useState(false);
+  const [resolvedTrailerId, setResolvedTrailerId] = useState('');
+  const [trailerLoading, setTrailerLoading] = useState(false);
+  const [trailerError, setTrailerError] = useState(false);
   const [listDropdownOpen, setListDropdownOpen] = useState(false);
   const [infoTab, setInfoTab] = useState('cast'); // 'cast' | 'crew' | 'genres' | 'details'
+
+  useEffect(() => {
+    setShowTrailer(false);
+    setResolvedTrailerId('');
+    setTrailerLoading(false);
+    setTrailerError(false);
+  }, [movie.id]);
+
+  const activeTrailerId = movie.trailerId || resolvedTrailerId;
+
+  const handleToggleTrailer = async () => {
+    if (showTrailer) {
+      setShowTrailer(false);
+      return;
+    }
+    setShowTrailer(true);
+    if (activeTrailerId || trailerLoading) return;
+
+    setTrailerLoading(true);
+    setTrailerError(false);
+    try {
+      const res = await fetch(
+        `/api/trailer?title=${encodeURIComponent(movie.title)}&year=${encodeURIComponent(movie.year || '')}`
+      );
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.videoId) {
+        throw new Error('Trailer unavailable');
+      }
+      setResolvedTrailerId(data.videoId);
+    } catch {
+      setTrailerError(true);
+    } finally {
+      setTrailerLoading(false);
+    }
+  };
 
   const isWatched = Boolean(userLog?.watched);
   const isLiked = Boolean(userLog?.liked);
@@ -114,21 +152,11 @@ export function MovieDetailPage({
             </div>
 
             <button
-              onClick={() => {
-                if (movie.trailerId) {
-                  setShowTrailer(!showTrailer);
-                } else {
-                  window.open(
-                    `https://www.youtube.com/results?search_query=${encodeURIComponent(`${movie.title} ${movie.year} official trailer`)}`,
-                    '_blank',
-                    'noopener,noreferrer'
-                  );
-                }
-              }}
+              onClick={handleToggleTrailer}
               className="w-full py-2 rounded-[4px] bg-[#2C3440] hover:bg-[#445566] border border-white/10 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Play size={13} className="text-[#00E054] fill-[#00E054]" />
-              {movie.trailerId ? (showTrailer ? "Hide Trailer" : "Trailer") : "Watch Trailer ↗"}
+              {showTrailer ? "Hide Trailer" : "Play Trailer"}
             </button>
           </div>
 
@@ -371,14 +399,38 @@ export function MovieDetailPage({
                 <X size={18} />
               </button>
             </div>
-            <div className="aspect-video w-full rounded-[4px] overflow-hidden bg-black">
-              <iframe
-                className="w-full h-full"
-                src={`https://www.youtube.com/embed/${movie.trailerId}?autoplay=1`}
-                title={`${movie.title} Trailer`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+            <div className="aspect-video w-full rounded-[4px] overflow-hidden bg-black flex items-center justify-center">
+              {trailerLoading ? (
+                <div className="flex flex-col items-center gap-2 text-xs text-[#9AB]">
+                  <span className="w-6 h-6 border-2 border-[#00E054] border-t-transparent rounded-full animate-spin" />
+                  <span>Loading official trailer inside CineLog…</span>
+                </div>
+              ) : activeTrailerId ? (
+                <iframe
+                  className="w-full h-full"
+                  src={`https://www.youtube.com/embed/${activeTrailerId}?autoplay=1&rel=0`}
+                  title={`${movie.title} Trailer`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <div className="text-center space-y-2 px-4">
+                  <p className="text-xs text-[#9AB]">
+                    {trailerError
+                      ? 'Could not load an embeddable trailer right now.'
+                      : 'Preparing trailer player…'}
+                  </p>
+                  <button
+                    onClick={() => {
+                      setShowTrailer(false);
+                      setTimeout(handleToggleTrailer, 50);
+                    }}
+                    className="px-3 py-1.5 rounded-[4px] bg-[#2C3440] hover:bg-[#445566] text-xs font-bold text-white cursor-pointer"
+                  >
+                    Retry Inline Player
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         )}

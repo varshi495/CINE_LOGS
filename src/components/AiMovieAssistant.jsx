@@ -92,7 +92,26 @@ export function AiMovieAssistant({
     setInput('');
     setLoading(true);
 
-    const compactCatalog = movies
+    const qTokens = queryText
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((t) => t.length >= 3);
+    const catalogSubset =
+      movies.length <= 220
+        ? movies
+        : [...movies]
+            .sort((a, b) => {
+              const hayA = `${a.title} ${a.director} ${a.genres.join(' ')} ${(a.cast || []).join(' ')} ${a.year}`.toLowerCase();
+              const hayB = `${b.title} ${b.director} ${b.genres.join(' ')} ${(b.cast || []).join(' ')} ${b.year}`.toLowerCase();
+              const hitsA = qTokens.reduce((acc, tok) => acc + (hayA.includes(tok) ? 10 : 0), 0);
+              const hitsB = qTokens.reduce((acc, tok) => acc + (hayB.includes(tok) ? 10 : 0), 0);
+              const scoreA = hitsA + (a.trending ? 2 : 0) + (a.rating || 0) * 0.4;
+              const scoreB = hitsB + (b.trending ? 2 : 0) + (b.rating || 0) * 0.4;
+              return scoreB - scoreA;
+            })
+            .slice(0, 200);
+
+    const compactCatalog = catalogSubset
       .map((m) => `${m.id}:${m.title}(${m.year},${m.genres[0] || 'Film'})`)
       .join(' | ');
 

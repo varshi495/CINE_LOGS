@@ -1,3 +1,5 @@
+import extraMovies from './extraMovies.json';
+
 export const GENRES = [
   "All",
   "Sci-Fi",
@@ -3024,7 +3026,8 @@ export const INITIAL_MOVIES = [
     "trailerId": "",
     "trending": false,
     "popularWeek": false
-  }
+  },
+  ...extraMovies
 ];
 
 export const INITIAL_COLLECTIONS = [
