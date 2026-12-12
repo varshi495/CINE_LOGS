@@ -716,21 +716,21 @@ export default function App() {
       <header className="sticky top-0 z-40 bg-[#14181C]/90 backdrop-blur-md border-b border-white/[0.06]">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 h-[64px] sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo */}
-          <div className="flex items-center gap-4 lg:gap-6 min-w-0">
+          <div className="flex items-center gap-3 xl:gap-5 shrink-0">
             <button
               onClick={() => {
                 setSelectedMovieId(null);
                 setViewedProfileUid(null);
                 setActiveTab('home');
               }}
-              className="focus:outline-none cursor-pointer"
+              className="focus:outline-none cursor-pointer shrink-0"
               aria-label="CineLog Home"
             >
               <CineLogLogo size="md" />
             </button>
 
             {/* Primary Nav Links */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'discover', label: 'Films' },
@@ -746,7 +746,7 @@ export default function App() {
                       setViewedProfileUid(null);
                       setActiveTab(item.id);
                     }}
-                    className={`px-3 py-1.5 rounded-[4px] text-[12px] font-bold uppercase tracking-[0.09em] transition-colors cursor-pointer ${
+                    className={`px-2.5 xl:px-3 py-1.5 rounded-[4px] text-[11px] xl:text-[12px] font-bold uppercase tracking-[0.06em] xl:tracking-[0.09em] whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       isActive
                         ? 'text-white bg-[#2C3440]/80'
                         : 'text-[#9AB] hover:text-white'
@@ -760,9 +760,9 @@ export default function App() {
           </div>
 
           {/* Right Cluster: Search, CineBot, Auth / + Log */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 xl:gap-3 shrink-0">
             {/* Compact Search Bar (Letterboxd white-on-focus input) */}
-            <div className="hidden sm:flex items-center w-44 lg:w-56 relative group">
+            <div className="hidden sm:flex items-center w-44 lg:w-36 xl:w-52 relative group">
               <Search size={13} className="absolute left-3 text-[#678] group-focus-within:text-[#445566] transition-colors pointer-events-none" />
               <input
                 ref={searchInputRef}
@@ -787,7 +787,7 @@ export default function App() {
                   <X size={13} />
                 </button>
               ) : (
-                <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 text-[9px] font-bold text-[#678] bg-[#14181C]/70 rounded-full absolute right-2 pointer-events-none group-focus-within:hidden">
+                <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[9px] font-bold text-[#678] bg-[#14181C]/70 rounded-full absolute right-2 pointer-events-none group-focus-within:hidden">
                   /
                 </kbd>
               )}
@@ -795,17 +795,17 @@ export default function App() {
 
             <button
               onClick={() => setRandomOpen(true)}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#222A34] hover:bg-[#2C3644] border border-white/10 hover:border-[#FF8000]/60 text-[#E1E7EF] hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#222A34] hover:bg-[#2C3644] border border-white/10 hover:border-[#FF8000]/60 text-[#E1E7EF] hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm shrink-0"
               title="Random Movie Suggester"
               aria-label="Random Movie Suggester"
             >
               <Dices size={14} className="text-[#FF8000]" />
-              <span className="hidden lg:inline">Random</span>
+              <span className="hidden xl:inline">Random</span>
             </button>
 
             <button
               onClick={() => setAiOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#222A34] hover:bg-[#2C3644] border border-white/10 hover:border-[#00E054]/50 text-[#E1E7EF] hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full bg-[#222A34] hover:bg-[#2C3644] border border-white/10 hover:border-[#00E054]/50 text-[#E1E7EF] hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm shrink-0"
               title="Open CineBot AI Movie Assistant"
             >
               <span className="flex items-center -space-x-0.5">
@@ -813,8 +813,8 @@ export default function App() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#00E054]" />
                 <span className="w-1.5 h-1.5 rounded-full bg-[#40BCF4]" />
               </span>
-              <span className="hidden lg:inline">CineBot</span>
-              <Sparkles size={12} className="text-[#00E054] lg:hidden" />
+              <span className="hidden xl:inline">CineBot</span>
+              <Sparkles size={12} className="text-[#00E054] xl:hidden" />
             </button>
 
             {currentUser ? (
@@ -870,7 +870,7 @@ export default function App() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              className="md:hidden p-1.5 sm:p-2 text-[#9AB] hover:text-white cursor-pointer shrink-0"
+              className="lg:hidden p-1.5 sm:p-2 text-[#9AB] hover:text-white cursor-pointer shrink-0"
             >
               <Menu size={20} />
             </button>
@@ -879,7 +879,7 @@ export default function App() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#1C2228] border-b border-[#2C3440] px-4 py-3 space-y-2">
+          <div className="lg:hidden bg-[#1C2228] border-b border-[#2C3440] px-4 py-3 space-y-2">
             <div className="relative mb-2">
               <Search size={15} className="absolute left-3 top-2.5 text-[#678]" />
               <input

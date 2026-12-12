@@ -118,7 +118,12 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
           setMode('login');
         }
       } catch (err) {
-        setError(err.message || "Unable to create account.");
+        const msg = err?.message || "Unable to create account.";
+        if (msg.toLowerCase().includes("already registered")) {
+          setError("An account with this email already exists. Try Log In or click \"Continue with Google\" if you signed up with Google.");
+        } else {
+          setError(msg);
+        }
       } finally {
         setLoading(false);
       }
@@ -153,7 +158,12 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
         const profile = await ensureUserProfile(data.user);
         onSuccess(profile);
       } catch (err) {
-        setError(err.message || "Invalid email or password.");
+        const msg = err?.message || "Invalid email or password.";
+        if (msg.toLowerCase().includes("invalid login credentials")) {
+          setError("Invalid login credentials. If you created this account with Google, click \"Continue with Google\" below—or use \"Forgot password?\" to set a password.");
+        } else {
+          setError(msg);
+        }
       } finally {
         setLoading(false);
       }

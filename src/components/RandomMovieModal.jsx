@@ -144,18 +144,36 @@ export function RandomMovieModal({
 
   const currentLog = currentMovie ? userLogs?.[currentMovie.id] : null;
   const inWatchlist = currentMovie ? (watchlist || []).includes(currentMovie.id) : false;
+  const activeBgSrc = currentMovie ? currentMovie.backdrop || currentMovie.poster : '';
 
   const modalContent = (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5"
+      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5 overflow-hidden"
     >
+      {/* Dynamic Full-Viewport Ambient Background matching current suggested movie */}
+      {currentMovie && activeBgSrc && (
+        <div key={`viewport-bg-${currentMovie.id}`} className="pointer-events-none fixed inset-0 overflow-hidden">
+          <img
+            src={activeBgSrc}
+            alt=""
+            onError={(e) => {
+              if (currentMovie.poster && e.currentTarget.src !== currentMovie.poster) {
+                e.currentTarget.src = currentMovie.poster;
+              }
+            }}
+            className="w-full h-full object-cover opacity-25 blur-2xl scale-110 transition-opacity duration-300"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black/85" />
+        </div>
+      )}
+
       <div
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label="Random Movie Suggester"
-        className="bg-[#1C2228] border border-[#2C3440] rounded-[8px] w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up"
+        className="relative z-10 bg-[#1C2228]/95 border border-[#2C3440] rounded-[8px] w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up"
       >
         {/* Modal Header */}
         <div className="shrink-0 px-4 py-3.5 sm:px-6 border-b border-[#2C3440] bg-gradient-to-r from-[#FF8000]/15 via-[#1C2228] to-[#00E054]/15 flex items-center justify-between gap-3">
@@ -273,20 +291,25 @@ export function RandomMovieModal({
               </button>
             </div>
           ) : (
-            <div className="relative">
-              {/* Subtle Backdrop Banner */}
-              <div className="relative h-36 sm:h-44 overflow-hidden bg-[#14181C]">
-                {currentMovie.backdrop && (
+            <div key={currentMovie.id} className="relative animate-fade-up">
+              {/* Movie Backdrop Banner */}
+              <div className="relative h-40 sm:h-52 overflow-hidden bg-[#14181C]">
+                {activeBgSrc && (
                   <img
-                    src={currentMovie.backdrop}
+                    key={`banner-${currentMovie.id}`}
+                    src={activeBgSrc}
                     alt=""
                     onError={(e) => {
-                      e.currentTarget.style.display = 'none';
+                      if (currentMovie.poster && e.currentTarget.src !== currentMovie.poster) {
+                        e.currentTarget.src = currentMovie.poster;
+                      } else {
+                        e.currentTarget.style.display = 'none';
+                      }
                     }}
-                    className="w-full h-full object-cover opacity-40 scale-105"
+                    className="w-full h-full object-cover object-center opacity-65 scale-105"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1C2228] via-[#1C2228]/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1C2228] via-[#1C2228]/45 to-transparent" />
               </div>
 
               <div className="px-4 sm:px-6 pb-5 -mt-20 sm:-mt-24 relative z-10 flex flex-col sm:flex-row gap-5">
@@ -300,6 +323,7 @@ export function RandomMovieModal({
                   className="w-32 sm:w-44 aspect-[2/3] rounded-[6px] overflow-hidden ring-2 ring-white/15 hover:ring-[#00E054] shadow-2xl shrink-0 mx-auto sm:mx-0 transition-all cursor-pointer group"
                 >
                   <img
+                    key={`poster-${currentMovie.id}`}
                     src={currentMovie.poster}
                     alt={currentMovie.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
