@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect } from 'react';
 import {
   ChevronLeft,
   Play,
@@ -41,6 +41,11 @@ export function MovieDetailPage({
   const [trailerError, setTrailerError] = useState(false);
   const [listDropdownOpen, setListDropdownOpen] = useState(false);
   const [infoTab, setInfoTab] = useState('cast'); // 'cast' | 'crew' | 'genres' | 'details'
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+  }, [movie.id]);
 
   useEffect(() => {
     setShowTrailer(false);

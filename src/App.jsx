@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
   Search,
   X,
@@ -53,6 +53,11 @@ export default function App() {
   const [selectedMovieId, setSelectedMovieId] = useState(null);
   const [viewedProfileUid, setViewedProfileUid] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+  }, [selectedMovieId, viewedProfileUid, activeTab]);
 
   // --- Auth & User State ---
   const [currentUser, setCurrentUser] = useState(null); // null = guest, object = logged-in CineLog member
