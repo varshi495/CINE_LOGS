@@ -46,11 +46,12 @@ import { DiscoveryPage } from './pages/DiscoveryPage.jsx';
 import { MovieDetailPage } from './pages/MovieDetailPage.jsx';
 import { UserProfilePage } from './pages/UserProfilePage.jsx';
 import { SocialFeedPage } from './pages/SocialFeedPage.jsx';
+import { UnderratedPage } from './pages/UnderratedPage.jsx';
 import { ListsPage } from './pages/ListsPage.jsx';
 
 export default function App() {
   // --- Navigation & View State ---
-  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'discover' | 'social' | 'lists' | 'profile'
+  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'discover' | 'underrated' | 'lists' | 'profile'
   const [profileSubTab, setProfileSubTab] = useState('watched');
   const [selectedMovieId, setSelectedMovieId] = useState(null);
   const [viewedProfileUid, setViewedProfileUid] = useState(null);
@@ -724,7 +725,7 @@ export default function App() {
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'discover', label: 'Films' },
-                { id: 'social', label: 'Activity' },
+                { id: 'underrated', label: 'Underrated' },
                 { id: 'lists', label: 'Lists' }
               ].map(item => {
                 const isActive = activeTab === item.id && !selectedMovieId && !viewedProfileUid;
@@ -886,7 +887,7 @@ export default function App() {
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'discover', label: 'Films' },
-                { id: 'social', label: 'Social Feed' },
+                { id: 'underrated', label: 'Underrated' },
                 { id: 'lists', label: 'Lists' },
                 ...(currentUser ? [{ id: 'profile', label: 'My Profile' }] : [])
               ].map(tab => (
@@ -1063,6 +1064,15 @@ export default function App() {
             onToggleWatched={toggleWatched}
             onToggleWatchlist={toggleWatchlist}
           />
+        ) : activeTab === 'underrated' ? (
+          <UnderratedPage
+            movies={movies}
+            userLogs={userLogs}
+            watchlist={watchlist}
+            onSelectMovie={(id) => setSelectedMovieId(id)}
+            onToggleWatched={toggleWatched}
+            onToggleWatchlist={toggleWatchlist}
+          />
         ) : activeTab === 'social' ? (
           <SocialFeedPage
             reviews={reviews}
@@ -1190,7 +1200,7 @@ export default function App() {
           </div>
           <div className="flex flex-wrap items-center gap-5 uppercase tracking-wider font-bold text-[11px]">
             <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('discover'); }} className="hover:text-white transition-colors cursor-pointer">Films</button>
-            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('social'); }} className="hover:text-white transition-colors cursor-pointer">Activity</button>
+            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('underrated'); }} className="hover:text-white transition-colors cursor-pointer">Underrated</button>
             <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('lists'); }} className="hover:text-white transition-colors cursor-pointer">Lists</button>
             <button onClick={() => setAiOpen(true)} className="hover:text-[#40BCF4] transition-colors cursor-pointer">CineBot</button>
             <button onClick={() => setApiSettingsOpen(true)} className="hover:text-white transition-colors cursor-pointer">API</button>
