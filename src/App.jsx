@@ -44,10 +44,11 @@ import { DiscoveryPage } from './pages/DiscoveryPage.jsx';
 import { MovieDetailPage } from './pages/MovieDetailPage.jsx';
 import { UserProfilePage } from './pages/UserProfilePage.jsx';
 import { SocialFeedPage } from './pages/SocialFeedPage.jsx';
+import { ListsPage } from './pages/ListsPage.jsx';
 
 export default function App() {
   // --- Navigation & View State ---
-  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'discover' | 'social' | 'profile'
+  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'discover' | 'social' | 'lists' | 'profile'
   const [profileSubTab, setProfileSubTab] = useState('watched');
   const [selectedMovieId, setSelectedMovieId] = useState(null);
   const [viewedProfileUid, setViewedProfileUid] = useState(null);
@@ -719,7 +720,8 @@ export default function App() {
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'discover', label: 'Films' },
-                { id: 'social', label: 'Activity' }
+                { id: 'social', label: 'Activity' },
+                { id: 'lists', label: 'Lists' }
               ].map(item => {
                 const isActive = activeTab === item.id && !selectedMovieId && !viewedProfileUid;
                 return (
@@ -871,6 +873,7 @@ export default function App() {
                 { id: 'home', label: 'Home' },
                 { id: 'discover', label: 'Films' },
                 { id: 'social', label: 'Social Feed' },
+                { id: 'lists', label: 'Lists' },
                 ...(currentUser ? [{ id: 'profile', label: 'My Profile' }] : [])
               ].map(tab => (
                 <button
@@ -1050,6 +1053,48 @@ export default function App() {
             onToggleFollow={toggleFollowUser}
             onViewUser={(uid) => setViewedProfileUid(uid)}
           />
+        ) : activeTab === 'lists' ? (
+          <ListsPage
+            movies={movies}
+            collections={collections}
+            customLists={customLists}
+            currentUser={currentUser}
+            userLogs={userLogs}
+            watchlist={watchlist}
+            onSelectMovie={(id) => setSelectedMovieId(id)}
+            onToggleWatched={toggleWatched}
+            onToggleWatchlist={toggleWatchlist}
+            onOpenLogin={() => {
+              setAuthMode('login');
+              setAuthModalOpen(true);
+            }}
+            onCreateList={async (title, desc) => {
+              const tempId = `cl_${Date.now()}`;
+              setCustomLists(prev => [...prev, { id: tempId, title, description: desc, movieIds: [] }]);
+              showToast("Custom list created");
+              if (supabase && currentUser) {
+                try {
+                  const created = await insertCustomList(currentUser.uid, title, desc);
+                  if (created) {
+                    setCustomLists(prev => prev.map(l => (l.id === tempId ? created : l)));
+                  }
+                } catch (err) {
+                  console.warn("Create list error:", err.message);
+                }
+              }
+            }}
+            onDeleteList={async (listId) => {
+              setCustomLists(prev => prev.filter(l => l.id !== listId));
+              showToast("List removed");
+              if (supabase) {
+                try {
+                  await removeCustomList(listId);
+                } catch (err) {
+                  console.warn("Delete list error:", err.message);
+                }
+              }
+            }}
+          />
         ) : activeTab === 'profile' ? (
           <UserProfilePage
             profileUser={currentUser || communityUsers[0]}
@@ -1123,7 +1168,7 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-5 uppercase tracking-wider font-bold text-[11px]">
             <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('discover'); }} className="hover:text-white transition-colors cursor-pointer">Films</button>
             <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('social'); }} className="hover:text-white transition-colors cursor-pointer">Activity</button>
-            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setProfileSubTab('stats'); setActiveTab('profile'); }} className="hover:text-white transition-colors cursor-pointer">Stats</button>
+            <button onClick={() => { setSelectedMovieId(null); setViewedProfileUid(null); setActiveTab('lists'); }} className="hover:text-white transition-colors cursor-pointer">Lists</button>
             <button onClick={() => setAiOpen(true)} className="hover:text-[#40BCF4] transition-colors cursor-pointer">CineBot</button>
             <button onClick={() => setApiSettingsOpen(true)} className="hover:text-white transition-colors cursor-pointer">API</button>
           </div>
