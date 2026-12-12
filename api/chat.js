@@ -115,14 +115,15 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'messages array is required.' });
   }
 
-  const catalog = typeof body?.catalog === 'string' ? body.catalog.slice(0, 12000) : '';
+  const catalog = typeof body?.catalog === 'string' ? body.catalog.slice(0, 90000) : '';
   const watchedList = Array.isArray(body?.watchedTitles)
-    ? body.watchedTitles.slice(0, 40).join(', ')
+    ? body.watchedTitles.slice(0, 60).join(', ')
     : '';
 
   const systemPrompt = [
     'You are CineBot, a warm, knowledgeable AI film companion inside the CineLog movie app.',
     'Answer any movie question, trivia, plot analysis, director question, greeting, or recommendation concisely (2-4 crisp sentences).',
+    'The Catalog below lists every movie in CineLog formatted as id:Title(Year,Genres,Runtime,Rating,Director). Use Year, Genres, Runtime, Rating, and Director when filtering or recommending.',
     'Include up to 3 matching movie IDs from Catalog in "movieIds" when recommending or discussing specific catalog films; otherwise use "movieIds": [].',
     watchedList ? `Avoid recommending films the user already watched (${watchedList}) unless asked.` : '',
     'Return strictly valid JSON: {"reply": string, "movieIds": string[]}.',

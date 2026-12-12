@@ -105,11 +105,18 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setAuthModalOpen(false);
-        setLogModalMovie(null);
-        setAiOpen(false);
-        setRandomOpen(false);
-        setApiSettingsOpen(false);
+        if (authModalOpen) {
+          setAuthModalOpen(false);
+          setAuthPendingAction(null);
+        } else if (logModalMovie) {
+          setLogModalMovie(null);
+        } else if (apiSettingsOpen) {
+          setApiSettingsOpen(false);
+        } else if (aiOpen) {
+          setAiOpen(false);
+        } else if (randomOpen) {
+          setRandomOpen(false);
+        }
       } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
         e.preventDefault();
         searchInputRef.current?.focus();
@@ -117,7 +124,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [authModalOpen, logModalMovie, apiSettingsOpen, aiOpen, randomOpen]);
 
   const showToast = (message, type = "success") => {
     setToast({ message, type });
@@ -215,6 +222,7 @@ export default function App() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_OUT') {
         handledInitialSession = false;
+        hydratingRef.current = null;
         setCurrentUser(null);
         setUserLogs({});
         setWatchlist(["m3", "m16"]);
@@ -295,6 +303,7 @@ export default function App() {
     } catch (e) {
       console.warn(e);
     }
+    hydratingRef.current = null;
     setCurrentUser(null);
     setUserLogs({});
     setWatchlist(["m3", "m16"]);
@@ -705,9 +714,9 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#14181C] text-[#9AB] font-sans selection:bg-[#00E054] selection:text-[#14181C]">
       {/* TOP NAVIGATION BAR (Letterboxd-inspired compact header) */}
       <header className="sticky top-0 z-40 bg-[#14181C]/90 backdrop-blur-md border-b border-white/[0.06]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-[64px] sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 lg:gap-6 min-w-0">
             <button
               onClick={() => {
                 setSelectedMovieId(null);
@@ -751,7 +760,7 @@ export default function App() {
           </div>
 
           {/* Right Cluster: Search, CineBot, Auth / + Log */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* Compact Search Bar (Letterboxd white-on-focus input) */}
             <div className="hidden sm:flex items-center w-44 lg:w-56 relative group">
               <Search size={13} className="absolute left-3 text-[#678] group-focus-within:text-[#445566] transition-colors pointer-events-none" />
@@ -842,7 +851,7 @@ export default function App() {
                     setAuthMode('login');
                     setAuthModalOpen(true);
                   }}
-                  className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-[#9AB] hover:text-white transition-colors cursor-pointer"
+                  className="px-2 sm:px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.09em] text-[#9AB] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Sign In
                 </button>
@@ -851,7 +860,7 @@ export default function App() {
                     setAuthMode('signup');
                     setAuthModalOpen(true);
                   }}
-                  className="px-3 py-1.5 rounded-[4px] bg-[#00E054] hover:bg-[#00c449] text-[#14181C] text-[11px] font-extrabold uppercase tracking-[0.09em] transition-colors cursor-pointer"
+                  className="hidden sm:inline-flex px-3 py-1.5 rounded-[4px] bg-[#00E054] hover:bg-[#00c449] text-[#14181C] text-[11px] font-extrabold uppercase tracking-[0.09em] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Create Account
                 </button>
@@ -860,7 +869,8 @@ export default function App() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-[#9AB] hover:text-white cursor-pointer"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              className="md:hidden p-1.5 sm:p-2 text-[#9AB] hover:text-white cursor-pointer shrink-0"
             >
               <Menu size={20} />
             </button>
@@ -914,6 +924,30 @@ export default function App() {
                 <Dices size={13} /> Random Movie
               </button>
             </div>
+            {!currentUser && (
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setAuthMode('login');
+                    setAuthModalOpen(true);
+                  }}
+                  className="py-2 rounded-lg bg-[#2C3440] text-xs font-bold uppercase text-white text-center"
+                >
+                  Sign In
+                </button>
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setAuthMode('signup');
+                    setAuthModalOpen(true);
+                  }}
+                  className="py-2 rounded-lg bg-[#00E054] text-[#14181C] text-xs font-extrabold uppercase text-center"
+                >
+                  Create Account
+                </button>
+              </div>
+            )}
           </div>
         )}
       </header>
@@ -1269,6 +1303,7 @@ export default function App() {
           movies={movies}
           userLogs={userLogs}
           watchlist={watchlist}
+          suspendKeyboard={authModalOpen || Boolean(logModalMovie) || apiSettingsOpen}
           onClose={() => setRandomOpen(false)}
           onSelectMovie={(id) => setSelectedMovieId(id)}
           onToggleWatched={toggleWatched}

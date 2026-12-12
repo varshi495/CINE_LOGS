@@ -191,7 +191,7 @@ export const INITIAL_MOVIES = [
     tagline: "Why are they here?",
     synopsis: "A linguist works with the military to communicate with alien lifeforms after twelve mysterious spacecraft appear around the world.",
     poster: "https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/yIZ1xendyqKvY3FGeeUYUd5X9Mm.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg",
     trailerId: "tFMo3UJ4B4g",
     trending: false,
     popularWeek: false
@@ -209,7 +209,7 @@ export const INITIAL_MOVIES = [
     tagline: "Love and destiny across decades.",
     synopsis: "Nora and Hae Sung, two deeply connected childhood friends, are wrested apart after Nora's family emigrates from South Korea. Two decades later, they are reunited in New York for one fateful week.",
     poster: "https://image.tmdb.org/t/p/w500/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/7gFEPIcj1EWf8pM7e2d6gG0S9cI.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
     trailerId: "kA244xewjcI",
     trending: false,
     popularWeek: false
@@ -263,7 +263,7 @@ export const INITIAL_MOVIES = [
     tagline: "Seven deadly sins. Seven ways to die.",
     synopsis: "Two detectives, a rookie and a veteran, hunt a serial killer who uses the seven deadly sins as his motives.",
     poster: "https://image.tmdb.org/t/p/w500/6yoghtyTpznpBik8EngEmJskVUO.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/i5H7zusQGsysxq8i6P832VJx2hD.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/6yoghtyTpznpBik8EngEmJskVUO.jpg",
     trailerId: "znmZoVkCjpI",
     trending: false,
     popularWeek: false
@@ -281,7 +281,7 @@ export const INITIAL_MOVIES = [
     tagline: "Did she do it?",
     synopsis: "A woman is suspected of her husband's murder, and their blind son faces a moral dilemma as the sole witness.",
     poster: "https://image.tmdb.org/t/p/w500/kQs6keheMwCxJxrzV83VUwFtHkB.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/fGe1ej335XbqN1j9hgDpof2DYM0.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/kQs6keheMwCxJxrzV83VUwFtHkB.jpg",
     trailerId: "fTrsp5BMloA",
     trending: false,
     popularWeek: false
@@ -335,7 +335,7 @@ export const INITIAL_MOVIES = [
     tagline: "Here's to the fools who dream.",
     synopsis: "While navigating their careers in Los Angeles, a pianist and an actress fall in love while attempting to reconcile their aspirations for the future.",
     poster: "https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/nadTlnTE6DdgmYsN4iWc2a2wiaI.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
     trailerId: "0pdqf4P9MB8",
     trending: false,
     popularWeek: false
@@ -407,7 +407,7 @@ export const INITIAL_MOVIES = [
     tagline: "There are no clean getaways.",
     synopsis: "A mysterious Hollywood stuntman and mechanic moonlights as a getaway driver and finds himself in trouble when he helps out his neighbor.",
     poster: "https://image.tmdb.org/t/p/w500/602vevIURmpDfzbnv5Ubi6wIkQm.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/82a7Nn1b25fS5d6s6w2101s9z1b.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/602vevIURmpDfzbnv5Ubi6wIkQm.jpg",
     trailerId: "KBiOF3y1W0Y",
     trending: false,
     popularWeek: false

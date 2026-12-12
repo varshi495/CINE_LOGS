@@ -37,6 +37,7 @@ export function RandomMovieModal({
   movies,
   userLogs,
   watchlist,
+  suspendKeyboard = false,
   onClose,
   onSelectMovie,
   onToggleWatched,
@@ -110,17 +111,14 @@ export function RandomMovieModal({
     }
   }, [cursor]);
 
-  // Lock background scroll and bind keyboard shortcuts (Escape, ArrowRight / Space for Next)
+  // Lock background scroll and bind keyboard shortcuts when RandomMovieModal is topmost
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e) => {
+      if (suspendKeyboard) return;
       const tag = document.activeElement?.tagName;
-      if (e.key === 'Escape') {
-        onClose();
-        return;
-      }
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
       if (e.key === 'ArrowRight' || (e.key === ' ' && tag !== 'BUTTON')) {
         e.preventDefault();
@@ -136,7 +134,7 @@ export function RandomMovieModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose, handleNext, handlePrev]);
+  }, [suspendKeyboard, handleNext, handlePrev]);
 
   const currentMovie = useMemo(() => {
     const currentId = cursor >= 0 ? history[cursor] : null;
@@ -282,6 +280,9 @@ export function RandomMovieModal({
                   <img
                     src={currentMovie.backdrop}
                     alt=""
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
                     className="w-full h-full object-cover opacity-40 scale-105"
                   />
                 )}

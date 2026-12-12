@@ -95,25 +95,23 @@ export function AiMovieAssistant({
     const qTokens = queryText
       .toLowerCase()
       .split(/\s+/)
-      .filter((t) => t.length >= 3);
-    const catalogSubset =
-      movies.length <= 220
-        ? movies
-        : [...movies]
-            .sort((a, b) => {
-              const hayA = `${a.title} ${a.director} ${a.genres.join(' ')} ${(a.cast || []).join(' ')} ${a.year}`.toLowerCase();
-              const hayB = `${b.title} ${b.director} ${b.genres.join(' ')} ${(b.cast || []).join(' ')} ${b.year}`.toLowerCase();
-              const hitsA = qTokens.reduce((acc, tok) => acc + (hayA.includes(tok) ? 10 : 0), 0);
-              const hitsB = qTokens.reduce((acc, tok) => acc + (hayB.includes(tok) ? 10 : 0), 0);
-              const scoreA = hitsA + (a.trending ? 2 : 0) + (a.rating || 0) * 0.4;
-              const scoreB = hitsB + (b.trending ? 2 : 0) + (b.rating || 0) * 0.4;
-              return scoreB - scoreA;
-            })
-            .slice(0, 200);
+      .filter((t) => t.length >= 2);
+    const rankedMovies = [...movies].sort((a, b) => {
+      const hayA = `${a.title} ${a.director} ${(a.genres || []).join(' ')} ${(a.cast || []).join(' ')} ${a.synopsis || ''} ${a.year} ${a.runtime || ''}m`.toLowerCase();
+      const hayB = `${b.title} ${b.director} ${(b.genres || []).join(' ')} ${(b.cast || []).join(' ')} ${b.synopsis || ''} ${b.year} ${b.runtime || ''}m`.toLowerCase();
+      const hitsA = qTokens.reduce((acc, tok) => acc + (hayA.includes(tok) ? 10 : 0), 0);
+      const hitsB = qTokens.reduce((acc, tok) => acc + (hayB.includes(tok) ? 10 : 0), 0);
+      const scoreA = hitsA + (a.trending ? 2 : 0) + (a.rating || 0) * 0.4;
+      const scoreB = hitsB + (b.trending ? 2 : 0) + (b.rating || 0) * 0.4;
+      return scoreB - scoreA;
+    });
 
-    const compactCatalog = catalogSubset
-      .map((m) => `${m.id}:${m.title}(${m.year},${m.genres[0] || 'Film'})`)
-      .join(' | ');
+    const compactCatalog = rankedMovies
+      .map(
+        (m) =>
+          `${m.id}:${m.title}(${m.year},${(m.genres || []).slice(0, 2).join('/') || 'Film'},${m.runtime || 0}m,${Number(m.rating || 0).toFixed(1)},${m.director || ''})`
+      )
+      .join('|');
 
     const watchedTitles = Object.keys(userLogs || {})
       .filter((id) => userLogs[id]?.watched)

@@ -214,7 +214,7 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -262,9 +262,12 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
           {mode === 'signup' && (
             <>
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">Full Name</label>
+                <label htmlFor="auth-full-name" className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">Full Name</label>
                 <input
+                  id="auth-full-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Jordan Rivera"
@@ -272,9 +275,12 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">Unique Username</label>
+                <label htmlFor="auth-username" className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">Unique Username</label>
                 <input
+                  id="auth-username"
+                  name="username"
                   type="text"
+                  autoComplete="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="e.g. jordan_films"
@@ -285,9 +291,12 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
           )}
 
           <div>
-            <label className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">Email Address</label>
+            <label htmlFor="auth-email" className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">Email Address</label>
             <input
+              id="auth-email"
+              name="email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
@@ -298,7 +307,7 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
           {mode !== 'forgot' && (
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-[11px] font-bold uppercase text-[#9AB]">Password</label>
+                <label htmlFor="auth-password" className="text-[11px] font-bold uppercase text-[#9AB]">Password</label>
                 {mode === 'login' && (
                   <button
                     type="button"
@@ -311,7 +320,10 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
               </div>
               <div className="relative">
                 <input
+                  id="auth-password"
+                  name="password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete={mode === 'login' ? "current-password" : "new-password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
@@ -331,9 +343,12 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
           {mode === 'signup' && (
             <>
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">Confirm Password</label>
+                <label htmlFor="auth-confirm-password" className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">Confirm Password</label>
                 <input
+                  id="auth-confirm-password"
+                  name="confirmPassword"
                   type={showPassword ? "text" : "password"}
+                  autoComplete="new-password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
@@ -341,10 +356,12 @@ export function AuthModal({ initialMode, communityUsers, onClose, onSuccess }) {
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">
+                <label htmlFor="auth-avatar-url" className="block text-[11px] font-bold uppercase text-[#9AB] mb-1">
                   Profile Picture URL (Optional)
                 </label>
                 <input
+                  id="auth-avatar-url"
+                  name="avatarUrl"
                   type="url"
                   value={avatarUrl}
                   onChange={(e) => setAvatarUrl(e.target.value)}

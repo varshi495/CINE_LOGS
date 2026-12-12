@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react';
 import {
   ChevronLeft,
   Play,
@@ -41,6 +41,7 @@ export function MovieDetailPage({
   const [trailerError, setTrailerError] = useState(false);
   const [listDropdownOpen, setListDropdownOpen] = useState(false);
   const [infoTab, setInfoTab] = useState('cast'); // 'cast' | 'crew' | 'genres' | 'details'
+  const trailerRef = useRef(null);
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -62,6 +63,9 @@ export function MovieDetailPage({
       return;
     }
     setShowTrailer(true);
+    window.setTimeout(() => {
+      trailerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
     if (activeTrailerId || trailerLoading) return;
 
     setTrailerLoading(true);
@@ -94,12 +98,14 @@ export function MovieDetailPage({
   }, [movie.rating]);
 
   const relatedMovies = useMemo(() => {
+    const baseGenres = movie.genres || [];
     return allMovies
       .filter(m => m.id !== movie.id)
       .map(m => {
-        const sharedGenres = m.genres.filter(g => movie.genres.includes(g)).length;
+        const mGenres = m.genres || [];
+        const sharedGenres = mGenres.filter(g => baseGenres.includes(g)).length;
         const sameDirector = m.director === movie.director ? 2 : 0;
-        return { ...m, relScore: sharedGenres * 2 + sameDirector + m.rating * 0.2 };
+        return { ...m, relScore: sharedGenres * 2 + sameDirector + (m.rating || 0) * 0.2 };
       })
       .filter(m => m.relScore >= 2)
       .sort((a, b) => b.relScore - a.relScore)
@@ -112,8 +118,15 @@ export function MovieDetailPage({
       <div className="relative w-full h-[260px] sm:h-[400px] overflow-hidden bg-[#14181C]">
         <div className="max-w-[1280px] mx-auto h-full relative">
           <img
-            src={movie.backdrop}
+            src={movie.backdrop || movie.poster}
             alt={movie.title}
+            onError={(e) => {
+              if (movie.poster && e.currentTarget.src !== movie.poster) {
+                e.currentTarget.src = movie.poster;
+              } else {
+                e.currentTarget.style.display = 'none';
+              }
+            }}
             className="w-full h-full object-cover object-center opacity-70"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#14181C] via-[#14181C]/35 to-[#14181C]/25" />
@@ -216,7 +229,7 @@ export function MovieDetailPage({
 
               {infoTab === 'cast' && (
                 <div className="flex flex-wrap gap-1.5">
-                  {movie.cast.map(actor => (
+                  {(movie.cast || []).map(actor => (
                     <span
                       key={actor}
                       className="px-2.5 py-1 rounded-[3px] bg-[#2C3440]/80 text-xs font-medium text-[#DDE4EC] border border-white/5"
@@ -240,7 +253,7 @@ export function MovieDetailPage({
 
               {infoTab === 'genres' && (
                 <div className="flex flex-wrap gap-1.5">
-                  {movie.genres.map(g => (
+                  {(movie.genres || []).map(g => (
                     <span
                       key={g}
                       className="px-2.5 py-1 rounded-[3px] bg-[#2C3440]/80 text-xs font-medium text-[#DDE4EC] border border-white/5"
@@ -335,7 +348,7 @@ export function MovieDetailPage({
                   {listDropdownOpen && (
                     <div className="bg-[#1C2228] border-t border-[#445566]/60 p-2 space-y-1">
                       {customLists.length === 0 ? (
-                        <p className="text-[11px] text-[#7D8C9D] p-2 text-center">Create lists in your Profile tab.</p>
+                        <p className="text-[11px] text-[#7D8C9D] p-2 text-center">Create custom lists in the Lists tab.</p>
                       ) : (
                         customLists.map(lst => (
                           <button
@@ -364,7 +377,7 @@ export function MovieDetailPage({
                   Ratings
                 </span>
                 <span className="text-[11px] text-[#678] tabular-nums">
-                  {movie.ratingCount.toLocaleString()} fans
+                  {Number(movie.ratingCount || 0).toLocaleString()} fans
                 </span>
               </div>
               <div className="flex items-end gap-3">
@@ -395,7 +408,7 @@ export function MovieDetailPage({
 
         {/* Embedded YouTube Trailer */}
         {showTrailer && (
-          <div className="bg-[#1C2228] border border-[#2C3440] rounded-[4px] p-4 animate-fade-up">
+          <div ref={trailerRef} className="bg-[#1C2228] border border-[#2C3440] rounded-[4px] p-4 animate-fade-up">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-white">
                 Official Trailer — {movie.title}
