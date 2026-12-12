@@ -1,4 +1,5 @@
 import extraMovies from './extraMovies.json';
+import extraCollections from './extraCollections.json';
 
 export const GENRES = [
   "All",
@@ -3234,7 +3235,8 @@ export const INITIAL_COLLECTIONS = [
     ],
     "featured": true,
     "accent": "from-[#FF8000]/20 to-[#1C2228]"
-  }
+  },
+  ...extraCollections
 ];
 
 export const SEED_USERS = [
