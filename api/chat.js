@@ -1,15 +1,14 @@
 /**
  * Vercel Serverless backend endpoint for CineBot (`POST /api/chat`).
  * Keeps GEMINI_API_KEY strictly on the server via environment variables
- * and fails over automatically across Gemini models on 503/429 spikes.
+ * and uses fast primary + parallel multi-model failover to avoid 10s timeouts.
  */
 
-const GEMINI_MODELS = [
-  'gemini-3.5-flash-lite',
+const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
+const BACKUP_MODELS = [
   'gemini-flash-lite-latest',
   'gemini-3-flash-preview',
-  'gemini-3.1-flash-lite',
-  'gemini-flash-latest'
+  'gemini-3.1-flash-lite'
 ];
 
 function parseJsonResponse(rawText) {
@@ -41,7 +40,52 @@ async function readBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
+async function callGeminiModel(model, apiKey, requestBody, timeoutMs) {
+  const upstream = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      signal: AbortSignal.timeout(timeoutMs),
+      body: requestBody
+    }
+  );
+
+  if (!upstream.ok) {
+    const errText = (await upstream.text()).slice(0, 300);
+    const err = new Error(errText || `HTTP ${upstream.status}`);
+    err.status = upstream.status;
+    throw err;
+  }
+
+  const data = await upstream.json();
+  const parts = data?.candidates?.[0]?.content?.parts || [];
+  const rawText = parts
+    .filter((p) => !p.thought)
+    .map((p) => p.text || '')
+    .join('')
+    .trim();
+
+  const parsed = parseJsonResponse(rawText);
+  const reply = parsed?.reply?.trim() || rawText;
+  if (!reply) {
+    const err = new Error('Empty response from Gemini');
+    err.status = 502;
+    throw err;
+  }
+
+  const movieIds = Array.isArray(parsed?.movieIds)
+    ? parsed.movieIds.map((id) => String(id).trim()).filter(Boolean).slice(0, 3)
+    : [];
+
+  return { reply, movieIds, model };
+}
+
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
@@ -59,7 +103,14 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid JSON request body.' });
   }
 
-  const incomingMessages = Array.isArray(body?.messages) ? body.messages.slice(-8) : [];
+  const incomingMessages = (Array.isArray(body?.messages) ? body.messages : [])
+    .map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      text: String(m.text || m.content || '').trim().slice(0, 2000)
+    }))
+    .filter((m) => m.text)
+    .slice(-8);
+
   if (incomingMessages.length === 0) {
     return res.status(400).json({ error: 'messages array is required.' });
   }
@@ -80,76 +131,39 @@ export default async function handler(req, res) {
     .filter(Boolean)
     .join('\n');
 
-  const contents = incomingMessages.map((m) => ({
-    role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: String(m.text || m.content || '').slice(0, 2000) }]
-  }));
-
   const requestBody = JSON.stringify({
     systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents,
+    contents: incomingMessages.map((m) => ({
+      role: m.role,
+      parts: [{ text: m.text }]
+    })),
     generationConfig: {
       responseMimeType: 'application/json',
       temperature: 0.7
     }
   });
 
-  let lastStatus = 502;
-  let lastError = 'Gemini upstream unavailable';
-
-  for (const model of GEMINI_MODELS) {
+  try {
+    const primaryResult = await callGeminiModel(PRIMARY_MODEL, apiKey, requestBody, 5000);
+    return res.status(200).json(primaryResult);
+  } catch (primaryErr) {
+    if (primaryErr?.status === 400 || primaryErr?.status === 401 || primaryErr?.status === 403) {
+      return res.status(primaryErr.status).json({
+        error: `Gemini error (${primaryErr.status})`,
+        details: primaryErr.message
+      });
+    }
     try {
-      const upstream = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
-          signal: AbortSignal.timeout(9000),
-          body: requestBody
-        }
+      const backupResult = await Promise.any(
+        BACKUP_MODELS.map((m) => callGeminiModel(m, apiKey, requestBody, 6500))
       );
-
-      if (!upstream.ok) {
-        lastStatus = upstream.status;
-        lastError = (await upstream.text()).slice(0, 300);
-        // Stop immediately on auth/client errors; retry other models on 404/429/5xx spikes
-        if (upstream.status === 400 || upstream.status === 401 || upstream.status === 403) {
-          return res.status(upstream.status).json({
-            error: `Gemini error (${upstream.status})`,
-            details: lastError
-          });
-        }
-        continue;
-      }
-
-      const data = await upstream.json();
-      const parts = data?.candidates?.[0]?.content?.parts || [];
-      const rawText = parts
-        .filter((p) => !p.thought)
-        .map((p) => p.text || '')
-        .join('')
-        .trim();
-
-      const parsed = parseJsonResponse(rawText);
-      const reply = parsed?.reply?.trim() || rawText;
-      if (!reply) continue;
-
-      const movieIds = Array.isArray(parsed?.movieIds)
-        ? parsed.movieIds.filter((id) => typeof id === 'string').slice(0, 3)
-        : [];
-
-      return res.status(200).json({ reply, movieIds, model });
-    } catch (err) {
-      lastStatus = 504;
-      lastError = err?.name === 'TimeoutError' ? `${model} timed out` : err?.message || 'Network error';
+      return res.status(200).json(backupResult);
+    } catch (aggErr) {
+      const firstErr = aggErr?.errors?.[0] || primaryErr;
+      return res.status(firstErr?.status || 503).json({
+        error: 'Gemini service is momentarily busy. Please retry.',
+        details: String(firstErr?.message || '').slice(0, 200)
+      });
     }
   }
-
-  return res.status(lastStatus).json({
-    error: 'All Gemini models are temporarily busy. Please try again in a moment.',
-    details: lastError
-  });
 }

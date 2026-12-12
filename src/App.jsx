@@ -776,11 +776,16 @@ export default function App() {
 
             <button
               onClick={() => setAiOpen(true)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#2C3440]/70 hover:bg-[#2C3440] border border-white/10 text-[#E1E7EF] hover:text-[#00E054] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#222A34] hover:bg-[#2C3644] border border-white/10 hover:border-[#00E054]/50 text-[#E1E7EF] hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
               title="Open CineBot AI Movie Assistant"
             >
-              <Sparkles size={13} className="text-[#40BCF4]" />
+              <span className="flex items-center -space-x-0.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF8000]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00E054]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#40BCF4]" />
+              </span>
               <span className="hidden lg:inline">CineBot</span>
+              <Sparkles size={12} className="text-[#00E054] lg:hidden" />
             </button>
 
             {currentUser ? (
