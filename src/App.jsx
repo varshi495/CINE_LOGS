@@ -10,7 +10,8 @@ import {
   AlertTriangle,
   Home,
   Compass,
-  Activity
+  Activity,
+  Dices
 } from 'lucide-react';
 import { supabase } from './lib/supabase.js';
 import {
@@ -39,6 +40,7 @@ import { UserNavDropdown } from './components/UserNavDropdown.jsx';
 import { AuthModal } from './components/AuthModal.jsx';
 import { LogMovieModal } from './components/LogMovieModal.jsx';
 import { AiMovieAssistant } from './components/AiMovieAssistant.jsx';
+import { RandomMovieModal } from './components/RandomMovieModal.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { DiscoveryPage } from './pages/DiscoveryPage.jsx';
 import { MovieDetailPage } from './pages/MovieDetailPage.jsx';
@@ -93,6 +95,7 @@ export default function App() {
   // --- Modals & Drawers ---
   const [logModalMovie, setLogModalMovie] = useState(null);
   const [aiOpen, setAiOpen] = useState(false);
+  const [randomOpen, setRandomOpen] = useState(false);
   const [apiSettingsOpen, setApiSettingsOpen] = useState(false);
   const [tmdbApiKey, setTmdbApiKey] = useState("");
   const [toast, setToast] = useState(null);
@@ -104,6 +107,7 @@ export default function App() {
         setAuthModalOpen(false);
         setLogModalMovie(null);
         setAiOpen(false);
+        setRandomOpen(false);
         setApiSettingsOpen(false);
       } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
         e.preventDefault();
@@ -780,6 +784,16 @@ export default function App() {
             </div>
 
             <button
+              onClick={() => setRandomOpen(true)}
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#222A34] hover:bg-[#2C3644] border border-white/10 hover:border-[#FF8000]/60 text-[#E1E7EF] hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+              title="Random Movie Suggester"
+              aria-label="Random Movie Suggester"
+            >
+              <Dices size={14} className="text-[#FF8000]" />
+              <span className="hidden lg:inline">Random</span>
+            </button>
+
+            <button
               onClick={() => setAiOpen(true)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#222A34] hover:bg-[#2C3644] border border-white/10 hover:border-[#00E054]/50 text-[#E1E7EF] hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
               title="Open CineBot AI Movie Assistant"
@@ -889,6 +903,15 @@ export default function App() {
                   {tab.label}
                 </button>
               ))}
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setRandomOpen(true);
+                }}
+                className="text-left px-3 py-2 rounded-lg bg-[#242C34] text-xs font-bold uppercase text-[#FF8000] flex items-center gap-1.5"
+              >
+                <Dices size={13} /> Random Movie
+              </button>
             </div>
           </div>
         )}
@@ -1227,6 +1250,19 @@ export default function App() {
             setSelectedMovieId(id);
           }}
           onAddWatchlist={toggleWatchlist}
+        />
+      )}
+
+      {/* 3B. RANDOM MOVIE SUGGESTER MODAL */}
+      {randomOpen && (
+        <RandomMovieModal
+          movies={movies}
+          userLogs={userLogs}
+          watchlist={watchlist}
+          onClose={() => setRandomOpen(false)}
+          onSelectMovie={(id) => setSelectedMovieId(id)}
+          onToggleWatched={toggleWatched}
+          onToggleWatchlist={toggleWatchlist}
         />
       )}
 
